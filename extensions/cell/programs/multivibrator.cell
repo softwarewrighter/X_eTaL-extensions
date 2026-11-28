@@ -1,8 +1,9 @@
-# The two-transistor astable multivibrator, in progress (decision C24):
-# the ground-plane tile (T1) in the vise, its posts up; VCC across the far
-# end; the four resistors, the two transistors, the two capacitors and
-# the LEDs' anodes, every joint a lap. Not yet joined: the LEDs' cathodes
-# and the battery snap. Written by tools/multivibrator-trial.py (stage 5).
+# The two-transistor astable multivibrator (decision C24), built Manhattan
+# style: the ground-plane tile (T1) in the vise, its posts up; VCC across
+# the far end; the four resistors, the two transistors, the LEDs and the
+# capacitors, every joint a lap (the right side built with the stage
+# turned half round); the battery snap on the turntable, jumped to VCC and
+# ground. Written by tools/multivibrator-trial.py.
 reset circuit=multivibrator
 tool A tweezers
 pick A T1 grasp=body
@@ -34,7 +35,8 @@ wait until=T1.10+W1.2 below=100
 inspect T1.10+W1.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 pick A R1 grasp=body
 lift A mm=60
 insert A on=R1.2 at=12
@@ -163,7 +165,8 @@ wait until=T1.5+W2.2 below=100
 inspect T1.5+W2.2
 unpinch P2
 park P2
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 wire S5 awg=30 span=R2.1.tip+T1.5.tip lap=3.2 enamel=yes
 pick A W3 grasp=middle
 cut S5
@@ -188,7 +191,8 @@ wait until=T1.5+W3.2 below=100
 inspect T1.5+W3.2
 unpinch P2
 park P2
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 wire S5 awg=30 span=R4.1.tip+T1.10.tip lap=3.2 via=24,4,-12 enamel=yes
 pick A W4 grasp=middle
 cut S5
@@ -213,7 +217,8 @@ wait until=T1.10+W4.2 below=100
 inspect T1.10+W4.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 wire S5 awg=30 span=R3.1.tip+T1.10.tip lap=3.2 enamel=yes
 pick A W5 grasp=middle
 cut S5
@@ -238,7 +243,8 @@ wait until=T1.10+W5.2 below=100
 inspect T1.10+W5.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 pick A Q1 grasp=body
 lift A mm=60
 bring A Q1.3 to=T1.3.tip along=-1,0,0 lap=3.2 from=0,0,1
@@ -283,7 +289,8 @@ wait until=T1.1+W6.2 below=100
 inspect T1.1+W6.2
 unpinch P2
 park P2
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 wire S5 awg=30 span=Q1.2.tip+T1.9.tip lap=3.2 via=0,6,-12 enamel=yes
 pick A W7 grasp=middle
 cut S5
@@ -308,7 +315,8 @@ wait until=T1.9+W7.2 below=100
 inspect T1.9+W7.2
 unpinch P2
 park P2
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 pick A Q2 grasp=body
 lift A mm=60
 bring A Q2.3 to=T1.8.tip along=1,0,0 lap=3.2 from=0,0,1
@@ -353,7 +361,8 @@ wait until=T1.6+W8.2 below=100
 inspect T1.6+W8.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 wire S5 awg=30 span=Q2.2.tip+T1.4.tip lap=3.2 via=0,9,-8 enamel=yes
 pick A W9 grasp=middle
 cut S5
@@ -378,7 +387,59 @@ wait until=T1.4+W9.2 below=100
 inspect T1.4+W9.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
+pick A D1 grasp=body
+lift A mm=60
+bring A D1.1 to=T1.2.tip along=0,1,0 lap=3.2 from=0,0,1
+pinch P2 on=D1.1 at=3
+release A D1
+lift A mm=60
+move A to=-40,80,80
+joints A 0 0 0 0 90 0
+present T1.2+D1.1 at=S1
+touch S1 at=T1.2+D1.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.2+D1.1 below=100
+inspect T1.2+D1.1
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=0
+bend P1 on=D1.2 at=8 angle=90 toward=0,1,0
+present D1.2.13.5 at=S4
+trim S4 on=D1.2 at=13.5
+back S4
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=D1.2.tip+T1.3.tip lap=3.2 enamel=yes
+pick A W10 grasp=middle
+cut S5
+lift A mm=60
+lay A W10
+pinch P2 on=W10.1 at=1.5
+release A W10
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present D1.2+W10.1 at=S1
+touch S1 at=D1.2+W10.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=D1.2+W10.1 below=100
+inspect D1.2+W10.1
+present T1.3+W10.2 at=S1
+touch S1 at=T1.3+W10.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.3+W10.2 below=100
+inspect T1.3+W10.2
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=0
 pick A C1 grasp=body
 lift A mm=60
 bring A C1.2 to=T1.4.tip along=0,-1,0 lap=3.2 from=0,0,1
@@ -398,34 +459,87 @@ unpinch P2
 park P2
 stage tilt=0 at=0,0,0
 stage to=0
-wire S5 awg=30 span=C1.1.tip+T1.3.tip lap=3.2 enamel=yes
-pick A W10 grasp=middle
+wire S5 awg=30 span=C1.1.tip+T1.3.tip lap=3.2 via=-9,4,-10 enamel=yes
+pick A W11 grasp=middle
 cut S5
 lift A mm=60
-lay A W10
-pinch P2 on=W10.1 at=1.5
-release A W10
+lay A W11
+pinch P2 on=W11.1 at=1.5
+release A W11
 lift A mm=60
 move A to=0,60,60
 joints A 0 0 0 0 90 0
-present C1.1+W10.1 at=S1
-touch S1 at=C1.1+W10.1 dwell=1.5 temp=400
+present C1.1+W11.1 at=S1
+touch S1 at=C1.1+W11.1 dwell=1.5 temp=400
 feed S1 mm=2 rate=1
 back S1
-wait until=C1.1+W10.1 below=100
-inspect C1.1+W10.1
-present T1.3+W10.2 at=S1
-touch S1 at=T1.3+W10.2 dwell=1.5 temp=400
+wait until=C1.1+W11.1 below=100
+inspect C1.1+W11.1
+present T1.3+W11.2 at=S1
+touch S1 at=T1.3+W11.2 dwell=1.5 temp=400
 feed S1 mm=2 rate=1
 back S1
-wait until=T1.3+W10.2 below=100
-inspect T1.3+W10.2
+wait until=T1.3+W11.2 below=100
+inspect T1.3+W11.2
 unpinch P2
 park P2
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
+stage to=180
+pick A D2 grasp=body
+lift A mm=60
+bring A D2.1 to=T1.7.tip along=0,-1,0 lap=3.2 from=0,0,1
+pinch P2 on=D2.1 at=3
+release A D2
+lift A mm=60
+move A to=-40,80,80
+joints A 0 0 0 0 90 0
+present T1.7+D2.1 at=S1
+touch S1 at=T1.7+D2.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.7+D2.1 below=100
+inspect T1.7+D2.1
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=180
+bend P1 on=D2.2 at=8 angle=90 toward=0,-1,0
+present D2.2.13.5 at=S4
+trim S4 on=D2.2 at=13.5
+back S4
+park P1
+stage tilt=0 at=0,0,0
+stage to=180
+wire S5 awg=30 span=D2.2.tip+T1.8.tip lap=3.2 enamel=yes
+pick A W12 grasp=middle
+cut S5
+lift A mm=60
+lay A W12
+pinch P2 on=W12.1 at=1.5
+release A W12
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present D2.2+W12.1 at=S1
+touch S1 at=D2.2+W12.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=D2.2+W12.1 below=100
+inspect D2.2+W12.1
+present T1.8+W12.2 at=S1
+touch S1 at=T1.8+W12.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.8+W12.2 below=100
+inspect T1.8+W12.2
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=180
 pick A C2 grasp=body
 lift A mm=60
-bring A C2.2 to=T1.9.tip along=0,-1,0 lap=3.2 from=0,0,1
+bring A C2.2 to=T1.9.tip along=0,1,0 lap=3.2 from=0,0,1
 pinch P2 on=C2.2 at=3
 release A C2
 lift A mm=60
@@ -437,71 +551,100 @@ feed S1 mm=2 rate=1
 back S1
 wait until=T1.9+C2.2 below=100
 inspect T1.9+C2.2
-bend P1 on=C2.1 at=8 angle=90 toward=0,-1,0
 unpinch P2
 park P2
 stage tilt=0 at=0,0,0
-stage to=0
-wire S5 awg=30 span=C2.1.tip+T1.8.tip lap=3.2 enamel=yes
-pick A W11 grasp=middle
+stage to=180
+bend P1 on=C2.1 at=8 angle=90 toward=-1,0,0
+park P1
+wire S5 awg=30 span=C2.1.tip+T1.8.tip lap=3.2 via=-12,-4,-10 enamel=yes
+pick A W13 grasp=middle
 cut S5
 lift A mm=60
-lay A W11
-pinch P1 on=W11.1 at=1.5
-release A W11
+lay A W13
+pinch P2 on=W13.1 at=1.5
+release A W13
 lift A mm=60
 move A to=0,60,60
 joints A 0 0 0 0 90 0
-present C2.1+W11.1 at=S1
-touch S1 at=C2.1+W11.1 dwell=1.5 temp=400
+present C2.1+W13.1 at=S1
+touch S1 at=C2.1+W13.1 dwell=1.5 temp=400
 feed S1 mm=2 rate=1
 back S1
-wait until=C2.1+W11.1 below=100
-inspect C2.1+W11.1
-present T1.8+W11.2 at=S1
-touch S1 at=T1.8+W11.2 dwell=1.5 temp=400
+wait until=C2.1+W13.1 below=100
+inspect C2.1+W13.1
+present T1.8+W13.2 at=S1
+touch S1 at=T1.8+W13.2 dwell=1.5 temp=400
 feed S1 mm=2 rate=1
 back S1
-wait until=T1.8+W11.2 below=100
-inspect T1.8+W11.2
-unpinch P1
-park P1
-stage to=0 tilt=0 at=0,0,0
-pick A D1 grasp=body
-lift A mm=60
-bring A D1.1 to=T1.2.tip along=0,1,0 lap=3.2 from=0,0,1
-pinch P2 on=D1.1 at=3
-release A D1
-lift A mm=60
-move A to=-40,80,80
-joints A 0 0 0 0 90 0
-present T1.2+D1.1 at=S1
-touch S1 at=T1.2+D1.1 dwell=1.5 temp=400
-feed S1 mm=2 rate=1
-back S1
-wait until=T1.2+D1.1 below=100
-inspect T1.2+D1.1
+wait until=T1.8+W13.2 below=100
+inspect T1.8+W13.2
 unpinch P2
 park P2
 stage tilt=0 at=0,0,0
+stage to=180
 stage to=0
-pick A D2 grasp=body
+stage to=180
+pick A BT1 grasp=body
 lift A mm=60
-bring A D2.1 to=T1.7.tip along=0,1,0 lap=3.2 from=0,0,1
-pinch P1 on=D2.1 at=3
-release A D2
+move A to=0,-38,20
+place A BT1 at=0,-38,-56.4 rpy=0,0,180
+release A BT1
 lift A mm=60
-move A to=-40,80,80
+move A to=0,60,60
 joints A 0 0 0 0 90 0
-present T1.7+D2.1 at=S1
-touch S1 at=T1.7+D2.1 dwell=1.5 temp=400
+wire S5 awg=30 span=BT1.1.tip+T1.5.tip lap=3.2 via=4,-24,-34 enamel=yes
+pick A W14 grasp=middle
+cut S5
+lift A mm=60
+lay A W14
+pinch P1 on=W14.1 at=1.5
+release A W14
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present BT1.1+W14.1 at=S1
+touch S1 at=BT1.1+W14.1 dwell=1.5 temp=400
 feed S1 mm=2 rate=1
 back S1
-wait until=T1.7+D2.1 below=100
-inspect T1.7+D2.1
+wait until=BT1.1+W14.1 below=100
+inspect BT1.1+W14.1
+present T1.5+W14.2 at=S1
+touch S1 at=T1.5+W14.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.5+W14.2 below=100
+inspect T1.5+W14.2
 unpinch P1
 park P1
 stage tilt=0 at=0,0,0
+stage to=180
+wire S5 awg=30 span=BT1.2.tip+T1.6.tip lap=3.2 via=-1,-22,-28 via2=-14,0,25 enamel=yes
+pick A W15 grasp=middle
+cut S5
+lift A mm=60
+lay A W15
+pinch P2 on=W15.1 at=1.5
+release A W15
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present BT1.2+W15.1 at=S1
+touch S1 at=BT1.2+W15.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=BT1.2+W15.1 below=100
+inspect BT1.2+W15.1
+present T1.6+W15.2 at=S1
+touch S1 at=T1.6+W15.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.6+W15.2 below=100
+inspect T1.6+W15.2
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=180
 stage to=0
 inspect shorts
 check

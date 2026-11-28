@@ -414,13 +414,25 @@ export function cellPlayer(host, calls, options = {}) {
       ...s.attaches.filter((x) => x.id === id && x.t0 <= t).map((a) => ({ t: a.t0, a })),
       ...s.places.filter((x) => x.id === id && x.t <= t).map((p) => ({ t: p.t, p })),
     ].sort((x, y) => x.t - y.t);
+    // carried by a from u on: m where it is at u, then moved with a
+    const carry = (a, u) => {
+      const offset = carrier(a.arm, u).invert().multiply(m);
+      m = carrier(a.arm, Math.min(t, a.t1)).multiply(offset);
+    };
+    let by = null;
     for (const e of events) {
-      if (e.p) { m = poseMatrix(e.p.pose); continue; }
+      if (e.p) {
+        // put where it settled; still carried if a hold goes on past it (a
+        // part let go onto the turntable settles, then rides it)
+        m = poseMatrix(e.p.pose);
+        if (by && e.t < by.t1) carry(by, e.t);
+        continue;
+      }
       const a = e.a;
       if (a.arm !== 'stage' && !arms[a.arm]) continue;
       if (a.arm === 'stage' && !(fixtures.stage && fixtures.stage.turn)) continue;
-      const offset = carrier(a.arm, a.t0).invert().multiply(m);
-      m = carrier(a.arm, Math.min(t, a.t1)).multiply(offset);
+      by = a;
+      carry(a, a.t0);
     }
     return m;
   };

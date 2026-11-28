@@ -8,6 +8,7 @@ import sys
 
 STAGE = int(sys.argv[1]) if len(sys.argv) > 1 else 99
 L = []
+TURN = [0]
 wires = [0]
 
 
@@ -33,7 +34,13 @@ def jumper(a, b, via=None, pz="P1", at=1.5, frm=None):
            "cut S5", "lift A mm=60", f"lay A {w}{f}", f"pinch {pz} on={w}.1 at={at}", f"release A {w}"]
     out += away()
     out += solder(f"{pin(a)}+{w}.1") + solder(f"{pin(b)}+{w}.2")
-    out += [f"unpinch {pz}", f"park {pz}", "stage to=0 tilt=0 at=0,0,0"]
+    out += [f"unpinch {pz}", f"park {pz}", "stage tilt=0 at=0,0,0", f"stage to={TURN[0]}"]
+    return out
+
+
+def jumper2(a, b, via, via2, pz="P1"):
+    out = jumper(a, b, via=via, pz=pz)
+    out[0] = out[0].replace(f" via={via}", f" via={via} via2={via2}")
     return out
 
 
@@ -53,7 +60,7 @@ def lap(part, lead, to, along, bend=True, pz="P1", at=3, frm=None, short=None, a
     out += list(after)
     # back from a station first (down and in), then turned home: a turn
     # and a move at once can sweep a pincer through the station
-    out += [f"unpinch {pz}", f"park {pz}", "stage tilt=0 at=0,0,0", "stage to=0"]
+    out += [f"unpinch {pz}", f"park {pz}", "stage tilt=0 at=0,0,0", f"stage to={TURN[0]}"]
     return out
 
 
@@ -95,16 +102,16 @@ if STAGE >= 3:
 #    collector's post): the anode onto its post on the side facing the
 #    collector's post, the cathode bent out from under the body toward it
 #    and jumped to it
-def cathode(lead, pz):
+def cathode(lead, pz, toward="0,1,0"):
     # bent with the stage home ("toward" is the cell's, not the stage's),
     # then cut 5 mm past the bend: its end just over the collector's post
-    return [f"bend {pz} on={lead} at=8 angle=90 toward=0,1,0",
+    return [f"bend {pz} on={lead} at=8 angle=90 toward={toward}",
             f"present {lead}.13.5 at=S4", f"trim S4 on={lead} at=13.5", "back S4",
-            f"park {pz}", "stage tilt=0 at=0,0,0", "stage to=0"]
+            f"park {pz}", "stage tilt=0 at=0,0,0", f"stage to={TURN[0]}"]
 
 
-# the left side LED first, then its capacitor; the right side the other
-# way round (D2's cathode jumper would stand where C2's comes in)
+# on each side the LED first, then its capacitor (the left side here, the
+# right with the capacitors below)
 if STAGE >= 4:
     L += lap("D1", "D1.1", "T1.2.tip", "0,1,0", bend=False, pz="P2", frm="0,0,1", out_to="-40,80,80")
     L += cathode("D1.2", "P1")
@@ -116,20 +123,33 @@ if STAGE >= 5:
     L += lap("C1", "C1.2", "T1.4.tip", "0,-1,0", bend=False, pz="P2", frm="0,0,1", out_to="-40,80,80",
              after=["bend P1 on=C1.1 at=8 angle=90 toward=0,-1,0"])
     L += jumper("C1.1.tip", "T1.3.tip", pz="P2", via="-9,4,-10")
-    L += lap("C2", "C2.2", "T1.9.tip", "0,-1,0", bend=False, pz="P2", frm="0,0,1", out_to="-40,80,80",
-             after=["bend P1 on=C2.1 at=8 angle=90 toward=0,-1,0"])
-    L += jumper("C2.1.tip", "T1.8.tip", pz="P1", via="9,4,-10")
-    L += lap("D2", "D2.1", "T1.7.tip", "0,1,0", bend=False, pz="P1", frm="0,0,1", out_to="-40,80,80")
-    L += cathode("D2.2", "P2")
-    L += jumper("D2.2.tip", "T1.8.tip", pz="P1", via="9,4,-10")
+    # the right side with the stage turned half round: the arm is not its
+    # own mirror image (its base turned, the tweezers' wrist to one side),
+    # so the left side's moves, x and y negated, work where a mirror in x
+    # does not; C2's lead bent outward, clear of Q2's base
+    TURN[0] = 180
+    L += ["stage to=180"]
+    L += lap("D2", "D2.1", "T1.7.tip", "0,-1,0", bend=False, pz="P2", frm="0,0,1", out_to="-40,80,80")
+    L += cathode("D2.2", "P1", toward="0,-1,0")
+    L += jumper("D2.2.tip", "T1.8.tip", pz="P2")
+    L += lap("C2", "C2.2", "T1.9.tip", "0,1,0", bend=False, pz="P2", frm="0,0,1", out_to="-40,80,80")
+    L += ["bend P1 on=C2.1 at=8 angle=90 toward=-1,0,0", "park P1"]
+    L += jumper("C2.1.tip", "T1.8.tip", pz="P2", via="-12,-4,-10")
+    TURN[0] = 0
+    L += ["stage to=0"]
 # 6. the battery snap (its leads kitted cut to 9 mm) set flat on the
-#    turntable at the VCC end, its leads toward the tile; a jumper from each
-#    up past the jaw to its post
+#    turntable beside the vise as the blinker's is, with the stage turned
+#    half round: the tile's VCC end away from the arm (on the arm's side
+#    the tool meets the jaw); a jumper from + up under the jaw's edge to
+#    VCC, and one from - up over the parts the tile's length to ground
 if STAGE >= 6:
-    L += ["pick A BT1 grasp=body", "lift A mm=60", "move A to=0,38,20",
-          "place A BT1 at=0,38,-56.4 rpy=0,0,0", "release A BT1"]
+    TURN[0] = 180
+    L += ["stage to=180", "pick A BT1 grasp=body", "lift A mm=60", "move A to=0,-38,20",
+          "place A BT1 at=0,-38,-56.4 rpy=0,0,180", "release A BT1"]
     L += away()
-    L += jumper("BT1.1.tip", "T1.5.tip", via="-4,22,-28", pz="P2")
-    L += jumper("BT1.2.tip", "T1.6.tip", via="24,0,-24", pz="P1")
+    L += jumper("BT1.1.tip", "T1.5.tip", pz="P1", via="4,-24,-34")
+    L += jumper2("BT1.2.tip", "T1.6.tip", "-1,-22,-28", "-14,0,25", pz="P2")
+    TURN[0] = 0
+    L += ["stage to=0"]
 L += ["inspect shorts", "check"]
 print("\n".join(L))

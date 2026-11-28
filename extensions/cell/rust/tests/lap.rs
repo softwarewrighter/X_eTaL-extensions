@@ -197,3 +197,34 @@ fn the_blinker_matches_its_netlist() {
         .count();
     assert_eq!(on8, 3);
 }
+
+#[test]
+fn the_multivibrator_matches_its_netlist() {
+    // the two-transistor multivibrator on the ground-plane tile (C24),
+    // every joint a lap; its two ground posts one conductor
+    let mut w = World::default();
+    let out = run(&mut w, include_str!("../../programs/multivibrator.cell"));
+    all_ok(&out);
+    let r = w.check_work();
+    assert!(r.ok && r.made == (8, 8), "{r:?}");
+    assert!(
+        w.joints
+            .iter()
+            .all(|j| j.result.as_deref() == Some("good") && j.lap >= 3.2),
+        "{:?}",
+        w.joints
+            .iter()
+            .filter(|j| j.result.as_deref() != Some("good") || j.lap < 3.2)
+            .collect::<Vec<_>>()
+    );
+    // the enameled jumpers that cross a lead are insulated there
+    let shorts = out.iter().find(|o| o.command == "inspect shorts").unwrap();
+    assert!(
+        shorts.events[0].starts_with("shorts: none; insulated:"),
+        "{:?}",
+        shorts.events
+    );
+    // the right side built with the stage turned half round, then home
+    assert!(out.iter().any(|o| o.command == "stage to=180"));
+    assert_eq!(out.last().unwrap().command, "check");
+}

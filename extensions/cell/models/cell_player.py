@@ -281,15 +281,21 @@ def _part_at(pid, t):
     events = [(a[2], "a", a) for a in s["attaches"] if a[0] == pid and a[2] <= t]
     events += [(p[1], "p", p) for p in s["places"] if p[0] == pid and p[1] <= t]
     events.sort(key=lambda e: e[0])
-    for _, kind, e in events:
+    held = None
+    for u, kind, e in events:
         if kind == "p":
+            # put where it settled; still carried if a hold goes on past it
+            # (a part let go onto the turntable settles, then rides it)
             m = _pose(e[2])
+            if held and u < held[3]:
+                m = _carrier(held[1], min(t, held[3])) @ (_carrier(held[1], u).inverted() @ m)
             continue
         _, by, t0, t1 = e
         if by != "stage" and by not in CELL["arms"]:
             continue
         if by == "stage" and "stage" not in CELL["fixtures"]:
             continue
+        held = e
         offset = _carrier(by, t0).inverted() @ m
         m = _carrier(by, min(t, t1)) @ offset
     return m
