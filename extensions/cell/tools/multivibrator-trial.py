@@ -91,24 +91,37 @@ if STAGE >= 3:
                     "bend P2 on=Q2.2 at=6 angle=90 toward=0.6,1,0"])
     L += jumper("Q2.1.tip", "T1.6.tip", via="9,-8,-12", pz="P1")
     L += jumper("Q2.2.tip", "T1.4.tip", via="0,9,-8", pz="P1")
-# 4. the capacitors between neighboring posts, on the one away from the
+# 4. the LEDs, before the capacitors (whose bodies would stand over the
+#    collector's post): the anode onto its post on the side facing the
+#    collector's post, the cathode bent out from under the body toward it
+#    and jumped to it
+def cathode(lead, pz):
+    # bent with the stage home ("toward" is the cell's, not the stage's),
+    # then cut 5 mm past the bend: its end just over the collector's post
+    return [f"bend {pz} on={lead} at=8 angle=90 toward=0,1,0",
+            f"present {lead}.13.5 at=S4", f"trim S4 on={lead} at=13.5", "back S4",
+            f"park {pz}", "stage tilt=0 at=0,0,0", "stage to=0"]
+
+
+# the left side LED first, then its capacitor; the right side the other
+# way round (D2's cathode jumper would stand where C2's comes in)
+if STAGE >= 4:
+    L += lap("D1", "D1.1", "T1.2.tip", "0,1,0", bend=False, pz="P2", frm="0,0,1", out_to="-40,80,80")
+    L += cathode("D1.2", "P1")
+    L += jumper("D1.2.tip", "T1.3.tip", pz="P2")
+# 5. the capacitors between neighboring posts, on the one away from the
 #    transistor (room): lapped onto it on the side facing the other, the
 #    other lead bent toward the transistor's post and jumped to it
-if STAGE >= 4:
+if STAGE >= 5:
     L += lap("C1", "C1.2", "T1.4.tip", "0,-1,0", bend=False, pz="P2", frm="0,0,1", out_to="-40,80,80",
              after=["bend P1 on=C1.1 at=8 angle=90 toward=0,-1,0"])
-    L += jumper("C1.1.tip", "T1.3.tip", pz="P2")
+    L += jumper("C1.1.tip", "T1.3.tip", pz="P2", via="-9,4,-10")
     L += lap("C2", "C2.2", "T1.9.tip", "0,-1,0", bend=False, pz="P2", frm="0,0,1", out_to="-40,80,80",
              after=["bend P1 on=C2.1 at=8 angle=90 toward=0,-1,0"])
-    L += jumper("C2.1.tip", "T1.8.tip", pz="P1")
-# 5. the LEDs: the anode onto its post on the side facing the collector's
-#    post. The cathode (to the collector's net) is not joined yet: under
-#    the LED's tall body nothing reaches it from above or the side, and
-#    the rig cannot bend an LED over (still to do: two pincer bends, out
-#    and down, laying the cathode's end alongside the collector's post)
-if STAGE >= 5:
-    L += lap("D1", "D1.1", "T1.2.tip", "0,1,0", bend=False, pz="P2", frm="0,0,1", out_to="-40,80,80")
+    L += jumper("C2.1.tip", "T1.8.tip", pz="P1", via="9,4,-10")
     L += lap("D2", "D2.1", "T1.7.tip", "0,1,0", bend=False, pz="P1", frm="0,0,1", out_to="-40,80,80")
+    L += cathode("D2.2", "P2")
+    L += jumper("D2.2.tip", "T1.8.tip", pz="P1", via="9,4,-10")
 # 6. the battery snap (its leads kitted cut to 9 mm) set flat on the
 #    turntable at the VCC end, its leads toward the tile; a jumper from each
 #    up past the jaw to its post
