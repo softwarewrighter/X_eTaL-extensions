@@ -653,6 +653,8 @@ What is simulated and what is illustrative:
 
 ## The two-transistor multivibrator
 
+![The multivibrator built, recorded from the live page (just ext cell record multivibrator, just videos cell multivibrator)](../videos/multivibrator.webp)
+
 `programs/multivibrator.cell` builds `circuits/multivibrator.toml` (two
 2N3904s, four resistors, two capacitors, two LEDs and a 9 V battery
 snap; eight nets) Manhattan style on a ground-plane tile, every joint a

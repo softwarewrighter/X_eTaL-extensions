@@ -171,9 +171,11 @@ def main():
         httpd.shutdown()
         httpd.server_close()
         shutil.rmtree(tmp, ignore_errors=True)
-    # every frame has the scene: brighter than the bare background
+    # every frame has the scene: brighter than the bare background, measured
+    # between the controls and the step list (the list, a dark panel over
+    # the right half, would bring a drawn frame under the line)
     stats = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(mp4), "-vf",
-                            "crop=900:600:360:40,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"],
+                            "crop=350:600:350:40,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"],
                            capture_output=True, text=True).stdout
     levels = [float(l.split("=")[1]) for l in stats.split() if l.startswith("lavfi.signalstats.YAVG=")]
     bare = [i + 1 for i, v in enumerate(levels) if v < 55]
