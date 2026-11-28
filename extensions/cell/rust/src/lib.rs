@@ -164,28 +164,145 @@ fn begin(args: &[Value]) -> Result<Value, OwnedError> {
     })
 }
 
-/// Commands tried on the session's cell: kept if every one is ok
-/// (`ok`, then each outcome as JSON, a line each), else the cell as it
-/// was and `no COMMAND: why`.
+/// The leads that touch and are not joined: shorts, each pair once.
+fn shorts(w: &world::World) -> Vec<(String, String)> {
+    w.leads_near(0.0)
+        .into_iter()
+        .filter(|(a, b, _)| !w.same_node(a, b))
+        .map(|(a, b, _)| (a, b))
+        .collect()
+}
+
+/// A program tried on a copy of a cell: the copy and the outcomes if
+/// every command is ok, every joint it makes or changes is good and it
+/// makes no short, else why not (`no COMMAND: why`, `no joint J: it came
+/// out weak`, `no short: A touches B`).
+fn try_on(
+    before: &world::World,
+    program: &[command::Command],
+) -> Result<(world::World, Vec<world::Outcome>), String> {
+    let mut w = before.clone();
+    let out = w.apply_all(program);
+    if let Some(o) = out.iter().find(|o| !o.ok) {
+        let why = o
+            .refused
+            .clone()
+            .or_else(|| o.stopped.clone())
+            .unwrap_or_default();
+        return Err(format!("no {}: {why}", o.command));
+    }
+    // a joint it made, or changed, that is not good: refused too, so a
+    // planner's search goes on to a candidate that makes it good
+    let bad = w.joints.iter().find(|j| {
+        j.result.as_deref().is_some_and(|r| r != "good")
+            && !before
+                .joints
+                .iter()
+                .any(|b| b.name == j.name && b.result == j.result)
+    });
+    if let Some(j) = bad {
+        return Err(format!(
+            "no joint {}: it came out {}",
+            j.name,
+            j.result.as_deref().unwrap_or_default()
+        ));
+    }
+    // leads it left touching that were not before
+    let was = shorts(before);
+    if let Some((a, b)) = shorts(&w).into_iter().find(|x| !was.contains(x)) {
+        return Err(format!("no short: {a} touches {b}"));
+    }
+    Ok((w, out))
+}
+
+/// Commands tried on the session's cell: kept if every one is ok and
+/// every joint they make is good (`ok`, then each outcome as JSON, a line
+/// each), else the cell as it was and why not.
 fn attempt(args: &[Value]) -> Result<Value, OwnedError> {
     let program = command::parse_program(&text(&args[0])?).map_err(OwnedError::invalid_argument)?;
     SESSION.with(|s| {
-        let mut w = s.borrow().clone();
-        let out = w.apply_all(&program);
-        if let Some(o) = out.iter().find(|o| !o.ok) {
-            let why = o
-                .refused
-                .clone()
-                .or_else(|| o.stopped.clone())
-                .unwrap_or_default();
-            return Ok(Value::Text(format!("no {}: {why}", o.command)));
+        let tried = try_on(&s.borrow(), &program);
+        match tried {
+            Err(why) => Ok(Value::Text(why)),
+            Ok((w, out)) => {
+                *s.borrow_mut() = w;
+                Ok(Value::Text(
+                    std::iter::once("ok\n".to_string())
+                        .chain(out.iter().map(|o| world::outcome_json(o) + "\n"))
+                        .collect(),
+                ))
+            }
         }
-        *s.borrow_mut() = w;
-        Ok(Value::Text(
-            std::iter::once("ok\n".to_string())
-                .chain(out.iter().map(|o| world::outcome_json(o) + "\n"))
-                .collect(),
-        ))
+    })
+}
+
+/// The line between candidate blocks given to `try_first`.
+pub const NEXT: &str = "#!next\n";
+
+/// A refusal as a planner's comment: its first line, padded or cut to
+/// 100 characters (as X_eTaL's `100 t_ake` gives it).
+fn refused_line(why: &str) -> String {
+    let first: String = why.lines().next().unwrap_or("").chars().take(100).collect();
+    format!("# refused: {first:<100}\n")
+}
+
+/// Candidate blocks (each ending with a newline, `#!next` lines between)
+/// tried side by side, a batch the size of the machine's cores at a time,
+/// each on its own copy of the session's cell: the first in order that
+/// `attempt` would keep is kept, and the text is a comment for each
+/// refused before it, then that block; `#!none` after them all if none
+/// is. What a search that tried them one by one would write, sooner.
+fn try_first(args: &[Value]) -> Result<Value, OwnedError> {
+    let all = text(&args[0])?;
+    let blocks: Vec<&str> = all.split(NEXT).filter(|b| !b.is_empty()).collect();
+    // a block that does not parse is refused, said why, as the simulator
+    // refuses one that does not run
+    let programs: Vec<Result<Vec<command::Command>, String>> = blocks
+        .iter()
+        .map(|b| command::parse_program(b).map_err(|e| format!("no parse: {e}")))
+        .collect();
+    let cores = std::thread::available_parallelism().map_or(4, std::num::NonZero::get);
+    SESSION.with(|s| {
+        let base = s.borrow().clone();
+        let mut said = String::new();
+        for (batch, chunk) in programs.chunks(cores).enumerate() {
+            let tried: Vec<Result<(world::World, Vec<world::Outcome>), String>> =
+                std::thread::scope(|scope| {
+                    let handles: Vec<_> = chunk
+                        .iter()
+                        .map(|p| {
+                            let base = &base;
+                            std::thread::Builder::new()
+                                .stack_size(64 << 20)
+                                .spawn_scoped(scope, move || match p {
+                                    Ok(p) => try_on(base, p),
+                                    Err(why) => Err(why.clone()),
+                                })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| match h {
+                            Ok(h) => h
+                                .join()
+                                .unwrap_or_else(|_| Err("no: the trial panicked".into())),
+                            Err(e) => Err(format!("no: no thread ({e})")),
+                        })
+                        .collect()
+                });
+            for (k, t) in tried.into_iter().enumerate() {
+                match t {
+                    Ok((w, _)) => {
+                        *s.borrow_mut() = w;
+                        said.push_str(blocks[batch * cores + k]);
+                        return Ok(Value::Text(said));
+                    }
+                    Err(why) => said.push_str(&refused_line(&why)),
+                }
+            }
+        }
+        said.push_str("#!none\n");
+        Ok(Value::Text(said))
     })
 }
 
@@ -272,6 +389,19 @@ fn joined(args: &[Value]) -> Result<Value, OwnedError> {
     })
 }
 
+/// The session's stage turned, degrees, -180 to 180 (where a block
+/// returns it to; the stage's own angle may have wound past a turn).
+fn stage(_: &[Value]) -> Result<Value, OwnedError> {
+    SESSION.with(|s| {
+        let a = (s.borrow().stage + 180.0).rem_euclid(360.0) - 180.0;
+        Ok(Value::Text(command::num(if a == -180.0 {
+            180.0
+        } else {
+            a
+        })))
+    })
+}
+
 /// The arm's rig as JSON.
 fn rig(_: &[Value]) -> Result<Value, OwnedError> {
     Ok(Value::Text(
@@ -295,11 +425,74 @@ xetal_ext_sdk::xetal_extension! {
         scene: 2, "Char -> Char -> Char", "name program: the program run on a new cell, written as a scene for the players (cell(...), rig, track, step, ...).";
         rig: 0, "Unit -> Char", "The arm's rig as JSON: its joints' DH parameters, limits, speeds and home.";
         begin: 1, "Char -> Char", "A new session cell for a circuit (the planner's): the reset's outcome.";
-        attempt: 1, "Char -> Char", "Commands tried on the session's cell: kept if all are ok (ok, then the outcomes), else the cell as it was and: no COMMAND: why.";
+        attempt: 1, "Char -> Char", "Commands tried on the session's cell: kept if all are ok, every joint they make is good and they make no short (ok, then the outcomes), else the cell as it was and: no COMMAND: why.";
         frame: 1, "Char -> Char", "Where a frame of the session's cell is now: x y z, mm.";
         kind: 1, "Char -> Char", "A part of the session's cell: its kind, then kitted if its leads came cut.";
         next_wire: 0, "Unit -> Char", "The id the session's next wire will have.";
         common: 1, "Char -> Char", "A part's pins that are one conductor (a ground plane's posts), space between.";
         joined: 1, "Char -> Char", "The pins a pin of the session's cell is soldered to, space between.";
+        stage: 0, "Unit -> Char", "The session's stage turned, degrees.";
+        try_first: 1, "Char -> Char", "Candidate blocks (#!next lines between) tried side by side on copies of the session's cell: a comment for each refused before the first kept, then it; #!none if none is.";
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{NEXT, attempt, begin, try_first};
+    use xetal_ext_sdk::Value;
+
+    fn said(v: Value) -> String {
+        match v {
+            Value::Text(t) => t,
+            other => panic!("{other:?}"),
+        }
+    }
+
+    /// Candidates tried side by side say and keep what trying them one
+    /// by one would: the refusals before the first kept, then it.
+    #[test]
+    fn try_first_is_trying_one_by_one() {
+        let start = "tool A tweezers\npick A U1 grasp=ends\nplace A U1 at=0,0,-24 rpy=180,0,90\nvise close\nrelease A U1\nlift A mm=60\n";
+        // refused (no such part), a jumper lapped 1.5 mm (weak: refused
+        // too), then
+        // two that are taken: the first of them is kept
+        let blocks = [
+            "pick A R9 grasp=body\n",
+            "wire S5 awg=30 lap=1.5 span=U1.4.tip+U1.8.tip enamel=yes\npick A W1 grasp=middle\ncut S5\nlift A mm=60\nlay A W1\npinch P1 on=W1.1 at=1.5\nrelease A W1\nlift A mm=60\nmove A to=0,60,60\njoints A 0 0 0 0 90 0\npresent U1.4+W1.1 at=S1\ntouch S1 at=U1.4+W1.1 dwell=1.5 temp=400\nfeed S1 mm=2 rate=1\nback S1\nwait until=U1.4+W1.1 below=100\n",
+            "lift A mm=10\n",
+            "lift A mm=20\n",
+        ];
+        let joined: String = blocks.iter().map(|b| format!("{b}{NEXT}")).collect();
+        // one by one
+        said(begin(&[Value::Text("blinker".into())]).unwrap());
+        let r = said(attempt(&[Value::Text(start.into())]).unwrap());
+        assert!(r.starts_with("ok"), "{r}");
+        let mut one = String::new();
+        for b in blocks {
+            let r = said(attempt(&[Value::Text(b.into())]).unwrap());
+            if r.starts_with("ok") {
+                one.push_str(b);
+                break;
+            }
+            one.push_str(&super::refused_line(&r));
+        }
+        let after_one = super::SESSION.with(|s| s.borrow().to_json());
+        // side by side
+        said(begin(&[Value::Text("blinker".into())]).unwrap());
+        said(attempt(&[Value::Text(start.into())]).unwrap());
+        let two = said(try_first(&[Value::Text(joined)]).unwrap());
+        let after_two = super::SESSION.with(|s| s.borrow().to_json());
+        assert_eq!(one, two);
+        assert!(two.ends_with("lift A mm=10\n"), "{two}");
+        assert_eq!(two.matches("# refused: ").count(), 2, "{two}");
+        assert!(two.contains("# refused: no joint U1.4+W1.1"), "{two}");
+        assert_eq!(after_one, after_two);
+        // none taken: every refusal, then the marker
+        let none =
+            said(try_first(&[Value::Text(format!("pick A R9 grasp=body\n{NEXT}"))]).unwrap());
+        assert!(
+            none.ends_with("#!none\n") && none.starts_with("# refused: no pick A R9"),
+            "{none}"
+        );
     }
 }

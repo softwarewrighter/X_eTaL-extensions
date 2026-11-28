@@ -21,7 +21,7 @@ thread_local! {
 }
 
 /// The programs the page offers, as `programs/NAME.cell` has them.
-pub const PROGRAMS: [(&str, &str); 21] = [
+pub const PROGRAMS: [(&str, &str); 22] = [
     ("solder", include_str!("../../programs/solder.cell")),
     (
         "solder-stations",
@@ -44,6 +44,10 @@ pub const PROGRAMS: [(&str, &str); 21] = [
     (
         "multivibrator",
         include_str!("../../programs/multivibrator.cell"),
+    ),
+    (
+        "multivibrator-planned",
+        include_str!("../../programs/multivibrator-planned.cell"),
     ),
     ("plan", include_str!("../../programs/plan.cell")),
     (

@@ -61,8 +61,10 @@
 ## reset's outcome as JSON.
 "b_egin : text -> text"         ffi:b_ind< "cell/begin"
 ## ce:a_ttempt commands: the commands tried on the session's cell: kept
-## if every one is ok ("ok", then each outcome as JSON, a line each),
-## else the cell as it was and "no COMMAND: why". The simulator is the
+## if every one is ok, every joint they make is good and they leave no
+## leads touching that were not ("ok", then each outcome as JSON, a line
+## each), else the cell as it was and "no COMMAND: why" (or "no joint J:
+## it came out weak", "no short: A touches B"). The simulator is the
 ## authority: a planner proposes, it disposes.
 "a_ttempt : text -> text"       ffi:b_ind< "cell/attempt"
 ## ce:f_rame name: where a frame of the session's cell is now (U1.3.tip,
@@ -79,6 +81,17 @@
 ## ce:j_oined pin: the pins a pin of the session's cell is soldered to,
 ## a space between (empty: none yet).
 "j_oined : text -> text"        ffi:b_ind< "cell/joined"
+## ce:s_tage @: how far the session's stage is turned, degrees ("0",
+## "180"): where a planner's block returns it.
+"s_tage : unit -> text"         ffi:b_ind< "cell/stage"
+## ce:t_ryFirst blocks: candidate blocks, each ending with a newline and
+## a "#!next" line after each, tried side by side on copies of the
+## session's cell (a batch the size of the machine's cores at a time):
+## the first in order ce:a_ttempt would keep is kept, and the text is a
+## "# refused: " comment for each refused before it, then that block;
+## "#!none" after them all if none is -- what trying them one by one
+## would write, sooner.
+"t_ryFirst : text -> text"      ffi:b_ind< "cell/try_first"
 ## ce:r_ig @: the arm's rig as JSON -- each joint's DH parameters
 ## (alpha, a, d, offset), its limits, top speed and acceleration, and
 ## the home pose; every arm in the cell is this arm.

@@ -265,3 +265,28 @@ fn a_pincer_on_a_to92_lead_is_its_heatsink() {
     // and stays far under its rating (260 C for 10 s) either way
     assert!(!w.part("Q1").unwrap().damaged);
 }
+
+#[test]
+fn the_planned_multivibrator_matches_its_netlist() {
+    // the planner's own build of the multivibrator (CellPlan.xtl from
+    // nets/multivibrator.net), beside the hand build: every net, every
+    // joint a good lap, no short
+    let mut w = World::default();
+    let out = run(
+        &mut w,
+        include_str!("../../programs/multivibrator-planned.cell"),
+    );
+    all_ok(&out);
+    let r = w.check_work();
+    assert!(r.ok && r.made == (8, 8), "{r:?}");
+    assert!(
+        w.joints
+            .iter()
+            .all(|j| j.result.as_deref() == Some("good") && j.lap >= 3.2),
+        "{:?}",
+        w.joints
+            .iter()
+            .filter(|j| j.result.as_deref() != Some("good") || j.lap < 3.2)
+            .collect::<Vec<_>>()
+    );
+}

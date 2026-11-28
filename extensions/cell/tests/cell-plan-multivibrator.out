@@ -1,0 +1,925 @@
+# planned by CellPlan.xtl (cp:b_uild) from a netlist, each step tried on the simulator: 8 nets
+reset circuit=multivibrator
+tool A tweezers
+pick A T1 grasp=body
+place A T1 at=0,0,-24 rpy=0,0,90
+vise close
+release A T1
+lift A mm=60
+wire S5 awg=30 span=T1.5.tip+T1.10.tip lap=3.2 enamel=yes
+pick A W1 grasp=middle
+cut S5
+lift A mm=60
+lay A W1
+pinch P1 on=W1.1 at=1.5
+release A W1
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.5+W1.1 at=S1
+touch S1 at=T1.5+W1.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.5+W1.1 below=100
+inspect T1.5+W1.1
+present T1.10+W1.2 at=S1
+touch S1 at=T1.10+W1.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.10+W1.2 below=100
+inspect T1.10+W1.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+pick A R1 grasp=body
+lift A mm=60
+insert A on=R1.2 at=12
+form angle=90
+lift A mm=30
+shear A on=R1.2 at=17.2
+lift A mm=60
+bring A R1.2 to=T1.2.tip along=-0.401,-0.916,0.0 lap=3.2
+pinch P2 on=R1.2 at=3
+release A R1
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.2+R1.2 at=S1
+touch S1 at=T1.2+R1.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.2+R1.2 below=100
+inspect T1.2+R1.2
+present R1.1.10 at=S4
+trim S4 on=R1.1 at=10
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=0
+pick A R2 grasp=body
+lift A mm=60
+insert A on=R2.2 at=12
+form angle=90
+lift A mm=30
+shear A on=R2.2 at=17.2
+lift A mm=60
+bring A R2.2 to=T1.4.tip along=-0.401,0.916,0.0 lap=3.2
+pinch P2 on=R2.2 at=3
+release A R2
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.4+R2.2 at=S1
+touch S1 at=T1.4+R2.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.4+R2.2 below=100
+inspect T1.4+R2.2
+present R2.1.10 at=S4
+trim S4 on=R2.1 at=10
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no stage tilt=0 at=0,0,0: collision: pincer P1's housing with station S5's wire at 348.706 s        
+pick A R3 grasp=body
+lift A mm=60
+insert A on=R3.2 at=12
+form angle=90
+lift A mm=30
+shear A on=R3.2 at=17.2
+lift A mm=60
+bring A R3.2 to=T1.9.tip along=1.0,0.0,0.0 lap=3.2
+pinch P1 on=R3.2 at=3
+release A R3
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.9+R3.2 at=S1
+touch S1 at=T1.9+R3.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.9+R3.2 below=100
+inspect T1.9+R3.2
+present R3.1.10 at=S4
+trim S4 on=R3.1 at=10
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+pick A R4 grasp=body
+lift A mm=60
+insert A on=R4.2 at=12
+form angle=90
+lift A mm=30
+shear A on=R4.2 at=17.2
+lift A mm=60
+bring A R4.2 to=T1.7.tip along=0.401,-0.916,0.0 lap=3.2
+pinch P1 on=R4.2 at=3
+release A R4
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.7+R4.2 at=S1
+touch S1 at=T1.7+R4.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.7+R4.2 below=100
+inspect T1.7+R4.2
+present R4.1.10 at=S4
+trim S4 on=R4.1 at=10
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W2: collision: W2.2 lead with R2.2 lead at 439.078 s                                       
+# refused: no lay A W2: collision: W2.2 lead with R2.2 lead at 439.078 s                                       
+wire S5 awg=30 span=R1.1.tip+T1.5.tip lap=3.2 via=0.0,0.0,-15.116 enamel=yes
+pick A W2 grasp=middle
+cut S5
+lift A mm=60
+lay A W2
+pinch P1 on=W2.1 at=1.5
+release A W2
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R1.1+W2.1 at=S1
+touch S1 at=R1.1+W2.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R1.1+W2.1 below=100
+inspect R1.1+W2.1
+present T1.5+W2.2 at=S1
+touch S1 at=T1.5+W2.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.5+W2.2 below=100
+inspect T1.5+W2.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=R2.1.tip+T1.5.tip lap=3.2 enamel=yes
+pick A W3 grasp=middle
+cut S5
+lift A mm=60
+lay A W3
+pinch P1 on=W3.1 at=1.5
+release A W3
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R2.1+W3.1 at=S1
+touch S1 at=R2.1+W3.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R2.1+W3.1 below=100
+inspect R2.1+W3.1
+present T1.5+W3.2 at=S1
+touch S1 at=T1.5+W3.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.5+W3.2 below=100
+inspect T1.5+W3.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=R3.1.tip+T1.5.tip lap=3.2 enamel=yes
+pick A W4 grasp=middle
+cut S5
+lift A mm=60
+lay A W4
+pinch P1 on=W4.1 at=1.5
+release A W4
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R3.1+W4.1 at=S1
+touch S1 at=R3.1+W4.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R3.1+W4.1 below=100
+inspect R3.1+W4.1
+present T1.5+W4.2 at=S1
+touch S1 at=T1.5+W4.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.5+W4.2 below=100
+inspect T1.5+W4.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no joint R4.1+W5.1: it came out starved                                                             
+# refused: no joint R4.1+W5.1: it came out starved                                                             
+wire S5 awg=30 span=R4.1.tip+T1.5.tip lap=3.2 via=0.0,0.0,-15.116 enamel=yes
+pick A W5 grasp=middle
+cut S5
+lift A mm=60
+lay A W5
+pinch P1 on=W5.1 at=1.5
+release A W5
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R4.1+W5.1 at=S1
+touch S1 at=R4.1+W5.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R4.1+W5.1 below=100
+inspect R4.1+W5.1
+present T1.5+W5.2 at=S1
+touch S1 at=T1.5+W5.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.5+W5.2 below=100
+inspect T1.5+W5.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no bring A Q1.2 to=T1.9.tip along=1,0,0 from=0,0,1 lap=3.2: Q1.2's lead is straight: bend its end fi
+# refused: no bring A Q1.2 to=T1.9.tip along=0,1,0 from=0,0,1 lap=3.2: Q1.2's lead is straight: bend its end fi
+# refused: no bring A Q1.2 to=T1.9.tip along=1,0,0 from=0,0,1 lap=3.2: Q1.2's lead is straight: bend its end fi
+# refused: no bring A Q1.2 to=T1.9.tip along=0,1,0 from=0,0,1 lap=3.2: Q1.2's lead is straight: bend its end fi
+# refused: no bring A Q1.2 to=T1.9.tip along=1,-1,0 from=1,1,1 lap=3.2: Q1.2's lead is straight: bend its end f
+# refused: no bring A Q1.2 to=T1.9.tip along=-1,1,0 from=1,1,1 lap=3.2: Q1.2's lead is straight: bend its end f
+pick A Q1 grasp=body
+lift A mm=60
+bring A Q1.3 to=T1.3.tip along=-1.0,0.0,0.0 lap=3.2 from=0,0,1
+pinch P2 on=Q1.3 at=3
+release A Q1
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.3+Q1.3 at=S1
+touch S1 at=T1.3+Q1.3 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.3+Q1.3 below=100
+inspect T1.3+Q1.3
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W6: collision: W6.1 lead with W2.2 lead at 969.553 s                                       
+# refused: no lay A W6: collision: W6.1 lead with W2.2 lead at 969.553 s                                       
+# refused: no lay A W6: collision: W6.1 lead with W2.2 lead at 969.857 s                                       
+# refused: no lay A W6: collision: W6.1 lead with W2.2 lead at 970.019 s                                       
+# refused: no lay A W6: collision: arm A's tool with W2.2 lead at 969.758 s                                    
+# refused: no lay A W6 from=-0.253,0.967,0.8: collision: arm A's tool with R2.2 lead at 969.577 s              
+# refused: no lay A W6 from=-0.253,0.967,0.8: collision: arm A's tool with R2.2 lead at 969.577 s              
+wire S5 awg=30 span=Q1.2.tip+T1.9.tip lap=3.2 via=-2.011,7.68,-13.2 enamel=yes
+pick A W6 grasp=middle
+cut S5
+lift A mm=60
+lay A W6 from=-0.253,0.967,0.8
+pinch P1 on=W6.1 at=1.5
+release A W6
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present Q1.2+W6.1 at=S1
+touch S1 at=Q1.2+W6.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=Q1.2+W6.1 below=100
+inspect Q1.2+W6.1
+present T1.9+W6.2 at=S1
+touch S1 at=T1.9+W6.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.9+W6.2 below=100
+inspect T1.9+W6.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W7: collision: W7.2 lead with W2.1 lead at 1071.407 s                                      
+# refused: no lay A W7: collision: W7.2 lead with W2.1 lead at 1071.407 s                                      
+# refused: no lay A W7: collision: arm A's tool with W2.2 lead at 1071.972 s                                   
+# refused: no lay A W7: collision: arm A's tool with W2.2 lead at 1072.109 s                                   
+# refused: no lay A W7: collision: W7.2 lead with W2.1 lead at 1071.51 s                                       
+# refused: no lay A W7 from=-0.661,-0.75,0.8: collision: W7.2 lead with W2.1 lead at 1071.143 s                
+# refused: no lay A W7 from=-0.661,-0.75,0.8: collision: W7.2 lead with W2.1 lead at 1071.143 s                
+# refused: no lay A W7 from=-0.661,-0.75,0.8: collision: W7.2 lead with W2.1 lead at 1071.377 s                
+# refused: no lay A W7 from=-0.661,-0.75,0.8: collision: W7.2 lead with W2.1 lead at 1071.377 s                
+# refused: no lay A W7 from=-0.661,-0.75,0.15: collision: W7.2 lead with R1 body at 1070.682 s                 
+# refused: no lay A W7 from=0.75,-0.661,0.15: collision: W7.1 lead with R4 body at 1070.097 s                  
+# refused: no lay A W7 from=-0.75,0.661,0.15: collision: arm A's tool with R1.2 lead at 1071.217 s             
+# refused: no lay A W7 from=-0.661,-0.75,0.15: collision: W7.2 lead with R1 body at 1070.682 s                 
+# refused: no lay A W7 from=-0.661,-0.75,0.15: collision: W7.2 lead with R1 body at 1070.787 s                 
+# refused: no lay A W7 from=0.75,-0.661,0.15: collision: W7.1 lead with W5.1 lead at 1070.184 s                
+wire S5 awg=30 span=Q1.1.tip+T1.1.tip lap=3.2 via=0.0,-16.64,-8.2 enamel=yes
+pick A W7 grasp=middle
+cut S5
+lift A mm=60
+lay A W7
+pinch P1 on=W7.1 at=1.5
+release A W7
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present Q1.1+W7.1 at=S1
+touch S1 at=Q1.1+W7.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=Q1.1+W7.1 below=100
+inspect Q1.1+W7.1
+present T1.1+W7.2 at=S1
+touch S1 at=T1.1+W7.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.1+W7.2 below=100
+inspect T1.1+W7.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+pick A Q2 grasp=body
+lift A mm=60
+bring A Q2.3 to=T1.8.tip along=1.0,0.0,0.0 lap=3.2 from=0,0,1
+pinch P1 on=Q2.3 at=3
+release A Q2
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.8+Q2.3 at=S1
+touch S1 at=T1.8+Q2.3 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.8+Q2.3 below=100
+inspect T1.8+Q2.3
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W8: collision: arm A's tool with Q1 body at 1206.235 s                                     
+# refused: no lay A W8: collision: arm A's tool with Q1 body at 1206.235 s                                     
+# refused: no lay A W8: collision: arm A's tool with Q1 body at 1206.294 s                                     
+# refused: no lay A W8: collision: arm A's tool with Q1 body at 1206.468 s                                     
+# refused: no lay A W8: collision: W8.2 lead with W6.2 lead at 1206.541 s                                      
+# refused: no lay A W8 from=0.253,0.967,0.8: collision: W8.1 lead with R3.2 lead at 1206.402 s                 
+# refused: no lay A W8 from=0.253,0.967,0.8: collision: W8.1 lead with R3.2 lead at 1206.402 s                 
+# refused: no lay A W8 from=0.253,0.967,0.8: collision: W8.2 lead with W2.2 lead at 1206.714 s                 
+# refused: no lay A W8 from=0.253,0.967,0.8: collision: W8.2 lead with W2.2 lead at 1206.714 s                 
+# refused: no lay A W8 from=0.253,0.967,0.15: collision: W8.1 lead with W4.2 lead at 1205.836 s                
+# refused: no lay A W8 from=-0.967,0.253,0.15: collision: W8.1 lead with W6.1 lead at 1205.805 s               
+# refused: no lay A W8 from=0.967,-0.253,0.15: collision: arm A's tool with W2.2 lead at 1206.298 s            
+# refused: no lay A W8 from=0.253,0.967,0.15: collision: W8.1 lead with W4.2 lead at 1205.836 s                
+# refused: no lay A W8 from=0.253,0.967,0.15: collision: W8.1 lead with W4.2 lead at 1205.951 s                
+# refused: no lay A W8 from=-0.967,0.253,0.15: collision: W8.1 lead with W6.1 lead at 1205.912 s               
+wire S5 awg=30 span=Q2.2.tip+T1.4.tip lap=3.2 via=0.0,9.02,-8.2 enamel=yes
+pick A W8 grasp=middle
+cut S5
+lift A mm=60
+lay A W8
+pinch P1 on=W8.1 at=1.5
+release A W8
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present Q2.2+W8.1 at=S1
+touch S1 at=Q2.2+W8.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=Q2.2+W8.1 below=100
+inspect Q2.2+W8.1
+present T1.4+W8.2 at=S1
+touch S1 at=T1.4+W8.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.4+W8.2 below=100
+inspect T1.4+W8.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W9: collision: W9.1 lead with W5.2 lead at 1283.587 s                                      
+# refused: no lay A W9: collision: W9.1 lead with W5.2 lead at 1283.587 s                                      
+# refused: no lay A W9: collision: arm A's tool with Q1 body at 1283.502 s                                     
+# refused: no lay A W9: collision: arm A's tool with Q1 body at 1283.637 s                                     
+# refused: no lay A W9: collision: W9.1 lead with W5.2 lead at 1283.709 s                                      
+# refused: no lay A W9 from=0.209,-0.978,0.8: collision: W9.1 lead with W5.1 lead at 1283.489 s                
+# refused: no lay A W9 from=0.209,-0.978,0.8: collision: W9.1 lead with W5.1 lead at 1283.489 s                
+# refused: no lay A W9 from=0.209,-0.978,0.8: collision: W9.1 lead with W5.2 lead at 1283.984 s                
+# refused: no lay A W9 from=0.209,-0.978,0.8: collision: W9.1 lead with W5.2 lead at 1283.984 s                
+# refused: no lay A W9 from=0.209,-0.978,0.15: collision: W9.1 lead with R4 body at 1282.318 s                 
+# refused: no lay A W9 from=0.978,0.209,0.15: collision: W9.2 lead with R4.2 lead at 1283.043 s                
+# refused: no lay A W9 from=-0.978,-0.209,0.15: collision: arm A's tool with R1.2 lead at 1283.012 s           
+# refused: no lay A W9 from=0.209,-0.978,0.15: collision: W9.1 lead with R4 body at 1282.318 s                 
+# refused: no lay A W9 from=0.209,-0.978,0.15: collision: W9.1 lead with R4 body at 1282.386 s                 
+# refused: no lay A W9 from=0.978,0.209,0.15: collision: W9.2 lead with R4.2 lead at 1283.112 s                
+wire S5 awg=30 span=Q2.1.tip+T1.1.tip lap=3.2 via=0.0,-16.64,-8.2 enamel=yes
+pick A W9 grasp=middle
+cut S5
+lift A mm=60
+lay A W9
+pinch P1 on=W9.1 at=1.5
+release A W9
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present Q2.1+W9.1 at=S1
+touch S1 at=Q2.1+W9.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=Q2.1+W9.1 below=100
+inspect Q2.1+W9.1
+present T1.1+W9.2 at=S1
+touch S1 at=T1.1+W9.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.1+W9.2 below=100
+inspect T1.1+W9.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+pick A D1 grasp=body
+lift A mm=60
+bring A D1.1 to=T1.2.tip along=-1.0,0.0,0.0 lap=3.2 from=0,0,1
+pinch P2 on=D1.1 at=3
+release A D1
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.2+D1.1 at=S1
+touch S1 at=T1.2+D1.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.2+D1.1 below=100
+inspect T1.2+D1.1
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W10: collision: W10.1 lead with D1 body at 1452.117 s                                      
+# refused: no lay A W10: collision: W10.1 lead with D1 body at 1452.117 s                                      
+# refused: no lay A W10: collision: W10.1 lead with D1 body at 1452.528 s                                      
+# refused: no lay A W10: collision: W10.1 lead with D1 body at 1452.6 s                                        
+# refused: no lay A W10: collision: W10.1 lead with D1 body at 1452.219 s                                      
+wire S5 awg=30 span=D1.2.tip+T1.3.tip lap=3.2 via=-10.205,-5.782,-18.2 enamel=yes
+pick A W10 grasp=middle
+cut S5
+lift A mm=60
+lay A W10 from=-0.87,-0.493,0.8
+pinch P1 on=W10.1 at=1.5
+release A W10
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present D1.2+W10.1 at=S1
+touch S1 at=D1.2+W10.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=D1.2+W10.1 below=100
+inspect D1.2+W10.1
+present T1.3+W10.2 at=S1
+touch S1 at=T1.3+W10.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.3+W10.2 below=100
+inspect T1.3+W10.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+pick A D2 grasp=body
+lift A mm=60
+bring A D2.1 to=T1.7.tip along=1.0,0.0,0.0 lap=3.2 from=0,0,1
+pinch P1 on=D2.1 at=3
+release A D2
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.7+D2.1 at=S1
+touch S1 at=T1.7+D2.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.7+D2.1 below=100
+inspect T1.7+D2.1
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W11: collision: W11.1 lead with D2 body at 1622.218 s                                      
+# refused: no lay A W11: collision: W11.1 lead with D2 body at 1622.218 s                                      
+# refused: no lay A W11: collision: W11.1 lead with D2 body at 1622.61 s                                       
+# refused: no lay A W11: collision: W11.1 lead with D2 body at 1622.682 s                                      
+# refused: no lay A W11: collision: W11.1 lead with D2 body at 1622.328 s                                      
+# refused: no lay A W11 from=0.87,-0.493,0.8: collision: arm A's tool with W9.1 lead at 1623.622 s             
+# refused: no lay A W11 from=0.87,-0.493,0.8: collision: arm A's tool with W9.1 lead at 1623.622 s             
+wire S5 awg=30 span=D2.2.tip+T1.8.tip lap=3.2 via=10.205,-5.782,-13.2 enamel=yes
+pick A W11 grasp=middle
+cut S5
+lift A mm=60
+lay A W11 from=0.87,-0.493,0.8
+pinch P1 on=W11.1 at=1.5
+release A W11
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present D2.2+W11.1 at=S1
+touch S1 at=D2.2+W11.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=D2.2+W11.1 below=100
+inspect D2.2+W11.1
+present T1.8+W11.2 at=S1
+touch S1 at=T1.8+W11.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.8+W11.2 below=100
+inspect T1.8+W11.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+pick A C1 grasp=body
+lift A mm=60
+bring A C1.2 to=T1.4.tip along=-1.0,0.0,0.0 lap=3.2 from=0,0,1
+pinch P2 on=C1.2 at=3
+release A C1
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.4+C1.2 at=S1
+touch S1 at=T1.4+C1.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.4+C1.2 below=100
+inspect T1.4+C1.2
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.395 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.395 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.807 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.899 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.587 s                                      
+# refused: no lay A W12 from=-0.861,0.508,0.8: collision: W12.2 lead with W6.1 lead at 1778.707 s              
+# refused: no lay A W12 from=-0.861,0.508,0.8: collision: W12.2 lead with W6.1 lead at 1778.707 s              
+# refused: no lay A W12 from=-0.861,0.508,0.8: collision: W12.2 lead with W6.1 lead at 1779.034 s              
+# refused: no lay A W12 from=-0.861,0.508,0.8: collision: W12.2 lead with W6.1 lead at 1779.034 s              
+# refused: no lay A W12 from=-0.861,0.508,0.15: collision: arm A's tool with W6.1 lead at 1778.377 s           
+# refused: no lay A W12 from=-0.508,-0.861,0.15: collision: arm A's tool with W7.1 lead at 1778.125 s          
+# refused: no lay A W12 from=0.508,0.861,0.15: collision: W12.2 lead with W1.2 lead at 1777.665 s              
+# refused: no lay A W12 from=-0.861,0.508,0.15: collision: arm A's tool with W6.1 lead at 1778.377 s           
+# refused: no lay A W12 from=-0.861,0.508,0.15: collision: W12.2 lead with W6.1 lead at 1778.592 s             
+# refused: no lay A W12 from=-0.508,-0.861,0.15: collision: W12.2 lead with W7.1 lead at 1778.506 s            
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.426 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.092 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.426 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.092 s                                      
+#!none
+# refused: no lay A W12: collision: W12.2 lead with D1 body at 1777.599 s                                      
+# refused: no lay A W12: collision: W12.2 lead with D1 body at 1777.599 s                                      
+# refused: no lay A W12: collision: W12.2 lead with D1 body at 1778.013 s                                      
+# refused: no lay A W12: collision: W12.2 lead with D1 body at 1778.082 s                                      
+# refused: no lay A W12: collision: W12.2 lead with D1 body at 1777.718 s                                      
+# refused: no lay A W12 from=-1,0,0.8: collision: arm A's tool with Q1.1 lead at 1778.949 s                    
+# refused: no lay A W12 from=-1,0,0.8: collision: arm A's tool with Q1.1 lead at 1778.949 s                    
+# refused: no lay A W12 from=-1,0,0.8: collision: arm A's tool with Q1 body at 1779.122 s                      
+# refused: no lay A W12 from=-1,0,0.8: collision: arm A's tool with Q1 body at 1779.122 s                      
+# refused: no lay A W12 from=-1,0,0.15: collision: arm A's tool with Q1.1 lead at 1778.521 s                   
+# refused: no lay A W12 from=0,-1,0.15: collision: arm A's tool with R1 body at 1777.481 s                     
+# refused: no lay A W12 from=0,1,0.15: collision: arm A's tool with R2 body at 1777.469 s                      
+# refused: no lay A W12 from=-1,0,0.15: collision: arm A's tool with Q1.1 lead at 1778.521 s                   
+# refused: no lay A W12 from=-1,0,0.15: collision: W12.1 lead with T1 body at 1778.795 s                       
+# refused: no lay A W12 from=0,-1,0.15: collision: W12.1 lead with W2.1 lead at 1777.567 s                     
+# refused: no lay A W12: collision: W12.2 lead with D1 body at 1778.633 s                                      
+# refused: no lay A W12: collision: W12.2 lead with D1 body at 1778.276 s                                      
+# refused: no lay A W12: collision: W12.2 lead with D1 body at 1778.633 s                                      
+# refused: no lay A W12: collision: W12.2 lead with D1 body at 1778.276 s                                      
+#!none
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.317 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.317 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.768 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.84 s                                       
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.452 s                                      
+# refused: no lay A W12 from=-0.873,0.488,0.8: collision: W12.2 lead with W6.1 lead at 1778.6 s                
+# refused: no lay A W12 from=-0.873,0.488,0.8: collision: W12.2 lead with W6.1 lead at 1778.6 s                
+# refused: no lay A W12 from=-0.873,0.488,0.8: collision: W12.2 lead with W6.1 lead at 1778.901 s              
+# refused: no lay A W12 from=-0.873,0.488,0.8: collision: W12.2 lead with W6.1 lead at 1778.901 s              
+# refused: no lay A W12 from=-0.873,0.488,0.15: collision: arm A's tool with W6.1 lead at 1778.288 s           
+# refused: no lay A W12 from=-0.488,-0.873,0.15: collision: arm A's tool with W10.1 lead at 1777.768 s         
+# refused: no lay A W12 from=0.488,0.873,0.15: collision: arm A's tool with W1.2 lead at 1777.57 s             
+# refused: no lay A W12 from=-0.873,0.488,0.15: collision: arm A's tool with W6.1 lead at 1778.288 s           
+# refused: no lay A W12 from=-0.873,0.488,0.15: collision: W12.2 lead with W6.1 lead at 1778.475 s             
+# refused: no lay A W12 from=-0.488,-0.873,0.15: collision: W12.2 lead with W10.1 lead at 1778.16 s            
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.315 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.007 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.315 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.007 s                                      
+#!none
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.263 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.263 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.809 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.904 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.532 s                                      
+# refused: no lay A W12 from=-1,0,0.8: collision: arm A's tool with Q1 body at 1779.615 s                      
+# refused: no lay A W12 from=-1,0,0.8: collision: arm A's tool with Q1 body at 1779.615 s                      
+# refused: no lay A W12 from=-1,0,0.8: collision: W12.1 lead with T1 body at 1780.013 s                        
+# refused: no lay A W12 from=-1,0,0.8: collision: W12.1 lead with T1 body at 1780.013 s                        
+# refused: no lay A W12 from=-1,0,0.15: collision: arm A's tool with Q1 body at 1779.071 s                     
+# refused: no lay A W12 from=0,-1,0.15: collision: W12.1 lead with R1.2 lead at 1778.266 s                     
+# refused: no lay A W12 from=0,1,0.15: collision: W12.1 lead with W3.2 lead at 1778.597 s                      
+# refused: no lay A W12 from=-1,0,0.15: collision: arm A's tool with Q1 body at 1779.071 s                     
+# refused: no lay A W12 from=-1,0,0.15: collision: arm A's tool with Q1 body at 1779.496 s                     
+# refused: no lay A W12 from=0,-1,0.15: collision: W12.1 lead with W2.1 lead at 1778.336 s                     
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1779.424 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1779.053 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1779.424 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1779.053 s                                      
+#!none
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.484 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.484 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.936 s                                      
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1778.03 s                                       
+# refused: no lay A W12: collision: W12.1 lead with C1 body at 1777.716 s                                      
+wire S5 awg=30 span=C1.1.tip+Q1.3.7 lap=3.2 via=-10.309,5.761,-15.7 enamel=yes
+pick A W12 grasp=middle
+cut S5
+lift A mm=60
+lay A W12 from=-0.873,0.488,0.8
+pinch P1 on=W12.1 at=1.5
+release A W12
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present C1.1+W12.1 at=S1
+touch S1 at=C1.1+W12.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=C1.1+W12.1 below=100
+inspect C1.1+W12.1
+present Q1.3+W12.2 at=S1
+touch S1 at=Q1.3+W12.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=Q1.3+W12.2 below=100
+inspect Q1.3+W12.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no short: R3.2 touches C2.1                                                                         
+pick A C2 grasp=body
+lift A mm=60
+bring A C2.2 to=T1.9.tip along=0.0,1.0,0.0 lap=3.2 from=0,0,1
+pinch P1 on=C2.2 at=3
+release A C2
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present T1.9+C2.2 at=S1
+touch S1 at=T1.9+C2.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.9+C2.2 below=100
+inspect T1.9+C2.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.241 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.241 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.574 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.664 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.421 s                                      
+# refused: no lay A W13 from=0.7,0.714,0.8: collision: W13.1 lead with W4.2 lead at 1906.38 s                  
+# refused: no lay A W13 from=0.7,0.714,0.8: collision: W13.1 lead with W4.2 lead at 1906.38 s                  
+# refused: no lay A W13 from=0.7,0.714,0.8: collision: W13.1 lead with W4.2 lead at 1906.713 s                 
+# refused: no lay A W13 from=0.7,0.714,0.8: collision: W13.1 lead with W4.2 lead at 1906.713 s                 
+# refused: no lay A W13 from=0.7,0.714,0.15: collision: W13.2 lead with W4.1 lead at 1905.614 s                
+# refused: no lay A W13 from=-0.714,0.7,0.15: collision: W13.1 lead with R2 body at 1904.983 s                 
+# refused: no lay A W13 from=0.714,-0.7,0.15: collision: arm A's tool with D2 body at 1905.22 s                
+# refused: no lay A W13 from=0.7,0.714,0.15: collision: W13.2 lead with W4.1 lead at 1905.614 s                
+# refused: no lay A W13 from=0.7,0.714,0.15: collision: W13.2 lead with W4.1 lead at 1905.794 s                
+# refused: no lay A W13 from=-0.714,0.7,0.15: collision: W13.1 lead with W3.1 lead at 1905.174 s               
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.182 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.853 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.182 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.853 s                                      
+#!none
+# refused: no lay A W13: collision: W13.2 lead with D2 body at 1905.498 s                                      
+# refused: no lay A W13: collision: W13.2 lead with D2 body at 1905.498 s                                      
+# refused: no lay A W13: collision: W13.2 lead with D2 body at 1905.773 s                                      
+# refused: no lay A W13: collision: W13.2 lead with D2 body at 1905.841 s                                      
+# refused: no lay A W13: collision: W13.2 lead with D2 body at 1905.62 s                                       
+# refused: no lay A W13 from=0.98,0.2,0.8: collision: W13.1 lead with R3.2 lead at 1906.545 s                  
+# refused: no lay A W13 from=0.98,0.2,0.8: collision: W13.1 lead with R3.2 lead at 1906.545 s                  
+# refused: no lay A W13 from=0.98,0.2,0.8: collision: arm A's tool with Q2 body at 1906.853 s                  
+# refused: no lay A W13 from=0.98,0.2,0.8: collision: arm A's tool with Q2 body at 1906.853 s                  
+# refused: no lay A W13 from=0.98,0.2,0.15: collision: W13.1 lead with R3.1 lead at 1905.423 s                 
+# refused: no lay A W13 from=-0.2,0.98,0.15: collision: W13.2 lead with W1.2 lead at 1905.777 s                
+# refused: no lay A W13 from=0.2,-0.98,0.15: collision: W13.1 lead with R4 body at 1905.371 s                  
+# refused: no lay A W13 from=0.98,0.2,0.15: collision: W13.1 lead with R3.1 lead at 1905.423 s                 
+# refused: no stage tilt=0 at=0,0,0: collision: pincer P2's housing with station S4's cutter at 1952.433 s     
+# refused: no lay A W13 from=-0.2,0.98,0.15: collision: W13.2 lead with R3.2 lead at 1906.041 s                
+# refused: no lay A W13: collision: W13.2 lead with D2 body at 1906.432 s                                      
+# refused: no lay A W13: collision: W13.2 lead with D2 body at 1906.07 s                                       
+# refused: no lay A W13: collision: W13.2 lead with D2 body at 1906.432 s                                      
+# refused: no lay A W13: collision: W13.2 lead with D2 body at 1906.07 s                                       
+#!none
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.189 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.189 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.536 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.607 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.307 s                                      
+# refused: no lay A W13 from=0.724,0.69,0.8: collision: W13.2 lead with R3.2 lead at 1906.171 s                
+# refused: no lay A W13 from=0.724,0.69,0.8: collision: W13.2 lead with R3.2 lead at 1906.171 s                
+# refused: no lay A W13 from=0.724,0.69,0.8: collision: W13.1 lead with W4.2 lead at 1906.548 s                
+# refused: no lay A W13 from=0.724,0.69,0.8: collision: W13.1 lead with W4.2 lead at 1906.548 s                
+# refused: no lay A W13 from=0.724,0.69,0.15: collision: W13.2 lead with W4.1 lead at 1905.534 s               
+# refused: no lay A W13 from=-0.69,0.724,0.15: collision: W13.1 lead with R2 body at 1904.932 s                
+# refused: no lay A W13 from=0.69,-0.724,0.15: collision: arm A's tool with D2 body at 1905.158 s              
+# refused: no lay A W13 from=0.724,0.69,0.15: collision: W13.2 lead with W4.1 lead at 1905.534 s               
+# refused: no lay A W13 from=0.724,0.69,0.15: collision: W13.2 lead with W4.1 lead at 1905.652 s               
+# refused: no lay A W13 from=-0.69,0.724,0.15: collision: W13.2 lead with R2 body at 1905.065 s                
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.073 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.769 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.073 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.769 s                                      
+#!none
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.109 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.109 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.563 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.657 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.406 s                                      
+# refused: no lay A W13 from=0.98,0.2,0.8: collision: arm A's tool with Q2 body at 1907.498 s                  
+# refused: no lay A W13 from=0.98,0.2,0.8: collision: arm A's tool with Q2 body at 1907.498 s                  
+# refused: no lay A W13 from=0.98,0.2,0.8: collision: arm A's tool with Q2 body at 1907.953 s                  
+# refused: no lay A W13 from=0.98,0.2,0.8: collision: arm A's tool with Q2 body at 1907.953 s                  
+# refused: no lay A W13 from=0.98,0.2,0.15: collision: W13.1 lead with W4.1 lead at 1906.418 s                 
+# refused: no lay A W13 from=-0.2,0.98,0.15: collision: arm A's tool with W8.2 lead at 1906.659 s              
+# refused: no lay A W13 from=0.2,-0.98,0.15: collision: W13.1 lead with W9.1 lead at 1906.624 s                
+# refused: no lay A W13 from=0.98,0.2,0.15: collision: W13.1 lead with W4.1 lead at 1906.418 s                 
+# refused: no lay A W13 from=0.98,0.2,0.15: collision: W13.1 lead with W4.1 lead at 1906.925 s                 
+# refused: no lay A W13 from=-0.2,0.98,0.15: collision: W13.1 lead with T1.10 lead at 1907.137 s               
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1907.204 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.829 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1907.204 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.829 s                                      
+#!none
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.328 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.328 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.7 s                                        
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.793 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.556 s                                      
+# refused: no lay A W13 from=0.724,0.69,0.8: collision: W13.1 lead with W4.2 lead at 1906.523 s                
+# refused: no lay A W13 from=0.724,0.69,0.8: collision: W13.1 lead with W4.2 lead at 1906.523 s                
+# refused: no lay A W13 from=0.724,0.69,0.8: collision: W13.1 lead with W4.2 lead at 1906.842 s                
+# refused: no lay A W13 from=0.724,0.69,0.8: collision: W13.1 lead with W4.2 lead at 1906.842 s                
+# refused: no lay A W13 from=0.724,0.69,0.15: collision: arm A's tool with W4.2 lead at 1905.854 s             
+# refused: no lay A W13 from=-0.69,0.724,0.15: collision: W13.1 lead with W3.1 lead at 1905.09 s               
+# refused: no lay A W13 from=0.69,-0.724,0.15: collision: arm A's tool with D2 body at 1905.329 s              
+# refused: no lay A W13 from=0.724,0.69,0.15: collision: arm A's tool with W4.2 lead at 1905.854 s             
+# refused: no lay A W13 from=0.724,0.69,0.15: collision: W13.1 lead with W4.2 lead at 1906.436 s               
+# refused: no lay A W13 from=-0.69,0.724,0.15: collision: W13.2 lead with W8.2 lead at 1906.051 s              
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.312 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.982 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1906.312 s                                      
+# refused: no lay A W13: collision: W13.1 lead with C2 body at 1905.982 s                                      
+#!none
+#!none
+bend P1 on=C2.1 at=8 angle=90 toward=0.44,0.898,0.0
+# refused: no lay A W13: collision: arm A's tool with W8 body at 1916.733 s                                    
+# refused: no lay A W13: collision: arm A's tool with W8 body at 1916.733 s                                    
+# refused: no lay A W13: collision: arm A's tool with C1 body at 1916.796 s                                    
+# refused: no lay A W13: collision: arm A's tool with C1 body at 1916.905 s                                    
+wire S5 awg=30 span=C2.1.tip+T1.8.tip lap=3.2 via=9.436,12.269,-14.9 enamel=yes
+pick A W13 grasp=middle
+cut S5
+lift A mm=60
+lay A W13
+pinch P1 on=W13.1 at=1.5
+release A W13
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present C2.1+W13.1 at=S1
+touch S1 at=C2.1+W13.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=C2.1+W13.1 below=100
+inspect C2.1+W13.1
+present T1.8+W13.2 at=S1
+touch S1 at=T1.8+W13.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.8+W13.2 below=100
+inspect T1.8+W13.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+stage to=180
+pick A BT1 grasp=body
+lift A mm=60
+move A to=0.0,-38.0,20
+place A BT1 at=0.0,-38.0,-56.4 rpy=0,0,180.0
+release A BT1
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+# refused: no lay A W14: collision: arm A's tool with the vise's jaw at 1998.343 s                             
+# refused: no lay A W14: collision: arm A's tool with the vise's jaw at 1998.389 s                             
+# refused: no lay A W14: collision: arm A's tool with the vise's jaw at 1998.343 s                             
+# refused: no lay A W14: collision: arm A's tool with the vise's jaw at 1998.389 s                             
+wire S5 awg=30 span=BT1.1.tip+T1.5.tip lap=3.2 via=4.0,-24.0,-34.0 enamel=yes
+pick A W14 grasp=middle
+cut S5
+lift A mm=60
+lay A W14
+pinch P1 on=W14.1 at=1.5
+release A W14
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present BT1.1+W14.1 at=S1
+touch S1 at=BT1.1+W14.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=BT1.1+W14.1 below=100
+inspect BT1.1+W14.1
+present T1.5+W14.2 at=S1
+touch S1 at=T1.5+W14.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=T1.5+W14.2 below=100
+inspect T1.5+W14.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=180
+# refused: no lay A W15: collision: W15.2 lead with W8.2 lead at 2083.081 s                                    
+# refused: no lay A W15: collision: W15.2 lead with W8.2 lead at 2083.122 s                                    
+# refused: no lay A W15: collision: W15.2 lead with W8.2 lead at 2083.081 s                                    
+# refused: no lay A W15: collision: W15.2 lead with W8.2 lead at 2083.122 s                                    
+# refused: no lay A W15: collision: arm A's tool with C2 body at 2082.328 s                                    
+# refused: no lay A W15: collision: W15.2 lead with D1 body at 2086.29 s                                       
+# refused: no lay A W15: collision: W15.2 lead with D1 body at 2086.29 s                                       
+# refused: no wire S5 awg=30 via=-1,-22,-28 via2=20,0,35 lap=3.2 span=BT1.2.tip+T1.1.tip enamel=yes: S5 feeds a
+# refused: no wire S5 awg=30 via=-1,-22,-28 via2=20,0,35 lap=3.2 span=BT1.2.tip+T1.1.tip enamel=yes: S5 feeds a
+#!none
+# refused: no lay A W15: collision: W15.2 lead with D2 body at 2082.394 s                                      
+# refused: no lay A W15: collision: W15.2 lead with W8.1 lead at 2083.288 s                                    
+# refused: no lay A W15: collision: W15.2 lead with D2 body at 2082.394 s                                      
+# refused: no lay A W15: collision: W15.2 lead with W8.1 lead at 2083.288 s                                    
+# refused: no lay A W15: collision: W15.2 lead with D2 body at 2082.259 s                                      
+# refused: no lay A W15: collision: W15.2 lead with D2 body at 2086.231 s                                      
+# refused: no lay A W15: collision: W15.2 lead with D2 body at 2086.231 s                                      
+# refused: no wire S5 awg=30 via=-1,-22,-28 via2=-20,0,35 lap=3.2 span=BT1.2.tip+T1.6.tip enamel=yes: S5 feeds 
+# refused: no wire S5 awg=30 via=-1,-22,-28 via2=-20,0,35 lap=3.2 span=BT1.2.tip+T1.6.tip enamel=yes: S5 feeds 
+#!none
+# refused: no lay A W15: collision: W15.2 lead with C1 body at 2081.894 s                                      
+# refused: no lay A W15: collision: W15.2 lead with C1 body at 2081.836 s                                      
+# refused: no lay A W15: collision: W15.2 lead with C1 body at 2081.894 s                                      
+# refused: no lay A W15: collision: W15.2 lead with C1 body at 2081.836 s                                      
+# refused: no lay A W15: collision: W15.2 lead with C1 body at 2081.748 s                                      
+# refused: no lay A W15: collision: W15.1 lead with C1 body at 2087.025 s                                      
+# refused: no lay A W15: collision: W15.1 lead with C1 body at 2087.025 s                                      
+# refused: no wire S5 awg=30 via=-1,-22,-28 via2=20,0,35 lap=3.2 span=BT1.2.tip+Q1.1.tip enamel=yes: S5 feeds a
+# refused: no wire S5 awg=30 via=-1,-22,-28 via2=20,0,35 lap=3.2 span=BT1.2.tip+Q1.1.tip enamel=yes: S5 feeds a
+#!none
+# refused: no lay A W15: collision: W15.2 lead with C2 body at 2081.742 s                                      
+# refused: no lay A W15: collision: W15.2 lead with C2 body at 2081.79 s                                       
+# refused: no lay A W15: collision: W15.2 lead with C2 body at 2081.742 s                                      
+# refused: no lay A W15: collision: W15.2 lead with C2 body at 2081.79 s                                       
+# refused: no lay A W15: collision: W15.2 lead with C2 body at 2081.615 s                                      
+wire S5 awg=30 span=BT1.2.tip+Q2.1.tip lap=3.2 via=-1.0,-22.0,-28.0 via2=-14.0,0.0,25.0 enamel=yes
+pick A W15 grasp=middle
+cut S5
+lift A mm=60
+lay A W15
+pinch P2 on=W15.1 at=1.5
+release A W15
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present BT1.2+W15.1 at=S1
+touch S1 at=BT1.2+W15.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=BT1.2+W15.1 below=100
+inspect BT1.2+W15.1
+present Q2.1+W15.2 at=S1
+touch S1 at=Q2.1+W15.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=Q2.1+W15.2 below=100
+inspect Q2.1+W15.2
+unpinch P2
+park P2
+stage tilt=0 at=0,0,0
+stage to=180
+stage to=0
+inspect shorts
+check
+

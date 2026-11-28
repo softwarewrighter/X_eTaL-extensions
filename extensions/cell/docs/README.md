@@ -660,7 +660,8 @@ What is simulated and what is illustrative:
 snap; eight nets) Manhattan style on a ground-plane tile, every joint a
 lap, and ends with `check: 8 of 8 nets made, nothing damaged`. It is
 written by `tools/multivibrator-trial.py`, a hand build as the blinker's
-was (the planner does not plan it yet).
+was; the planner's own build from `nets/multivibrator.net` is
+`programs/multivibrator-planned.cell` (below, "Planning by search").
 
 The tile (`parts/manhattan-tile.toml`, T1) is copper-clad board with ten
 turret posts in two rows: T1.1 and T1.6 stand on the plane and are one
@@ -761,34 +762,60 @@ four resistors on a DIP").
 
 `nets/blinker.net` names nets rather than neighbors (`net GND U1.1
 C1.2 C2.2 D1.2 BT1.2`); `just ext cell plan blinker` plans it with
-`cp:b_uild`, which writes `programs/blinker.cell`. The planner proposes
-and the simulator disposes: it keeps a session cell in the extension
-(`ce:b_egin circuit`), and tries each step on it (`ce:a_ttempt
-commands`: kept if every command is ok, else the cell as it was and
-why), keeping the first candidate the simulator takes and a comment for
-each it refused (`# refused: no lay A W5: collision: ...`). Its rules:
+`cp:b_uild`, which writes `programs/blinker.cell` (`just ext cell plan
+NAME OUT` writes `programs/OUT.cell` instead, beside a hand build). The
+planner proposes and the simulator disposes: it keeps a session cell in
+the extension (`ce:b_egin circuit`) and tries each step's candidates on
+it, keeping the first the simulator takes and a comment for each it
+refused (`# refused: no lay A W5: collision: ...`). A candidate is
+taken when every command runs, every joint it makes is good and it
+leaves no leads touching that were not (`no joint J: it came out dull`,
+`no short: A touches B`). Its rules:
 
-1. The core goes in the vise legs up; the core's pins that share a net
-   are joined first by jumpers, straight or over the middle, low first.
-2. Then each other part: axial parts first, then the rest, the farthest
-   reaching first (one whose other lead's partner is across the core
-   goes before one that would stand in its way), kitted parts last.
-3. A part's lead is laid alongside a placed partner: every core pin
-   target first (the one nearest the part's other partners first), then
-   a placed lead (a post); axial leads bent in the rig and fanned out,
-   radial leads lowered from above; either pincer.
-4. As soon as a part is soldered, its other leads are finished: an
-   axial part's trimmed; one whose net has nothing placed yet bent up
-   as a post (the LED goes onto R3's); the rest joined by enameled
-   jumpers with lapped ends to partners already placed, straight, over
-   the middle, or routed out to the side and brought in from it.
-5. A kitted part (the battery snap, its leads cut) is set on the
-   turntable beside the vise and jumped up past the jaw.
+1. The core goes in the vise, legs or posts up; the core's pins that
+   share a net are joined first by jumpers (a ground plane's posts are
+   one conductor and need none).
+2. The axial parts' laps, every one, then their other leads trimmed and
+   jumped: a jumper laid early runs along the posts where a later lap
+   would lie.
+3. Then each other part, the farthest reaching first (one whose other
+   lead's partner is across the core goes before one that would stand
+   in its way; an LED before a part reaching as far), kitted parts last.
+4. A part's lead is laid alongside a placed partner: its least shared
+   net's pin first (a resistor onto its signal's post, jumped to the
+   supply's: the supply and ground posts are crowded; of two as shared,
+   the later pin, a TO-92's collector), every core pin target first,
+   then a placed lead (a post); axial leads bent in the rig and fanned
+   out, radial leads lowered from above; either pincer.
+5. Its other leads are joined by enameled jumpers with lapped ends to
+   partners already placed: straight, over the middle, routed out to
+   the side and brought in from it, or crossing the core near the
+   target's end, high or low. Where a jumper reaches nothing, the lead
+   is bent first: an LED's toward its target and cut short past the
+   bend (its end under the tall body), a TO-92's out of its row and
+   toward its target's end, another's out from the middle.
+6. A part or jumper the arm cannot reach is tried again with the stage
+   turned half round: the arm is not its own mirror image, so it reaches
+   one side of the core, turned, as it does the other. Every block
+   returns the stage to where it rests, back from a station first, then
+   turned.
+7. A kitted part (the battery snap, its leads cut) is set on the
+   turntable beside the vise, away from the arm, with the stage turned
+   so the end it joins faces it, and jumped up past the jaw: low under
+   the jaw's edge, or over the parts to a partner at the far end (each
+   of a ground plane's posts in turn).
 
-The planned blinker checks 7 of 7 nets, every joint a lap; planning it
-takes some minutes (each candidate is simulated). `ce:f_rame`,
-`ce:k_ind`, `ce:n_extWire` and `ce:j_oined` answer the planner's
-questions about the session cell.
+The planned blinker checks 7 of 7 nets and the planned multivibrator
+(`programs/multivibrator-planned.cell`, beside the hand build) 8 of 8,
+every joint a good lap. Each candidate is a simulation (motion,
+collisions, heat), so the candidates of a step are tried side by side
+on copies of the session cell (`ce:t_ryFirst`), a batch the size of the
+machine's cores at a time, the first in order kept: the program is the
+one trying them one by one would write. Built for release, the blinker
+plans in under a minute and the multivibrator in about two on ten
+cores. `ce:f_rame`, `ce:k_ind`, `ce:n_extWire`, `ce:j_oined`,
+`ce:c_ommon` and `ce:s_tage` answer the planner's questions about the
+session cell.
 
 ## Insulation: heat-shrink sleeving
 

@@ -64,9 +64,9 @@ sheet:
 preview name:
     {{root}}/scripts/cell-preview.sh "$1"
 
-# a netlist (nets/NAME.net) planned into programs/NAME.cell (CellPlan.xtl)
-plan name:
-    {{root}}/scripts/cell-plan.sh "$1"
+# a netlist (nets/NAME.net) planned into programs/NAME.cell, or OUT.cell (CellPlan.xtl)
+plan name out="":
+    {{root}}/scripts/cell-plan.sh "$1" $2
 
 # A render bundle of programs/NAME.cell (decision C11): work/cell/bundles/NAME/ and NAME.zip, needing only Blender on a render node
 bundle name samples="64":

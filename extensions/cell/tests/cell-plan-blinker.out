@@ -30,7 +30,8 @@ wait until=U1.4+W1.2 below=100
 inspect U1.4+W1.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 # refused: no lay A W2: collision: W2 body with W1 body at 92.13 s                                             
 # refused: no lay A W2: collision: W2 body with W1 body at 92.13 s                                             
 wire S5 awg=30 span=U1.6.tip+U1.2.tip lap=3.2 via=0.0,0.0,-17.3 enamel=yes
@@ -57,56 +58,34 @@ wait until=U1.2+W2.2 below=100
 inspect U1.2+W2.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 pick A R1 grasp=body
 lift A mm=60
-insert A on=R1.1 at=12
+insert A on=R1.2 at=12
 form angle=90
 lift A mm=30
-shear A on=R1.1 at=17.2
+shear A on=R1.2 at=17.2
 lift A mm=60
-bring A R1.1 to=U1.8.tip along=0.658,-0.753,0.0 lap=3.2
-pinch P1 on=R1.1 at=3
+bring A R1.2 to=U1.7.tip along=0.934,-0.356,0.0 lap=3.2
+pinch P1 on=R1.2 at=3
 release A R1
 lift A mm=60
 move A to=0,60,60
 joints A 0 0 0 0 90 0
-present U1.8+R1.1 at=S1
-touch S1 at=U1.8+R1.1 dwell=1.5 temp=400
+present U1.7+R1.2 at=S1
+touch S1 at=U1.7+R1.2 dwell=1.5 temp=400
 feed S1 mm=2 rate=1
 back S1
-wait until=U1.8+R1.1 below=100
-inspect U1.8+R1.1
-present R1.2.10 at=S4
-trim S4 on=R1.2 at=10
+wait until=U1.7+R1.2 below=100
+inspect U1.7+R1.2
+present R1.1.10 at=S4
+trim S4 on=R1.1 at=10
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
-wire S5 awg=30 span=R1.2.tip+U1.7.tip lap=3.2 enamel=yes
-pick A W3 grasp=middle
-cut S5
-lift A mm=60
-lay A W3
-pinch P1 on=W3.1 at=1.5
-release A W3
-lift A mm=60
-move A to=0,60,60
-joints A 0 0 0 0 90 0
-present R1.2+W3.1 at=S1
-touch S1 at=R1.2+W3.1 dwell=1.5 temp=400
-feed S1 mm=2 rate=1
-back S1
-wait until=R1.2+W3.1 below=100
-inspect R1.2+W3.1
-present U1.7+W3.2 at=S1
-touch S1 at=U1.7+W3.2 dwell=1.5 temp=400
-feed S1 mm=2 rate=1
-back S1
-wait until=U1.7+W3.2 below=100
-inspect U1.7+W3.2
-unpinch P1
-park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no bring A R2.1 to=U1.7.tip along=0.934,-0.356,0 lap=3.2: collision: R2.1 lead with R1.1 lead at 252
 pick A R2 grasp=body
 lift A mm=60
 insert A on=R2.1 at=12
@@ -114,7 +93,7 @@ form angle=90
 lift A mm=30
 shear A on=R2.1 at=17.2
 lift A mm=60
-bring A R2.1 to=U1.7.tip along=0.934,-0.356,0.0 lap=3.2
+bring A R2.1 to=U1.7.tip along=1.0,0.0,0.0 lap=3.2
 pinch P1 on=R2.1 at=3
 release A R2
 lift A mm=60
@@ -130,32 +109,8 @@ present R2.2.10 at=S4
 trim S4 on=R2.2 at=10
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
-wire S5 awg=30 span=R2.2.tip+U1.6.tip lap=3.2 enamel=yes
-pick A W4 grasp=middle
-cut S5
-lift A mm=60
-lay A W4
-pinch P1 on=W4.1 at=1.5
-release A W4
-lift A mm=60
-move A to=0,60,60
-joints A 0 0 0 0 90 0
-present R2.2+W4.1 at=S1
-touch S1 at=R2.2+W4.1 dwell=1.5 temp=400
-feed S1 mm=2 rate=1
-back S1
-wait until=R2.2+W4.1 below=100
-inspect R2.2+W4.1
-present U1.6+W4.2 at=S1
-touch S1 at=U1.6+W4.2 dwell=1.5 temp=400
-feed S1 mm=2 rate=1
-back S1
-wait until=U1.6+W4.2 below=100
-inspect U1.6+W4.2
-unpinch P1
-park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 pick A R3 grasp=body
 lift A mm=60
 insert A on=R3.1 at=12
@@ -180,7 +135,60 @@ trim S4 on=R3.2 at=10
 bend P1 on=R3.2 at=6 angle=90 toward=0,0,1
 unpinch P2
 park P2
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=R1.1.tip+U1.8.tip lap=3.2 enamel=yes
+pick A W3 grasp=middle
+cut S5
+lift A mm=60
+lay A W3
+pinch P1 on=W3.1 at=1.5
+release A W3
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R1.1+W3.1 at=S1
+touch S1 at=R1.1+W3.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R1.1+W3.1 below=100
+inspect R1.1+W3.1
+present U1.8+W3.2 at=S1
+touch S1 at=U1.8+W3.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.8+W3.2 below=100
+inspect U1.8+W3.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=R2.2.tip+U1.6.tip lap=3.2 enamel=yes
+pick A W4 grasp=middle
+cut S5
+lift A mm=60
+lay A W4
+pinch P1 on=W4.1 at=1.5
+release A W4
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R2.2+W4.1 at=S1
+touch S1 at=R2.2+W4.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R2.2+W4.1 below=100
+inspect R2.2+W4.1
+present U1.6+W4.2 at=S1
+touch S1 at=U1.6+W4.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.6+W4.2 below=100
+inspect U1.6+W4.2
+unpinch P1
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
 pick A C2 grasp=body
 lift A mm=60
 bring A C2.1 to=U1.5.tip along=1.0,0.0,0.0 lap=3.2 from=0,0,1
@@ -197,14 +205,15 @@ wait until=U1.5+C2.1 below=100
 inspect U1.5+C2.1
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
-# refused: no lay A W5: collision: arm A's tool with W2 body at 685.654 s                                      
-# refused: no lay A W5: collision: arm A's tool with W2 body at 685.654 s                                      
-# refused: no lay A W5: collision: arm A's tool with W2 body at 685.832 s                                      
-# refused: no lay A W5: collision: arm A's tool with W2 body at 685.983 s                                      
-# refused: no lay A W5: collision: arm A's tool with R2.1 lead at 685.831 s                                    
-# refused: no lay A W5 from=1,0,0.8: collision: arm A's tool with R2.1 lead at 685.704 s                       
-# refused: no lay A W5 from=1,0,0.8: collision: arm A's tool with R2.1 lead at 685.704 s                       
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W5: collision: arm A's tool with W2 body at 638.096 s                                      
+# refused: no lay A W5: collision: arm A's tool with W2 body at 638.096 s                                      
+# refused: no lay A W5: collision: arm A's tool with W2 body at 638.274 s                                      
+# refused: no lay A W5: collision: arm A's tool with W2 body at 638.424 s                                      
+# refused: no lay A W5: collision: arm A's tool with R1.2 lead at 638.273 s                                    
+# refused: no lay A W5 from=1,0,0.8: collision: arm A's tool with R2.1 lead at 638.141 s                       
+# refused: no lay A W5 from=1,0,0.8: collision: arm A's tool with R2.1 lead at 638.141 s                       
 wire S5 awg=30 span=C2.2.tip+U1.1.tip lap=3.2 via=6.78,0.0,-13.95 enamel=yes
 pick A W5 grasp=middle
 cut S5
@@ -229,7 +238,8 @@ wait until=U1.1+W5.2 below=100
 inspect U1.1+W5.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 # refused: no move A to=0,60,60: A cannot go there in a straight line: j4 would turn suddenly (near a singulari
 # refused: no bring A C1.1 to=U1.2.tip along=0,-1,0 from=0,0,1 lap=3.2: collision: C1.2 lead with W5.2 lead at 
 pick A C1 grasp=body
@@ -248,12 +258,13 @@ wait until=U1.2+C1.1 below=100
 inspect U1.2+C1.1
 unpinch P2
 park P2
-stage to=0 tilt=0 at=0,0,0
-# refused: no lay A W6: collision: W6.2 lead with C1 body at 807.923 s                                         
-# refused: no lay A W6: collision: W6.2 lead with C1 body at 807.923 s                                         
-# refused: no lay A W6: collision: W6.1 lead with C1 body at 808.379 s                                         
-# refused: no lay A W6: collision: W6.1 lead with C1 body at 808.465 s                                         
-# refused: no lay A W6: collision: W6.1 lead with C1 body at 808.18 s                                          
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W6: collision: W6.2 lead with C1 body at 766.183 s                                         
+# refused: no lay A W6: collision: W6.2 lead with C1 body at 766.183 s                                         
+# refused: no lay A W6: collision: W6.1 lead with C1 body at 766.639 s                                         
+# refused: no lay A W6: collision: W6.1 lead with C1 body at 766.725 s                                         
+# refused: no lay A W6: collision: W6.1 lead with C1 body at 766.44 s                                          
 wire S5 awg=30 span=C1.2.tip+U1.1.tip lap=3.2 via=-8.623,-4.337,-18.95 enamel=yes
 pick A W6 grasp=middle
 cut S5
@@ -278,13 +289,14 @@ wait until=U1.1+W6.2 below=100
 inspect U1.1+W6.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
-# refused: no bring A D1.2 to=U1.1.tip along=-1,0,0 from=0,0,1 lap=3.2: collision: D1.2 lead with C1 body at 86
-# refused: no bring A D1.2 to=U1.1.tip along=0,-1,0 from=0,0,1 lap=3.2: collision: D1 body with C1 body at 866.
-# refused: no bring A D1.2 to=U1.1.tip along=-1,0,0 from=0,0,1 lap=3.2: collision: D1.2 lead with C1 body at 86
-# refused: no bring A D1.2 to=U1.1.tip along=0,-1,0 from=0,0,1 lap=3.2: collision: D1 body with C1 body at 866.
-# refused: no bring A D1.2 to=U1.1.tip along=-1,1,0 from=-1,-1,1 lap=3.2: collision: D1 body with C1 body at 86
-# refused: no bring A D1.2 to=U1.1.tip along=1,-1,0 from=-1,-1,1 lap=3.2: collision: D1 body with C1 body at 86
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no bring A D1.2 to=U1.1.tip along=-1,0,0 from=0,0,1 lap=3.2: collision: D1.2 lead with C1 body at 82
+# refused: no bring A D1.2 to=U1.1.tip along=0,-1,0 from=0,0,1 lap=3.2: collision: D1 body with C1 body at 825.
+# refused: no bring A D1.2 to=U1.1.tip along=-1,0,0 from=0,0,1 lap=3.2: collision: D1.2 lead with C1 body at 82
+# refused: no bring A D1.2 to=U1.1.tip along=0,-1,0 from=0,0,1 lap=3.2: collision: D1 body with C1 body at 825.
+# refused: no bring A D1.2 to=U1.1.tip along=-1,1,0 from=-1,-1,1 lap=3.2: collision: D1 body with C1 body at 82
+# refused: no bring A D1.2 to=U1.1.tip along=1,-1,0 from=-1,-1,1 lap=3.2: collision: D1 body with C1 body at 82
 pick A D1 grasp=body
 lift A mm=60
 bring A D1.1 to=R3.2.7 along=-1.0,0.0,0.0 lap=3.2 from=0,0,1
@@ -301,14 +313,15 @@ wait until=R3.2+D1.1 below=100
 inspect R3.2+D1.1
 unpinch P2
 park P2
-stage to=0 tilt=0 at=0,0,0
-# refused: no lay A W7: collision: W7.1 lead with D1 body at 931.948 s                                         
-# refused: no lay A W7: collision: W7.1 lead with D1 body at 931.948 s                                         
-# refused: no lay A W7: collision: W7.1 lead with D1 body at 932.342 s                                         
-# refused: no lay A W7: collision: W7.1 lead with D1 body at 932.402 s                                         
-# refused: no lay A W7: collision: W7.1 lead with D1 body at 931.957 s                                         
-# refused: no lay A W7 from=-0.982,0.189,0.8: collision: arm A's tool with R3 body at 933.225 s                
-# refused: no lay A W7 from=-0.982,0.189,0.8: collision: arm A's tool with R3 body at 933.225 s                
+stage tilt=0 at=0,0,0
+stage to=0
+# refused: no lay A W7: collision: W7.1 lead with D1 body at 890.809 s                                         
+# refused: no lay A W7: collision: W7.1 lead with D1 body at 890.809 s                                         
+# refused: no lay A W7: collision: W7.1 lead with D1 body at 891.203 s                                         
+# refused: no lay A W7: collision: W7.1 lead with D1 body at 891.263 s                                         
+# refused: no lay A W7: collision: W7.1 lead with D1 body at 890.818 s                                         
+# refused: no lay A W7 from=-0.982,0.189,0.8: collision: arm A's tool with R3 body at 892.086 s                
+# refused: no lay A W7 from=-0.982,0.189,0.8: collision: arm A's tool with R3 body at 892.086 s                
 wire S5 awg=30 span=D1.2.tip+U1.1.tip lap=3.2 via=-21.491,4.14,-12.714 enamel=yes
 pick A W7 grasp=middle
 cut S5
@@ -333,11 +346,12 @@ wait until=U1.1+W7.2 below=100
 inspect U1.1+W7.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 pick A BT1 grasp=body
 lift A mm=60
-move A to=0,-38.0,20
-place A BT1 at=0,-38.0,-56.4 rpy=0,0,180.0
+move A to=0.0,-38.0,20
+place A BT1 at=0.0,-38.0,-56.4 rpy=0,0,180.0
 release A BT1
 lift A mm=60
 move A to=0,60,60
@@ -366,7 +380,8 @@ wait until=U1.8+W8.2 below=100
 inspect U1.8+W8.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 wire S5 awg=30 span=BT1.2.tip+U1.1.tip lap=3.2 via=-4.0,-22.0,-28.0 enamel=yes
 pick A W9 grasp=middle
 cut S5
@@ -391,7 +406,8 @@ wait until=U1.1+W9.2 below=100
 inspect U1.1+W9.2
 unpinch P1
 park P1
-stage to=0 tilt=0 at=0,0,0
+stage tilt=0 at=0,0,0
+stage to=0
 inspect shorts
 check
 

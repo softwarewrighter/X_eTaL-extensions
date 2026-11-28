@@ -1,9 +1,10 @@
 # blinker: the 555 LED blinker (circuits/blinker.toml), for the planner's
 # search (CellPlan.xtl, cp:b_uild): the core, then each net and the pins
 # it joins. The planner places the core legs up, joins the core's pins
-# that share a net, lays a lead of each other part alongside its pin,
-# finishes each part's other leads as soon as it is soldered, and tries
-# each step on the simulator, keeping the first that it takes.
+# that share a net, lays a lead of each other part alongside its pin
+# (the axial parts' laps first, then their jumpers), finishes a standing
+# part's other leads as soon as it is soldered, and tries each step on
+# the simulator, keeping the first that it takes.
 circuit blinker
 core U1 dip8
 net VCC U1.8 U1.4 R1.1 BT1.1
