@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-28
 
+- 10:27 `test` cell, a pincer on a TO-92's lead is its heatsink: in the multivibrator Q1's body warms 2.1 C for its clipped collector joint against 47.5 C for its bare emitter's; the cell page's multivibrator section; plan row 34's progress and what the planner learns from the hand build.
 - 09:31 `ext` cell, the whole multivibrator: 8 of 8 nets, nothing damaged, every joint a lap of 3.2 mm or more (644 commands; the right side and the battery built with the stage turned half round, where the arm reaches as it does the left); test the_multivibrator_matches_its_netlist; the live page's entry is the whole circuit. Fix in both players (cell.js, cell_player.py): a part that settles after it is let go onto the turntable rides it on (the battery stayed where it was set when the stage turned home).
 - 08:25 `docs` plan: decision C25 and Saga 17 step 35, cell-cameras (the user: several cameras an agent switches between over MCP, a stereo pair that measures a gap per axis); later steps renumbered 36 to 38; tools/multivibrator-trial.py: the left LED's cathode bent with the stage home, cut short and jumped, then its capacitor (5 of 8 nets in the trial).
 - 01:11 `ext` cell, the multivibrator in progress on the live page (4 of 8 nets: VCC across the tile, the resistors, transistors, capacitors and the LEDs' anodes, every joint a lap; no refusals, no shorts); the tile is T1 (it was P1, a pincer's name, which the page drew as the pincer); cell-check waits 300 s for a long program.

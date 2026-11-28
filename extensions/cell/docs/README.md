@@ -651,6 +651,49 @@ What is simulated and what is illustrative:
   solder's flux wets all of it, so a third lap does not leave the
   first two dull.
 
+## The two-transistor multivibrator
+
+`programs/multivibrator.cell` builds `circuits/multivibrator.toml` (two
+2N3904s, four resistors, two capacitors, two LEDs and a 9 V battery
+snap; eight nets) Manhattan style on a ground-plane tile, every joint a
+lap, and ends with `check: 8 of 8 nets made, nothing damaged`. It is
+written by `tools/multivibrator-trial.py`, a hand build as the blinker's
+was (the planner does not plan it yet).
+
+The tile (`parts/manhattan-tile.toml`, T1) is copper-clad board with ten
+turret posts in two rows: T1.1 and T1.6 stand on the plane and are one
+conductor (the part kind's `common` pins), the other eight stand on
+pads glued to it, a net each. Each row runs ground, the LED's net, the
+collector's net, the other transistor's base and VCC, so a part's two
+nets are neighbors in its row.
+
+1. The tile goes in the vise, posts up; a jumper joins the two VCC posts
+   across the far end.
+2. Each resistor is laid onto its post from outside its row (bent in the
+   rig, sheared), its other lead trimmed and jumped to VCC.
+3. Each transistor's collector is lowered alongside its post from
+   outside its row; a pincer, gripping the lead between the body and the
+   joint, is its heatsink clip: Q1's body warms 2.1 C for that joint
+   against 47.5 C for its emitter's, which has nothing on its lead (test
+   `a_pincer_on_a_to92_lead_is_its_heatsink`). The emitter and base are bent out with
+   the other pincer and jumped to ground and across the rows.
+4. On each side the LED's anode goes onto its post, its cathode is bent
+   out from under the body (with the stage home: a pincer's `toward=`
+   is the cell's direction), cut 5 mm past the bend and jumped to the
+   collector's post; then the capacitor is lapped onto the base's post
+   and jumped to the collector's.
+5. The right side is built with the stage turned half round. The arm is
+   not its own mirror image (its base is turned and the tweezers' wrist
+   is on one side), so the left side's moves with x and y negated work
+   there where a mirror in x does not.
+6. The battery snap is set on the turntable with the tile's VCC end away
+   from the arm (on the arm's side the tool meets the jaw); one jumper
+   rises under the jaw's edge to VCC, the other runs over the parts the
+   tile's length to ground.
+
+Two enameled jumpers cross a lead; `inspect shorts` reports them
+insulated there.
+
 ## The planner
 
 The planner turns a netlist into a command program (decision C9, the

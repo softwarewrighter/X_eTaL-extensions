@@ -228,3 +228,40 @@ fn the_multivibrator_matches_its_netlist() {
     assert!(out.iter().any(|o| o.command == "stage to=180"));
     assert_eq!(out.last().unwrap().command, "check");
 }
+
+#[test]
+fn a_pincer_on_a_to92_lead_is_its_heatsink() {
+    // in the multivibrator, Q1's collector is soldered with a pincer
+    // gripping its lead between the body and the joint (a heatsink clip),
+    // its emitter with nothing on that lead: the body warms less for the
+    // clipped joint
+    let mut w = World::default();
+    let out = run(&mut w, include_str!("../../programs/multivibrator.cell"));
+    all_ok(&out);
+    let span = |touch: &str, wait: &str| {
+        let t0 = out
+            .iter()
+            .find(|o| o.command.starts_with(touch))
+            .unwrap()
+            .t0;
+        let t1 = out.iter().find(|o| o.command.starts_with(wait)).unwrap().t1;
+        (t0, t1)
+    };
+    let rows = &w.heat.iter().find(|h| h.id == "Q1").unwrap().rows;
+    // the body's rise over a joint: its hottest less its first
+    let rise = |(t0, t1): (f64, f64)| {
+        let body: Vec<f64> = rows
+            .iter()
+            .filter(|r| r[0] >= t0 && r[0] <= t1)
+            .map(|r| r[1])
+            .collect();
+        body.iter().copied().fold(f64::NEG_INFINITY, f64::max) - body[0]
+    };
+    let clipped = rise(span("touch S1 at=T1.3+Q1.3", "wait until=T1.3+Q1.3"));
+    let bare = rise(span("touch S1 at=Q1.1+W6.1", "wait until=Q1.1+W6.1"));
+    println!("Q1's body rose {clipped:.1} C clipped, {bare:.1} C bare");
+    // (2.1 C against 47.5 C when written)
+    assert!(clipped * 4.0 < bare, "clipped {clipped}, bare {bare}");
+    // and stays far under its rating (260 C for 10 s) either way
+    assert!(!w.part("Q1").unwrap().damaged);
+}
