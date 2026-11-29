@@ -104,7 +104,7 @@ export function cellPlayer(host, calls, options = {}) {
   scene.add(root);
   const folder = options.models || './models/';
   const s = {
-    name: 'cell', w: 1280, h: 720, fixtures: [], rigs: [], tracks: {}, parts: [], stations: [], leads: [], scope: [], snaps: [], feeding: [], feeders: {}, marks: {}, sleeves: [], bender: [], benderShape: null, attaches: [], places: [], heats: [], joints: [], ghosts: [], steps: [], expects: [],
+    name: 'cell', w: 1280, h: 720, glows: [], traces: [], fixtures: [], rigs: [], tracks: {}, parts: [], stations: [], leads: [], scope: [], snaps: [], feeding: [], feeders: {}, marks: {}, sleeves: [], bender: [], benderShape: null, attaches: [], places: [], heats: [], joints: [], ghosts: [], steps: [], expects: [],
   };
   const api = {
     nums,
@@ -116,6 +116,8 @@ export function cellPlayer(host, calls, options = {}) {
     attach(id, arm, t0, t1) { s.attaches.push({ id, arm, t0, t1 }); },
     place(id, t, pose) { s.places.push({ id, t, pose }); },
     heat(id, rows) { s.heats.push({ id, rows }); },
+    glow(id, t0, dt, v) { s.glows.push({ id, t0, dt, v }); },
+    trace(ch, pin, t0, dt, v) { s.traces.push({ ch, pin, t0, dt, v }); },
     joint(name, part, xyz, rows, result, t, lap) { s.joints.push({ name, part, xyz, rows, result, t, lap }); },
     ghost(id, kind, pose) { s.ghosts.push({ id, kind, pose }); },
     step(n, label, t0, t1) { s.steps.push({ n, label, t0, t1 }); },
@@ -769,6 +771,76 @@ export function cellPlayer(host, calls, options = {}) {
       });
     }
   };
+  // a powered LED's glow (decision C26): its body lit in its own color
+  // as bright as its current, over the run (after heat's tint, so it wins)
+  const glowAt = (t) => {
+    for (const gl of s.glows) {
+      const p = parts[gl.id];
+      if (!p) continue;
+      const k = Math.floor((t - gl.t0) / gl.dt);
+      const b = k >= 0 && k < gl.v.length ? gl.v[k] : 0;
+      for (const m of p.glow.body || []) {
+        if (!m.emissive) continue;
+        if (b > 0) {
+          m.emissive.copy(m.color);
+          m.emissiveIntensity = 0.3 + 3.5 * b;
+        } else if (k >= 0 && k < gl.v.length) {
+          m.emissive.setRGB(0, 0, 0);
+        }
+      }
+    }
+  };
+  // the scope's screen: each channel's trace over the last two seconds of
+  // the run, scrolling with the time, at a volts-a-division that fits
+  const scopeScreen = document.createElement('canvas');
+  scopeScreen.width = 420;
+  scopeScreen.height = 190;
+  scopeScreen.style.cssText = 'position:fixed;left:360px;bottom:70px;border-radius:8px;background:rgba(8,12,10,0.88);display:none;pointer-events:none';
+  if (options.hud !== false) document.body.append(scopeScreen);
+  const TRACE_COLORS = ['#f0d020', '#40d0f0'];
+  const traceAt = (t) => {
+    const live = s.traces.filter((tr) => t >= tr.t0 && t <= tr.t0 + tr.dt * tr.v.length);
+    scopeScreen.style.display = live.length ? 'block' : 'none';
+    if (!live.length) return;
+    const c = scopeScreen.getContext('2d');
+    const W = scopeScreen.width, H = scopeScreen.height, L = 36, R = 8, T = 8, B = 26;
+    c.clearRect(0, 0, W, H);
+    const span = 2;
+    const top = Math.max(1, ...live.map((tr) => Math.max(...tr.v.map(Math.abs))));
+    const perDiv = [0.5, 1, 2, 5, 10].find((d) => d * 4 >= top) || 10;
+    c.strokeStyle = 'rgba(120,160,130,0.35)';
+    c.lineWidth = 1;
+    for (let i = 0; i <= 10; i++) {
+      const x = L + ((W - L - R) * i) / 10;
+      c.beginPath(); c.moveTo(x, T); c.lineTo(x, H - B); c.stroke();
+    }
+    for (let i = 0; i <= 4; i++) {
+      const y = T + ((H - T - B) * i) / 4;
+      c.beginPath(); c.moveTo(L, y); c.lineTo(W - R, y); c.stroke();
+    }
+    c.fillStyle = '#9fb8a8';
+    c.font = '11px ui-monospace,Menlo,monospace';
+    c.fillText(`${perDiv} V/div  0.2 s/div`, L, H - 8);
+    for (let i = 0; i <= 4; i++) c.fillText(`${perDiv * (4 - i)}`, 4, T + ((H - T - B) * i) / 4 + 4);
+    live.forEach((tr, n) => {
+      const color = TRACE_COLORS[(tr.ch - 1) % 2];
+      c.strokeStyle = color;
+      c.lineWidth = 1.6;
+      c.beginPath();
+      const from = Math.max(tr.t0, t - span);
+      let first = true;
+      for (let u = from; u <= t; u += tr.dt) {
+        const k = Math.floor((u - tr.t0) / tr.dt);
+        if (k < 0 || k >= tr.v.length) continue;
+        const x = L + ((W - L - R) * (u - (t - span))) / span;
+        const y = H - B - ((H - T - B) * Math.max(0, tr.v[k])) / (perDiv * 4);
+        if (first) { c.moveTo(x, y); first = false; } else c.lineTo(x, y);
+      }
+      c.stroke();
+      c.fillStyle = color;
+      c.fillText(`CH${tr.ch} ${tr.pin}`, W - 120, T + 12 + 13 * n);
+    });
+  };
   // the joints: a ball of solder on its part, as big as the solder (a
   // weld: a small nugget, its result's color)
   const joints = [];
@@ -802,6 +874,8 @@ export function cellPlayer(host, calls, options = {}) {
     for (const id of Object.keys(parts)) parts[id].g.matrix.copy(partAt(id, now));
     for (const id of Object.keys(arms)) pose(id, at(s.tracks[id], now) || [0, 0, 0, 0, 90, 0]);
     heatAt(now);
+    glowAt(now);
+    traceAt(now);
     jointAt(now);
     turnStage(now);
     stationsAt(now);
@@ -1094,7 +1168,7 @@ export function cellPlayer(host, calls, options = {}) {
         }
         if (options.onFrame) options.onFrame(controls.state);
       },
-      remove() { box.remove(); list.remove(); },
+      remove() { box.remove(); list.remove(); scopeScreen.remove(); },
     };
   })();
 

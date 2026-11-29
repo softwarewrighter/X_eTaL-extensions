@@ -418,8 +418,8 @@ pub struct World {
     /// The scope's channels: each one's number and pin.
     #[serde(default)]
     pub osc: Vec<(u8, String)>,
-    /// The last run of the circuit as built; never saved.
-    #[serde(skip)]
+    /// The last run of the circuit as built.
+    #[serde(default)]
     pub powered: Option<crate::power::Powered>,
 }
 

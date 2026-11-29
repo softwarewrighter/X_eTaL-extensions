@@ -11,8 +11,6 @@
 //! discharge transistor), sources as Norton equivalents. No threads, files
 //! or clocks: it runs in a browser too.
 
-use std::sync::Arc;
-
 /// The thermal voltage at room temperature, V.
 pub const VT: f64 = 0.025_85;
 /// A conductance from every node to the reference, so a node nothing
@@ -27,7 +25,7 @@ pub const C_BE: f64 = 8e-12;
 pub const C_BC: f64 = 4e-12;
 
 /// A source's voltage over time.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Deserialize, serde::Serialize)]
 pub enum Wave {
     /// A steady voltage.
     Dc(f64),
@@ -102,7 +100,7 @@ pub struct Circuit {
 }
 
 /// A run: the node voltages and each diode's current over time.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, serde::Deserialize, serde::Serialize)]
 pub struct Run {
     /// The node names, as the circuit's.
     pub names: Vec<String>,
@@ -116,9 +114,6 @@ pub struct Run {
     /// What the solver had to say (a step that did not settle).
     pub notes: Vec<String>,
 }
-
-/// A run, shared: copying the cell copies a pointer.
-pub type Shared = Arc<Run>;
 
 /// e^(v/nvt) continued in a straight line past `vm`, and its slope.
 fn exp_lim(v: f64, nvt: f64, vm: f64) -> (f64, f64) {

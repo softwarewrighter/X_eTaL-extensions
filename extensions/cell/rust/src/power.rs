@@ -12,7 +12,6 @@ use crate::tester::{self, Model};
 use crate::world::{Halt, World, num1};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-use std::sync::Arc;
 
 /// The battery's voltage, V (illustrative: a fresh 9 V cell).
 pub const BATTERY_V: f64 = 9.0;
@@ -42,13 +41,14 @@ pub struct Gen {
     pub offset: f64,
 }
 
-/// A run of the circuit as built.
-#[derive(Clone, Debug, PartialEq)]
+/// A run of the circuit as built (saved with the cell: a page's worker
+/// hands the cell back as JSON).
+#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 pub struct Powered {
     /// When it was powered, the cell's clock, s.
     pub t0: f64,
     /// The run.
-    pub run: Arc<Run>,
+    pub run: Run,
     /// Each pin's node in it.
     pub nodes: BTreeMap<String, usize>,
     /// Each LED: its part and its diode's index among the elements.
@@ -317,7 +317,7 @@ impl World {
         self.advance(seconds, None);
         self.powered = Some(Powered {
             t0,
-            run: Arc::new(run),
+            run,
             nodes: built.nodes,
             leds: built.leds,
         });

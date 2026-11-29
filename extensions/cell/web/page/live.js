@@ -45,11 +45,13 @@ export function start(local) {
   let seenOwn = -1;
   const view = $('view');
   // show the cell's timeline, playing from `from` to `to` (or holding t)
+  // after a power-up the picture opens close up on the work: its LEDs
+  let powered = q.has('power');
   const show = (from, to, calls) => {
     // the detailed programs open close up on the work (the whole cell
     // is a meter across; a lead is half a millimeter)
     const detailed = ['solder', 'solder-stations', 'weld', 'weld-stations', 'leads', 'wire', 'support', 'turn'].includes(q.get('program') || 'solder');
-    const options = { models: './models/', hud: q.get('hud') !== '0', check: q.has('check'), close: detailed && !q.has('view'), scopeLeft: 360 };
+    const options = { models: './models/', hud: q.get('hud') !== '0', check: q.has('check'), close: (detailed || powered) && !q.has('view'), scopeLeft: 360 };
     // the bending rig stands beside the turntable: open on it
     if ((q.get('program') || 'solder') === 'bend-rig' && !q.has('view') && !q.has('look')) options.look = { at: [-55, 300, -100], dist: 150 };
     if (player) { options.view = player.view; player.stopAll(); }
@@ -137,6 +139,20 @@ export function start(local) {
       if (r.error || r.outcomes.some((o) => !o.ok)) break;
     }
   };
+  // the scope's two channels by circuit: the nodes worth watching
+  const PROBES = {
+    blinker: ['U1.3', 'U1.6'],
+    multivibrator: ['T1.3', 'T1.8'],
+  };
+  on('power-on', async () => {
+    const button = $('power-on');
+    if (button.disabled) return;
+    const circuit = JSON.parse(w.state()).circuit;
+    const lines = ['power on s=4', ...(PROBES[circuit] || []).map((p, i) => `osc ch=${i + 1} at=${p}`)];
+    // played from where the power comes on, not from the start, close up
+    powered = true;
+    await runLines(button, lines, JSON.parse(w.state()).t);
+  });
   on('run-program', async () => {
     const button = $('run-program');
     if (button.disabled) return;
@@ -144,6 +160,11 @@ export function start(local) {
     const text = w.program($('program').value);
     if (/^\s*reset\b/m.test(text)) { w.clear(); $('log').innerHTML = ''; }
     const lines = text.split('\n').filter((l) => l.trim() && !l.trim().startsWith('#'));
+    await runLines(button, lines);
+  });
+  // commands run, a step at a time, in the worker (or here), the button
+  // off while they run; then the picture shows the cell from the start
+  const runLines = async (button, lines, from = 0) => {
     button.disabled = true;
     const onStep = ({ k, n, line, r }) => {
       if (line !== undefined) { busy.textContent = `${spin[k % 4]} simulating ${k + 1} of ${n}: ${line.trim().slice(0, 48)}`; return; }
@@ -165,9 +186,9 @@ export function start(local) {
       busy.textContent = '';
       button.disabled = false;
       refresh();
-      show(0, JSON.parse(w.state()).t);
+      show(from, JSON.parse(w.state()).t);
     }
-  });
+  };
   // the bands in the microscope's picture, read from its pixels by the
   // simulator's own decoder (marks.rs): what a sensed reading sees
   on('read-picture', () => {
@@ -283,7 +304,16 @@ export function start(local) {
     if (/^\s*reset circuit=(\w+)/m.test(asked)) $('circuit').value = asked.match(/^\s*reset circuit=(\w+)/m)[1];
     const r = JSON.parse(w.command(asked));
     if (r.outcomes) r.outcomes.forEach((o) => log(o));
-    show(q.has('t') ? undefined : 0, undefined);
+    // &power: the work then powered as the button does, shown from there
+    if (q.has('power')) {
+      const st = JSON.parse(w.state());
+      const lines = ['power on s=4', ...(PROBES[st.circuit] || []).map((p, i) => `osc ch=${i + 1} at=${p}`)];
+      const p = JSON.parse(w.command(lines.join('\n')));
+      if (p.outcomes) p.outcomes.forEach((o) => log(o));
+      show(q.has('t') ? undefined : st.t, undefined);
+    } else {
+      show(q.has('t') ? undefined : 0, undefined);
+    }
   } else {
     show(0, 0);
   }

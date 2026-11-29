@@ -24,6 +24,8 @@
 //! attach('U1', 'A', t0, t1)          (an arm's hold; 'stage': the vise's)
 //! place('U1', t, nums('x y z r p y', 6)[0])   (where a fall ended)
 //! heat('U1', nums('t body pin1 pin2 ...', k))  (C, while warm)
+//! glow('D1', t0, dt, nums('b b ...', n)[0])  an LED's brightness, 0 to 1, over a run
+//! trace(1, 'T1.3', t0, dt, nums('v v ...', n)[0])  a scope channel's volts over a run
 //! joint('U1.3+R1.1', 'U1', nums('x y z', 3)[0], nums('t temp mm3 ...', 3), 'good', t_froze, lap)
 //!                                    (lap: nums('x y z dx dy dz len wrap', 8)[0], a lap joint's fillet
 //!                                    or a wrap's solder (wrap 1), or null)
@@ -191,6 +193,60 @@ pub fn calls(name: &str, w: &World) -> Result<String, String> {
     }
     for p in w.tools.iter().chain(&w.parts) {
         thing(&mut out, p);
+    }
+    // a run of the circuit as built (decision C26): each LED's brightness
+    // (every 5 ms) and each scope channel's trace (every 2 ms)
+    if let Some(p) = &w.powered {
+        let thin = |dt: f64, want: f64| -> usize {
+            #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+            let k = (want / dt).round().max(1.0) as usize;
+            k
+        };
+        let k = thin(p.run.dt, 0.005);
+        #[allow(clippy::cast_precision_loss)]
+        let dt = p.run.dt * k as f64;
+        for (id, e) in &p.leds {
+            if let Some((_, i)) = p.run.diodes.iter().find(|(x, _)| x == e) {
+                let b: Vec<f64> = i
+                    .iter()
+                    .step_by(k)
+                    .map(|a| {
+                        ((f64::from(*a) / crate::power::LED_FULL).clamp(0.0, 1.0) * 100.0).round()
+                            / 100.0
+                    })
+                    .collect();
+                let _ = writeln!(
+                    out,
+                    "glow({}, {}, {}, {})",
+                    quote(id),
+                    num(p.t0),
+                    num(dt),
+                    row(&b)
+                );
+            }
+        }
+        let k = thin(p.run.dt, 0.002);
+        #[allow(clippy::cast_precision_loss)]
+        let dt = p.run.dt * k as f64;
+        for (ch, pin) in &w.osc {
+            if let Some(node) = p.nodes.get(pin) {
+                let v: Vec<f64> = p
+                    .run
+                    .trace(*node)
+                    .iter()
+                    .step_by(k)
+                    .map(|x| (x * 100.0).round() / 100.0)
+                    .collect();
+                let _ = writeln!(
+                    out,
+                    "trace({ch}, {}, {}, {}, {})",
+                    quote(pin),
+                    num(p.t0),
+                    num(dt),
+                    row(&v)
+                );
+            }
+        }
     }
     // how hot each warm part was, and each joint's solder
     for h in &w.heat {
