@@ -22,8 +22,8 @@ pub fn shorts(w: &World) -> Vec<(String, String)> {
 ///
 /// # Errors
 ///
-/// Why not: `no COMMAND: why`, `no joint J: it came out weak`, `no
-/// short: A touches B`.
+/// Why not: `no COMMAND: why`, `no joint: N mm3 of solder did not
+/// melt...`, `no joint J: it came out weak`, `no short: A touches B`.
 pub fn try_on(before: &World, program: &[Command]) -> Result<(World, Vec<Outcome>), String> {
     let mut w = before.clone();
     let out = w.apply_all(program);
@@ -34,6 +34,17 @@ pub fn try_on(before: &World, program: &[Command]) -> Result<(World, Vec<Outcome
             .or_else(|| o.stopped.clone())
             .unwrap_or_default();
         return Err(format!("no {}: {why}", o.command));
+    }
+    // solder fed that did not melt: the joint never formed (too little
+    // heat: a pincer or clip near it draws it off)
+    if let Some(w) = out
+        .iter()
+        .flat_map(|o| o.warnings.iter())
+        .find(|w| w.contains("did not melt"))
+    {
+        return Err(format!(
+            "no joint: {w} (more heat: a longer dwell, a hotter iron, or a pincer or clip farther from it)"
+        ));
     }
     // a joint it made, or changed, that is not good: refused too, so a
     // search goes on to a candidate that makes it good

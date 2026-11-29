@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-29
 
+- 12:15 `ext` cell, an attempt refuses a block whose solder did not melt (test a_block_whose_solder_does_not_melt_is_not_taken; found in the working tree, from another session); the agent's build again with the new tools: 8 of 8, 123 turns, 19 minutes, 7 USD (was 6 of 8, 95 minutes, 14 USD), on the cell's page with what it asks next.
 - 11:47 `plan` decision C26 and Saga 17 step 37 cell-power-up (the user: power the circuit as built, an ohmmeter, voltmeter, scope and signal generator, the LEDs flashing); the cameras and the rest 38 to 41 (the commit's subject repeats the rework's, which landed at 11:35).
 - 11:35 `ext` cell, rework: flux S1 at=J (the flux pen beside the iron: fresh flux, a dull joint's oxide off, active for the next melt) and desolder S1 at=J (braid wicks the molten joint's solder; the joint gone, its leads free); tests a_dull_joint_reworked_with_fresh_flux (and the same reflow without flux stays dull) and a_joint_desoldered_frees_its_leads; the command table and the facade golden.
 - 11:10 `fix` cell, a jumper's lap end at a point along a lead (span=R1.1.3+...) is laid along the straight run that point is on, toward the body or, short of room, toward the tip (it was laid along the lead's last run, past a bend, and met the lead end-on: a butt joint); a tip's lap as before; test a_lap_at_a_point_along_a_lead (weak, 0 mm before; good, 3.2 mm now).

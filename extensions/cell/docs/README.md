@@ -703,7 +703,8 @@ Three builds of the same netlist:
 |---|---|---|---|
 | by hand (`tools/multivibrator-trial.py`) | 8 of 8 | 644 | iterations of a hand script |
 | the planner (`just ext cell plan multivibrator multivibrator-planned`) | 8 of 8 | 619 | about 2 minutes on ten cores |
-| an agent over MCP (`just ext cell agent multivibrator`, `mcp/goals/multivibrator.goal`) | 6 of 8 | 876 | 182 turns, 95 minutes, 14 USD |
+| an agent over MCP (`just ext cell agent multivibrator`, `mcp/goals/multivibrator.goal`), first | 6 of 8 | 876 | 182 turns, 95 minutes, 14 USD |
+| the same agent with `cell_attempt_first`, `cell_part`, a strict `cell_attempt`, rework and fast rewinds | 8 of 8 | 638 | 123 turns, 19 minutes, 7 USD |
 
 The agent, with only the cell's tools and no planner, made every joint
 good but left both transistors' bases unjoined: it came to their posts
@@ -712,6 +713,18 @@ and the planner lay the resistors first and place each part by its
 least shared net). It asked for a per-part state (the whole state
 outgrew the tool's output), a way to check a route before laying it,
 waypoints for `lay`, laps along a lead, and rework.
+
+Given those (`cell_attempt_first` tries a step's alternatives side by
+side in one call; `cell_part` gives one part; an attempt refuses a joint
+that is not good, solder that did not melt and a new short; `lay` takes
+`mm=` and `via=`; a lap can lie at a point along a lead; `flux` and
+`desolder` rework a joint; a rewind starts from a checkpoint), the same
+agent made all 8 nets, 41 good laps, in a fifth of the time and half
+the cost. It asked next for: a warning when a pincer draws a joint's
+heat off, coordinates in the core's own frame, a choice of the side a
+lap lies on, a route checked before it is laid, a parked pincer moved
+aside, a refusal that suggests what would clear it, and the joints whose
+flux a reheat would spend.
 
 ## The planner
 

@@ -282,3 +282,25 @@ fn a_jumper_is_laid_from_farther_out_and_through_a_waypoint() {
     let (_, o3) = lay(" via=0,0,-500");
     assert!(!o3.ok && o3.refused.is_some(), "{o3:?}");
 }
+
+#[test]
+fn a_block_whose_solder_does_not_melt_is_not_taken() {
+    // the blinker's first jumper laid; soldering its first end with too
+    // little heat leaves the solder unmelted: a search refuses that block
+    // (it ran without a refusal, but no joint formed), and takes the one
+    // with heat enough
+    let head = "reset circuit=blinker\ntool A tweezers\npick A U1 grasp=ends\nplace A U1 at=0,0,-24 rpy=180,0,90\nvise close\nrelease A U1\nlift A mm=60\nwire S5 awg=30 lap=3.2 span=U1.4.tip+U1.8.tip enamel=yes\npick A W1 grasp=middle\ncut S5\nlift A mm=60\nlay A W1\npinch P1 on=W1.1 at=1.5\nrelease A W1\nlift A mm=60\nmove A to=0,60,60\njoints A 0 0 0 0 90 0\npresent U1.4+W1.1 at=S1";
+    let mut w = World::default();
+    for o in w.apply_all(&parse_program(head).unwrap()) {
+        assert!(o.ok, "{o:?}");
+    }
+    let cold =
+        parse_program("touch S1 at=U1.4+W1.1 dwell=0.1 temp=200\nfeed S1 mm=2 rate=1\nback S1")
+            .unwrap();
+    let why = xetal_ext_cell::search::try_on(&w, &cold)
+        .err()
+        .unwrap_or_default();
+    assert!(why.contains("did not melt"), "{why}");
+    let hot = parse_program("touch S1 at=U1.4+W1.1 dwell=1.5 temp=400\nfeed S1 mm=2 rate=1\nback S1\nwait until=U1.4+W1.1 below=100").unwrap();
+    assert!(xetal_ext_cell::search::try_on(&w, &hot).is_ok());
+}
