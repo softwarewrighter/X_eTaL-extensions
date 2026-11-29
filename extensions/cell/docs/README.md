@@ -697,6 +697,22 @@ nets are neighbors in its row.
 Two enameled jumpers cross a lead; `inspect shorts` reports them
 insulated there.
 
+Three builds of the same netlist:
+
+| build | nets | commands | took |
+|---|---|---|---|
+| by hand (`tools/multivibrator-trial.py`) | 8 of 8 | 644 | iterations of a hand script |
+| the planner (`just ext cell plan multivibrator multivibrator-planned`) | 8 of 8 | 619 | about 2 minutes on ten cores |
+| an agent over MCP (`just ext cell agent multivibrator`, `mcp/goals/multivibrator.goal`) | 6 of 8 | 876 | 182 turns, 95 minutes, 14 USD |
+
+The agent, with only the cell's tools and no planner, made every joint
+good but left both transistors' bases unjoined: it came to their posts
+last, when other parts' joints and leads hemmed them in (the hand build
+and the planner lay the resistors first and place each part by its
+least shared net). It asked for a per-part state (the whole state
+outgrew the tool's output), a way to check a route before laying it,
+waypoints for `lay`, laps along a lead, and rework.
+
 ## The planner
 
 The planner turns a netlist into a command program (decision C9, the

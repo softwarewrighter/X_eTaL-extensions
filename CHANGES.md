@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-28
 
+- 22:11 `docs` cell, the multivibrator's three builds compared on its page (by hand 8 of 8, the planner 8 of 8 in about 2 minutes, an agent over MCP 6 of 8 in 182 turns) and what the agent asked for; plan: step 36 cell-agent-tools inserted, the cameras and the rest 37 to 40.
 - 21:42 `fix` cell, a rewind no longer replays the rewinds before it: each took twice as long as the last (an agent's eighth 40 minutes); its 876-command session replays in 229 s, not 4335; test rewinds_in_a_row_cost_one_replay_each (12 in a row: 8 s; the old code did not finish in 15 minutes); goals/multivibrator.goal, the agent's build of the whole circuit over MCP (6 of 8 nets, 182 turns, 95 minutes, 14 USD).
 - 17:38 `build` dev builds optimize every dependency (without their debug checks) and the cell crate at level 3: the cell's tests replay whole programs and ran ten times slower with serde, TOML and JSON unoptimized (a full circuit's test 821 s, now 106 s; the cell's 154 tests 242 s, about 40 minutes before); try_first tries candidates one by one in a browser (wasm has no threads).
 - 16:14 `fix` cell, the function-list golden rebased for attempt's description (no short made).
