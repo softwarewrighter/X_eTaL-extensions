@@ -11,6 +11,7 @@ pub mod bender;
 pub mod check;
 pub mod collide;
 pub mod command;
+pub mod electric;
 pub mod heat;
 pub mod identify;
 pub mod kin;

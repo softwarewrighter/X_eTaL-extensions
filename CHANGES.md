@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-29
 
+- 13:33 `ext` cell, src/electric.rs: a transient circuit solver (modified nodal analysis, backward Euler, damped Newton, a step halved down to picoseconds at a switching edge) with resistors, capacitors, diodes and LEDs, Ebers-Moll transistors with their junction capacitances, a behavioral 555 and Norton sources; tests against Ohm's law, an RC's time constant, an LED's current, a 555 astable's formula and a multivibrator's alternating LEDs.
 - 12:15 `ext` cell, an attempt refuses a block whose solder did not melt (test a_block_whose_solder_does_not_melt_is_not_taken; found in the working tree, from another session); the agent's build again with the new tools: 8 of 8, 123 turns, 19 minutes, 7 USD (was 6 of 8, 95 minutes, 14 USD), on the cell's page with what it asks next.
 - 11:47 `plan` decision C26 and Saga 17 step 37 cell-power-up (the user: power the circuit as built, an ohmmeter, voltmeter, scope and signal generator, the LEDs flashing); the cameras and the rest 38 to 41 (the commit's subject repeats the rework's, which landed at 11:35).
 - 11:35 `ext` cell, rework: flux S1 at=J (the flux pen beside the iron: fresh flux, a dull joint's oxide off, active for the next melt) and desolder S1 at=J (braid wicks the molten joint's solder; the joint gone, its leads free); tests a_dull_joint_reworked_with_fresh_flux (and the same reflow without flux stays dull) and a_joint_desoldered_frees_its_leads; the command table and the facade golden.
