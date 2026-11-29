@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-29
 
+- 10:42 `ext` cell, a rewind starts from a checkpoint (a copy of the cell every 50 commands since the reset, shared, never saved) and replays only the commands after it: the agent's session replays in 138 s (229 before, 4335 at first); test a_rewind_from_a_checkpoint_is_a_rewind_from_the_start.
 - 10:37 `fix` three, the cell player's step list follows the current step (scrolled to keep it in the middle, marked with a background), and its numbers have room for three digits (the user: the list showed only the first steps).
 - 09:53 `feat` three, the cell player's speed goes to 8x, 16x and 32x (the user: a whole circuit takes half an hour at 1x).
 - 09:49 `ext` cell MCP: cell_attempt_first (candidate blocks tried side by side, the first kept), cell_part (one part's state and its joints with their laps), cell_attempt refuses a joint not good or a new short as the planner's search does (src/search.rs, shared by the planner's ce:t_ryFirst and the server).
