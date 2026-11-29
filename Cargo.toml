@@ -24,7 +24,16 @@ all = { level = "deny", priority = -1 }
 # The cell's collision checks run hundreds of thousands of shape tests a
 # program: optimized even in dev builds (tests), with the geometry they use.
 [profile.dev.package.xetal-ext-cell]
-opt-level = 2
+opt-level = 3
+
+# Every dependency optimized in dev builds too (compiled once, cached):
+# the cell's tests replay whole programs, and with serde, TOML and JSON
+# unoptimized a full circuit's test ran ten times slower (821 s, release
+# 85 s), most of the gate's time.
+[profile.dev.package."*"]
+opt-level = 3
+debug-assertions = false
+overflow-checks = false
 
 [profile.dev.package.parry3d-f64]
 opt-level = 3

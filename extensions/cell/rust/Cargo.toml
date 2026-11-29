@@ -25,6 +25,8 @@ static = []
 
 # The simulator has no threads, files or clocks, so the same crate runs
 # natively and in a browser: scripts/check-rust.sh builds it for wasm32.
+# (The planner's try_first tries candidates on threads natively, one by
+# one in a browser.)
 [package.metadata.xetal]
 wasm = true
 

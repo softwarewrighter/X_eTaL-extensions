@@ -261,12 +261,23 @@ fn try_first(args: &[Value]) -> Result<Value, OwnedError> {
         .iter()
         .map(|b| command::parse_program(b).map_err(|e| format!("no parse: {e}")))
         .collect();
-    let cores = std::thread::available_parallelism().map_or(4, std::num::NonZero::get);
+    // in a browser (wasm) there are no threads: one by one
+    let cores = if cfg!(target_arch = "wasm32") {
+        1
+    } else {
+        std::thread::available_parallelism().map_or(4, std::num::NonZero::get)
+    };
+    let one = |base: &world::World, p: &Result<Vec<command::Command>, String>| match p {
+        Ok(p) => try_on(base, p),
+        Err(why) => Err(why.clone()),
+    };
     SESSION.with(|s| {
         let base = s.borrow().clone();
         let mut said = String::new();
         for (batch, chunk) in programs.chunks(cores).enumerate() {
-            let tried: Vec<Result<(world::World, Vec<world::Outcome>), String>> =
+            let tried: Vec<Result<(world::World, Vec<world::Outcome>), String>> = if cores == 1 {
+                chunk.iter().map(|p| one(&base, p)).collect()
+            } else {
                 std::thread::scope(|scope| {
                     let handles: Vec<_> = chunk
                         .iter()
@@ -274,10 +285,7 @@ fn try_first(args: &[Value]) -> Result<Value, OwnedError> {
                             let base = &base;
                             std::thread::Builder::new()
                                 .stack_size(64 << 20)
-                                .spawn_scoped(scope, move || match p {
-                                    Ok(p) => try_on(base, p),
-                                    Err(why) => Err(why.clone()),
-                                })
+                                .spawn_scoped(scope, move || one(base, p))
                         })
                         .collect();
                     handles
@@ -289,7 +297,8 @@ fn try_first(args: &[Value]) -> Result<Value, OwnedError> {
                             Err(e) => Err(format!("no: no thread ({e})")),
                         })
                         .collect()
-                });
+                })
+            };
             for (k, t) in tried.into_iter().enumerate() {
                 match t {
                     Ok((w, _)) => {
