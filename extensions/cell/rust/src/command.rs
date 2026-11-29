@@ -279,6 +279,20 @@ pub const COMMANDS: &[Spec] = &[
         ],
     },
     Spec {
+        op: "flux",
+        family: "iron",
+        summary: "rework: the flux pen beside a station's iron dabs fresh flux on a joint presented at its point (a dull joint's oxide off; active for the next melt)",
+        positional: &[ACTOR],
+        named: &[req("at", Kind::Joint, "the joint")],
+    },
+    Spec {
+        op: "desolder",
+        family: "iron",
+        summary: "rework: braid wicks the solder off a joint a station's iron has molten; the joint is gone, its leads free",
+        positional: &[ACTOR],
+        named: &[req("at", Kind::Joint, "the joint")],
+    },
+    Spec {
         op: "feed",
         family: "solder",
         summary: "feed solder wire into the joint the iron is on",
@@ -569,11 +583,23 @@ pub const COMMANDS: &[Spec] = &[
         family: "tweezers",
         summary: "a jumper formed to its route (wire span= via=) carried onto it, both its joints made",
         positional: &[ARM, req("part", Kind::Part, "the formed wire")],
-        named: &[opt(
-            "from",
-            Kind::Vec3("mm"),
-            "the way it comes in, a direction from the route (from above if not given)",
-        )],
+        named: &[
+            opt(
+                "from",
+                Kind::Vec3("mm"),
+                "the way it comes in, a direction from the route (from above if not given)",
+            ),
+            opt(
+                "mm",
+                Kind::Number("mm", 2.0, 80.0),
+                "how far out it comes in from, in a straight line (25 if not given)",
+            ),
+            opt(
+                "via",
+                Kind::Vec3("mm"),
+                "a point the tool's tip passes through before it comes in (the cell's frame): round a tall part",
+            ),
+        ],
     },
     Spec {
         op: "wrap",

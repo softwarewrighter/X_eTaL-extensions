@@ -24,6 +24,7 @@ use rmcp::{ErrorData, RoleServer, ServerHandler, ServiceExt};
 use serde_json::{Map, Value as Json, json};
 use std::sync::{Arc, Mutex};
 use xetal_ext_cell::command::{self, COMMANDS, parse_json, parse_program};
+use xetal_ext_cell::search;
 use xetal_ext_cell::world::{World, outcome_json};
 
 /// The cell an agent drives, shared with the page.
@@ -63,28 +64,63 @@ impl Session {
     }
 
     /// Commands tried on a copy of the cell: kept only if every one is
-    /// ok (`{"kept": true, "outcomes", "t0", "t1"}`), else the cell as it
-    /// was and `{"kept": false, "failed": COMMAND, "why", "outcomes"}`.
+    /// ok, every joint they make is good and they make no short
+    /// (`{"kept": true, "outcomes", "t0", "t1"}`), else the cell as it was
+    /// and `{"kept": false, "failed": COMMAND (or joint J, short), "why"}`.
     pub fn attempt(&mut self, commands: &[command::Command]) -> Json {
-        let mut w = self.world.clone();
-        let t0 = w.t;
-        let outs = w.apply_all(commands);
-        let outcomes: Vec<Json> = outs
-            .iter()
-            .map(|o| serde_json::from_str(&outcome_json(o)).unwrap_or(Json::Null))
-            .collect();
-        if let Some(o) = outs.iter().find(|o| !o.ok) {
-            let why = o
-                .refused
-                .clone()
-                .or_else(|| o.stopped.clone())
-                .unwrap_or_default();
-            return json!({ "kept": false, "failed": o.command, "why": why, "outcomes": outcomes });
+        match search::try_on(&self.world, commands) {
+            Err(why) => {
+                // "no COMMAND: why": what failed, and why
+                let (failed, why) = why
+                    .strip_prefix("no ")
+                    .and_then(|r| r.split_once(": "))
+                    .map_or((String::new(), why.clone()), |(f, w)| {
+                        (f.to_string(), w.to_string())
+                    });
+                json!({ "kept": false, "failed": failed, "why": why })
+            }
+            Ok((w, outs)) => self.keep(commands, w, &outs),
         }
+    }
+
+    /// Candidate blocks tried side by side on copies of the cell, the
+    /// first in order that `attempt` would keep kept: `{"kept": true,
+    /// "index", "refused": [why, ...], "outcomes", "t0", "t1"}`, or
+    /// `{"kept": false, "refused"}` if none is.
+    pub fn attempt_first(&mut self, blocks: &[String]) -> Json {
+        let programs: Vec<Result<Vec<command::Command>, String>> = blocks
+            .iter()
+            .map(|b| parse_program(b).map_err(|e| format!("no parse: {e}")))
+            .collect();
+        let (taken, why_not) = search::first_taken(&self.world, &programs);
+        match taken {
+            None => json!({ "kept": false, "refused": why_not }),
+            Some((k, w, outs)) => {
+                let commands = programs[k].clone().unwrap_or_default();
+                let mut r = self.keep(&commands, w, &outs);
+                r["index"] = json!(k);
+                r["refused"] = json!(why_not);
+                r
+            }
+        }
+    }
+
+    /// A tried cell kept: its commands added to the session's program.
+    fn keep(
+        &mut self,
+        commands: &[command::Command],
+        w: World,
+        outs: &[xetal_ext_cell::world::Outcome],
+    ) -> Json {
+        let t0 = self.world.t;
         self.world = w;
         for c in commands {
             self.program.push(c.to_text());
         }
+        let outcomes: Vec<Json> = outs
+            .iter()
+            .map(|o| serde_json::from_str(&outcome_json(o)).unwrap_or(Json::Null))
+            .collect();
         let r = json!({ "kept": true, "outcomes": outcomes, "t0": t0, "t1": self.world.t });
         self.version += 1;
         self.last = r.clone();
@@ -222,10 +258,26 @@ fn tools() -> Vec<Tool> {
         ),
         Tool::new(
             "cell_attempt",
-            "Try commands: they run on a copy of the cell, kept only if every one is ok; otherwise the cell is as it was and the answer says which failed and why (kept: false). A step to try without needing cell_rewind after.",
+            "Try commands: they run on a copy of the cell, kept only if every one is ok, every joint they make comes out good and they leave no new short; otherwise the cell is as it was and the answer says why (kept: false: no COMMAND: why, no joint J: it came out dull, no short: A touches B). A step to try without needing cell_rewind after.",
             s(
                 json!({ "commands": { "type": "string", "description": "commands, as cell_do takes them" } }),
                 &["commands"],
+            ),
+        ),
+        Tool::new(
+            "cell_attempt_first",
+            "Try several candidate blocks of commands at once, side by side, each on its own copy of the cell, as cell_attempt does each: the first in order that would be kept is kept (index), and why each before it was not (refused). Give the alternatives for one step (routes, approaches, pincers) in one call instead of one call each.",
+            s(
+                json!({ "candidates": { "type": "array", "items": { "type": "string" }, "description": "blocks of commands, as cell_do takes them, in the order to prefer them" } }),
+                &["candidates"],
+            ),
+        ),
+        Tool::new(
+            "cell_part",
+            "One part's state: where it is, what holds it, each pin's tip, last straight run and direction, and the joints on its pins with their result and lap -- what cell_state gives for every part, for one (cell_state grows large late in a build).",
+            s(
+                json!({ "id": { "type": "string", "description": "a part (R1, Q2, T1, W5)" } }),
+                &["id"],
             ),
         ),
         Tool::new(
@@ -309,6 +361,26 @@ fn tools() -> Vec<Tool> {
 }
 
 /// The cell's state for an agent.
+/// One part's state (as cell_state gives it) and the joints on its
+/// pins, each with its lap: what an agent needs about a part without the
+/// whole cell.
+fn part_state(w: &World, id: &str) -> Result<Json, String> {
+    let s = w.summary();
+    let part = s["parts"]
+        .as_array()
+        .and_then(|ps| ps.iter().find(|p| p["id"] == id))
+        .cloned()
+        .ok_or_else(|| format!("no part {id}"))?;
+    let on = |pin: &str| pin.split('.').next() == Some(id);
+    let joints: Vec<Json> = w
+        .joints
+        .iter()
+        .filter(|j| on(&j.a) || on(&j.b))
+        .map(|j| json!({ "name": j.name, "result": j.result, "lap": (j.lap * 100.0).round() / 100.0, "solder_mm3": j.solder, "temp": j.temp }))
+        .collect();
+    Ok(json!({ "t": s["t"], "part": part, "joints": joints }))
+}
+
 fn state(w: &World) -> Json {
     let mut s = w.summary();
     s["commands"] = json!(command::list().lines().collect::<Vec<_>>());
@@ -371,6 +443,26 @@ impl ServerHandler for Cell {
         Ok(match name {
             "cell_attempt" => match parse_program(&arg("commands").unwrap_or_default()) {
                 Ok(c) => text(&s.attempt(&c)),
+                Err(e) => failed(e),
+            },
+            "cell_attempt_first" => {
+                let blocks: Vec<String> = args
+                    .get("candidates")
+                    .and_then(Json::as_array)
+                    .map(|a| {
+                        a.iter()
+                            .filter_map(|b| b.as_str().map(str::to_string))
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                if blocks.is_empty() {
+                    failed("give candidates: a list of command blocks")
+                } else {
+                    text(&s.attempt_first(&blocks))
+                }
+            }
+            "cell_part" => match part_state(&s.world, &arg("id").unwrap_or_default()) {
+                Ok(j) => text(&j),
                 Err(e) => failed(e),
             },
             "cell_reset" => text(&s.reset(&arg("circuit").unwrap_or_else(|| "demo".into()))),

@@ -26,6 +26,8 @@ tool A clip
 clip A on=U1.3 at=2
 tool A iron temp=350
 touch S1 at=U1.3+R1.1 dwell=1.5
+flux S1 at=U1.3+R1.1
+desolder S1 at=U1.3+R1.1
 feed S1 mm=1.2 rate=2
 lift A
 wait until=U1.3+R1.1 below=150
@@ -70,16 +72,16 @@ wrap A on=W1.1 around=U1.4 turns=1.75
 snip A on=W1.1
 ";
     let p = parse_program(program).unwrap();
-    assert_eq!(p.len(), 53);
+    assert_eq!(p.len(), 55);
     for c in &p {
         round_trip(&c.to_text());
     }
     assert_eq!(p[3].to_text(), "place A U1 at=0,0,0 rpy=180,0,0");
     assert_eq!(
-        p[17].get("angles"),
+        p[19].get("angles"),
         Some(&Value::Numbers(vec![0.0, -90.0, 90.0, 0.0, 45.0, 0.0]))
     );
-    assert_eq!(p[17].to_text(), "joints A 0 -90 90 0 45 0");
+    assert_eq!(p[19].to_text(), "joints A 0 -90 90 0 45 0");
 }
 
 #[test]
@@ -87,10 +89,10 @@ fn every_command_has_an_example() {
     // the examples above cover the whole table
     let covered = [
         "reset", "tool", "joints", "move", "lift", "back", "grip", "pick", "place", "align",
-        "release", "clip", "touch", "feed", "weld", "wire", "cut", "stage", "present", "pinch",
-        "unpinch", "park", "bend", "sleeve", "shrink", "trim", "bring", "lay", "wrap", "snip",
-        "insert", "form", "shear", "vise", "wait", "scope", "snap", "inspect", "test", "verify",
-        "check", "identify", "probe", "rewind",
+        "release", "clip", "touch", "flux", "desolder", "feed", "weld", "wire", "cut", "stage",
+        "present", "pinch", "unpinch", "park", "bend", "sleeve", "shrink", "trim", "bring", "lay",
+        "wrap", "snip", "insert", "form", "shear", "vise", "wait", "scope", "snap", "inspect",
+        "test", "verify", "check", "identify", "probe", "rewind",
     ];
     let ops: Vec<&str> = COMMANDS.iter().map(|s| s.op).collect();
     assert_eq!(ops, covered);

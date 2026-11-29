@@ -108,6 +108,8 @@ fn the_tools_come_from_the_command_table() {
         "cell_netlist",
         "cell_attempt",
         "cell_plan",
+        "cell_attempt_first",
+        "cell_part",
         "cell_reset",
         "cell_do",
         "cell_run",
@@ -125,7 +127,7 @@ fn the_tools_come_from_the_command_table() {
     assert_eq!(sorted.len(), names.len(), "a tool named twice");
     assert_eq!(
         names.len(),
-        10 + xetal_ext_cell::command::COMMANDS.len() - 3
+        12 + xetal_ext_cell::command::COMMANDS.len() - 3
     );
     // a typed tool's schema is the command's, with op implied
     let mv = tools.iter().find(|t| t["name"] == "cell_move").unwrap();
@@ -384,12 +386,36 @@ fn an_agent_reads_a_netlist_and_tries_steps() {
     );
     let (_, after) = c.tool("cell_state", json!({}));
     assert_eq!(before, after, "a refused attempt changes nothing");
-    // tried again the right way: kept
-    let (_, r) = c.tool(
-        "cell_attempt",
-        json!({"commands": "tool A tweezers\npick A U1 grasp=ends\nplace A U1 at=0,0,-24 rpy=180,0,90\nvise close\nrelease A U1"}),
+    // both ways at once, side by side: the first that is kept is kept,
+    // the refusal before it said
+    let (err, r) = c.tool(
+        "cell_attempt_first",
+        json!({"candidates": [
+            "tool A tweezers\npick A U1 grasp=ends\nplace A U1 at=0,0,-24 rpy=0,0,90",
+            "tool A tweezers\npick A U1 grasp=ends\nplace A U1 at=0,0,-24 rpy=180,0,90\nvise close\nrelease A U1"
+        ]}),
     );
-    assert!(r["kept"] == true && all_ok(&r), "{r}");
+    assert!(
+        !err && r["kept"] == true && r["index"] == 1 && all_ok(&r),
+        "{r}"
+    );
+    assert!(
+        r["refused"][0]
+            .as_str()
+            .unwrap()
+            .starts_with("no place A U1"),
+        "{r}"
+    );
+    // one part's state: the chip in the vise, its pins, no joints yet
+    let (err, r) = c.tool("cell_part", json!({"id": "U1"}));
+    assert!(
+        !err && r["part"]["holder"] == "vise"
+            && r["part"]["pins"].as_array().unwrap().len() == 8
+            && r["joints"].as_array().unwrap().is_empty(),
+        "{r}"
+    );
+    let (err, _) = c.tool("cell_part", json!({"id": "U9"}));
+    assert!(err, "no part U9");
     let (_, p) = c.tool("cell_program", json!({}));
     assert!(
         p["program"].as_str().unwrap().ends_with("release A U1"),

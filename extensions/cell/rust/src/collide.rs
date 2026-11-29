@@ -105,21 +105,32 @@ impl Shape {
         }
     }
 
-    fn hits(&self, other: &Shape) -> bool {
+    /// The shape for parry, where it is.
+    fn placed(&self) -> (Pose3, Box<dyn parry3d_f64::shape::Shape>) {
         // parry's cylinder runs along its y: turned to the pose's z
         let up = Pose::from_xyz_rpy([0.0; 3], [90.0, 0.0, 0.0]);
-        let place = |s: &Shape| -> (Pose3, Box<dyn parry3d_f64::shape::Shape>) {
-            match s {
-                Shape::Capsule(a, b, r) => {
-                    (Pose3::IDENTITY, Box::new(Capsule::new(v(*a), v(*b), *r)))
-                }
-                Shape::Box(p, h) => (pose3(p), Box::new(Cuboid::new(v(*h)))),
-                Shape::Cylinder(p, h, r) => (pose3(&p.then(&up)), Box::new(Cylinder::new(*h, *r))),
-            }
-        };
-        let (p1, s1) = place(self);
-        let (p2, s2) = place(other);
+        match self {
+            Shape::Capsule(a, b, r) => (Pose3::IDENTITY, Box::new(Capsule::new(v(*a), v(*b), *r))),
+            Shape::Box(p, h) => (pose3(p), Box::new(Cuboid::new(v(*h)))),
+            Shape::Cylinder(p, h, r) => (pose3(&p.then(&up)), Box::new(Cylinder::new(*h, *r))),
+        }
+    }
+
+    fn hits(&self, other: &Shape) -> bool {
+        let (p1, s1) = self.placed();
+        let (p2, s2) = other.placed();
         query::intersection_test(&p1, s1.as_ref(), &p2, s2.as_ref()).is_ok_and(|i| i.intersecting)
+    }
+
+    /// Where two shapes that touch meet: halfway between their deepest
+    /// points, the cell's frame, mm (asked only once they hit).
+    fn contact(&self, other: &Shape) -> Option<V3> {
+        let (p1, s1) = self.placed();
+        let (p2, s2) = other.placed();
+        let c = query::contact(&p1, s1.as_ref(), &p2, s2.as_ref(), 0.0).ok()??;
+        let a = c.point1;
+        let b = c.point2;
+        Some([(a.x + b.x) / 2.0, (a.y + b.y) / 2.0, (a.z + b.z) / 2.0])
     }
 }
 
@@ -324,7 +335,12 @@ pub fn first_hit(moving: &Group, others: &[Group], allowed: &[String]) -> Option
                     continue;
                 }
                 if s.shape.hits(&o.shape) {
-                    return Some(format!("{} with {}", s.label, o.label));
+                    // where, for whoever moves it next time
+                    let near = s.shape.contact(&o.shape).map_or_else(String::new, |p| {
+                        let r = |x: f64| kin::clean((x * 10.0).round() / 10.0);
+                        format!(" near ({}, {}, {})", r(p[0]), r(p[1]), r(p[2]))
+                    });
+                    return Some(format!("{} with {}{near}", s.label, o.label));
                 }
             }
         }

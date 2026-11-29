@@ -24,6 +24,7 @@ pub mod pincers;
 pub mod rig;
 pub mod scene;
 pub mod scope;
+pub mod search;
 pub mod sleeve;
 pub mod solder;
 pub mod stations;
@@ -164,64 +165,13 @@ fn begin(args: &[Value]) -> Result<Value, OwnedError> {
     })
 }
 
-/// The leads that touch and are not joined: shorts, each pair once.
-fn shorts(w: &world::World) -> Vec<(String, String)> {
-    w.leads_near(0.0)
-        .into_iter()
-        .filter(|(a, b, _)| !w.same_node(a, b))
-        .map(|(a, b, _)| (a, b))
-        .collect()
-}
-
-/// A program tried on a copy of a cell: the copy and the outcomes if
-/// every command is ok, every joint it makes or changes is good and it
-/// makes no short, else why not (`no COMMAND: why`, `no joint J: it came
-/// out weak`, `no short: A touches B`).
-fn try_on(
-    before: &world::World,
-    program: &[command::Command],
-) -> Result<(world::World, Vec<world::Outcome>), String> {
-    let mut w = before.clone();
-    let out = w.apply_all(program);
-    if let Some(o) = out.iter().find(|o| !o.ok) {
-        let why = o
-            .refused
-            .clone()
-            .or_else(|| o.stopped.clone())
-            .unwrap_or_default();
-        return Err(format!("no {}: {why}", o.command));
-    }
-    // a joint it made, or changed, that is not good: refused too, so a
-    // planner's search goes on to a candidate that makes it good
-    let bad = w.joints.iter().find(|j| {
-        j.result.as_deref().is_some_and(|r| r != "good")
-            && !before
-                .joints
-                .iter()
-                .any(|b| b.name == j.name && b.result == j.result)
-    });
-    if let Some(j) = bad {
-        return Err(format!(
-            "no joint {}: it came out {}",
-            j.name,
-            j.result.as_deref().unwrap_or_default()
-        ));
-    }
-    // leads it left touching that were not before
-    let was = shorts(before);
-    if let Some((a, b)) = shorts(&w).into_iter().find(|x| !was.contains(x)) {
-        return Err(format!("no short: {a} touches {b}"));
-    }
-    Ok((w, out))
-}
-
 /// Commands tried on the session's cell: kept if every one is ok and
 /// every joint they make is good (`ok`, then each outcome as JSON, a line
 /// each), else the cell as it was and why not.
 fn attempt(args: &[Value]) -> Result<Value, OwnedError> {
     let program = command::parse_program(&text(&args[0])?).map_err(OwnedError::invalid_argument)?;
     SESSION.with(|s| {
-        let tried = try_on(&s.borrow(), &program);
+        let tried = search::try_on(&s.borrow(), &program);
         match tried {
             Err(why) => Ok(Value::Text(why)),
             Ok((w, out)) => {
@@ -261,56 +211,17 @@ fn try_first(args: &[Value]) -> Result<Value, OwnedError> {
         .iter()
         .map(|b| command::parse_program(b).map_err(|e| format!("no parse: {e}")))
         .collect();
-    // in a browser (wasm) there are no threads: one by one
-    let cores = if cfg!(target_arch = "wasm32") {
-        1
-    } else {
-        std::thread::available_parallelism().map_or(4, std::num::NonZero::get)
-    };
-    let one = |base: &world::World, p: &Result<Vec<command::Command>, String>| match p {
-        Ok(p) => try_on(base, p),
-        Err(why) => Err(why.clone()),
-    };
     SESSION.with(|s| {
         let base = s.borrow().clone();
-        let mut said = String::new();
-        for (batch, chunk) in programs.chunks(cores).enumerate() {
-            let tried: Vec<Result<(world::World, Vec<world::Outcome>), String>> = if cores == 1 {
-                chunk.iter().map(|p| one(&base, p)).collect()
-            } else {
-                std::thread::scope(|scope| {
-                    let handles: Vec<_> = chunk
-                        .iter()
-                        .map(|p| {
-                            let base = &base;
-                            std::thread::Builder::new()
-                                .stack_size(64 << 20)
-                                .spawn_scoped(scope, move || one(base, p))
-                        })
-                        .collect();
-                    handles
-                        .into_iter()
-                        .map(|h| match h {
-                            Ok(h) => h
-                                .join()
-                                .unwrap_or_else(|_| Err("no: the trial panicked".into())),
-                            Err(e) => Err(format!("no: no thread ({e})")),
-                        })
-                        .collect()
-                })
-            };
-            for (k, t) in tried.into_iter().enumerate() {
-                match t {
-                    Ok((w, _)) => {
-                        *s.borrow_mut() = w;
-                        said.push_str(blocks[batch * cores + k]);
-                        return Ok(Value::Text(said));
-                    }
-                    Err(why) => said.push_str(&refused_line(&why)),
-                }
+        let (taken, why_not) = search::first_taken(&base, &programs);
+        let mut said: String = why_not.iter().map(|w| refused_line(w)).collect();
+        match taken {
+            Some((k, w, _)) => {
+                *s.borrow_mut() = w;
+                said.push_str(blocks[k]);
             }
+            None => said.push_str("#!none\n"),
         }
-        said.push_str("#!none\n");
         Ok(Value::Text(said))
     })
 }

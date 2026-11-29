@@ -157,6 +157,18 @@ fn an_arm_that_meets_the_vise_stops_where_it_touches() {
         !o.ok && why.starts_with("collision: arm A") && why.contains("the vise"),
         "{o:?}"
     );
+    // and where: the contact point, in the cell's frame, near the jaws
+    // (the arm came straight down over the vise's middle)
+    let near: Vec<f64> = why
+        .split(" near (")
+        .nth(1)
+        .and_then(|r| r.split(')').next())
+        .map(|r| r.split(", ").filter_map(|x| x.parse().ok()).collect())
+        .unwrap_or_default();
+    assert!(
+        near.len() == 3 && near[0].abs() < 40.0 && near[1].abs() < 40.0,
+        "{why}"
+    );
     // stopped short, the motion up to there kept and on the timeline
     assert!(o.t1 > o.t0);
     assert_eq!(w.t, o.t1);
@@ -325,4 +337,34 @@ fn rewinds_in_a_row_cost_one_replay_each() {
     }
     let took = start.elapsed().as_secs_f64();
     assert!(took < 30.0, "twelve rewinds took {took} s");
+}
+
+#[test]
+fn a_rewind_from_a_checkpoint_is_a_rewind_from_the_start() {
+    // past a checkpoint (one every 50 commands), a rewind starts from the
+    // latest before its time: the same cell and history as replaying
+    // everything (a cell read back from JSON has no checkpoints)
+    let mut w = World::default();
+    let mut program = String::from("reset circuit=demo\ntool A tweezers\npick A U1 grasp=ends\n");
+    for k in 0..130 {
+        program += &format!("move A to={},120,{}\n", 30 + (k % 7), 50 + (k % 5));
+    }
+    ok(&mut w, &program);
+    let at = w.timeline[110].t1;
+    let mut plain = World::from_json(&w.to_json()).unwrap();
+    for (cell, label) in [(&mut w, "checkpoints"), (&mut plain, "from the start")] {
+        let o = cell.apply(&parse_line(&format!("rewind t={at}")).unwrap());
+        assert!(o.ok, "{label}: {o:?}");
+    }
+    assert_eq!(w, plain);
+    assert_eq!(w.timeline, plain.timeline);
+    // and on from there, rewound again behind the first checkpoint kept
+    for cell in [&mut w, &mut plain] {
+        ok(cell, "move A to=40,110,70\nmove A to=41,110,70");
+        let back = cell.timeline[60].t1;
+        let o = cell.apply(&parse_line(&format!("rewind t={back}")).unwrap());
+        assert!(o.ok, "{o:?}");
+    }
+    assert_eq!(w, plain);
+    assert_eq!(w.timeline, plain.timeline);
 }

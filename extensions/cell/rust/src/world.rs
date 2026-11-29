@@ -408,6 +408,31 @@ pub struct World {
     /// what). Emptied into each outcome; never saved.
     #[serde(skip)]
     pub(crate) notes: Vec<(bool, String)>,
+    /// Copies of the cell every `CHECK_EVERY` commands since the reset,
+    /// for a rewind to start from; never saved, not compared.
+    #[serde(skip)]
+    pub(crate) checkpoints: Checkpoints,
+}
+
+/// How many commands since the reset between checkpoints.
+pub const CHECK_EVERY: usize = 50;
+
+/// The cell's checkpoints: (how many commands since the reset, the cell
+/// then), shared (a copy of the cell copies pointers, not cells).
+#[derive(Clone, Default)]
+pub struct Checkpoints(pub(crate) Vec<(usize, std::sync::Arc<World>)>);
+
+impl PartialEq for Checkpoints {
+    /// A cache: two cells are the same whatever their checkpoints.
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+
+impl std::fmt::Debug for Checkpoints {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{} checkpoints", self.0.len())
+    }
 }
 
 /// A part's temperatures over time, while it was warm.
@@ -575,6 +600,7 @@ impl World {
             heat: Vec::new(),
             timeline: Vec::new(),
             notes: Vec::new(),
+            checkpoints: Checkpoints::default(),
         }
     }
 
@@ -1474,6 +1500,7 @@ impl World {
             command: command.clone(),
             rewound: false,
         });
+        self.checkpoint();
         Outcome {
             ok: stopped.is_none(),
             command,
@@ -1889,11 +1916,12 @@ impl World {
             }
             "lay" => {
                 let id = c.word("part").unwrap_or("").to_string();
-                let from = match c.get("from") {
+                let vec = |k: &str| match c.get(k) {
                     Some(Value::Numbers(v)) => Some([v[0], v[1], v[2]]),
                     _ => None,
                 };
-                self.lay(i, &rig, &id, from, did, events)?;
+                let ways = (vec("from"), c.number("mm"), vec("via"));
+                self.lay(i, &rig, &id, ways, did, events)?;
             }
             "insert" => {
                 let on = c.word("on").unwrap_or("");
@@ -1976,6 +2004,12 @@ impl World {
             "inspect" => {
                 let target = c.word("target").unwrap_or("");
                 events.push(self.inspect(target).map_err(Halt::Refused)?);
+            }
+            "flux" | "desolder" => {
+                return refuse(format!(
+                    "{}: a station's iron does it ({} S1 at=JOINT)",
+                    c.op, c.op
+                ));
             }
             op => return refuse(format!("{op} is not simulated yet")),
         }
@@ -2340,6 +2374,26 @@ impl World {
     /// Back to how the cell was at time `t`: the commands that ended by
     /// then run again from the start (the simulation is deterministic);
     /// those after stay on the timeline, marked rewound.
+    /// After a command: a checkpoint every `CHECK_EVERY` commands since
+    /// the last reset (none kept from before it).
+    fn checkpoint(&mut self) {
+        let from = self
+            .timeline
+            .iter()
+            .rposition(|e| !e.rewound && e.command.starts_with("reset"));
+        let Some(from) = from else { return };
+        if from + 1 == self.timeline.len() {
+            self.checkpoints = Checkpoints::default();
+            return;
+        }
+        let n = self.timeline[from..].iter().filter(|e| !e.rewound).count();
+        if n % CHECK_EVERY == 0 {
+            let mut copy = self.clone();
+            copy.checkpoints = Checkpoints::default();
+            self.checkpoints.0.push((n, std::sync::Arc::new(copy)));
+        }
+    }
+
     fn rewind(&mut self, t: f64, command: String) -> Outcome {
         let t0 = self.t;
         // since the last reset (the clock starts again there)
@@ -2355,8 +2409,20 @@ impl World {
             .cloned()
             .collect();
         let keep = live.iter().take_while(|e| e.t1 <= t + 1e-9).count();
-        let mut w = World::default();
-        for e in &live[..keep] {
+        // from the latest checkpoint at or before it (the commands before
+        // it as they were), else from the start
+        let kept: Vec<(usize, std::sync::Arc<World>)> = self
+            .checkpoints
+            .0
+            .iter()
+            .filter(|(n, _)| *n <= keep)
+            .cloned()
+            .collect();
+        let (start, mut w) = kept
+            .last()
+            .map_or((0, World::default()), |(n, c)| (*n, (**c).clone()));
+        let len0 = w.timeline.len();
+        for e in &live[start..keep] {
             // an earlier rewind is history, not replayed: what it undid is
             // already marked rewound (replaying it replayed everything
             // again, so each rewind took twice as long as the last)
@@ -2368,7 +2434,8 @@ impl World {
                 w.apply(&c);
             }
         }
-        let replayed = std::mem::take(&mut w.timeline);
+        let mut replayed: Vec<Entry> = live[..start].to_vec();
+        replayed.extend(w.timeline.drain(len0..));
         let mut timeline = before;
         timeline.extend(replayed);
         timeline.extend(self.timeline[from..].iter().filter(|e| e.rewound).cloned());
@@ -2377,6 +2444,7 @@ impl World {
             ..e.clone()
         }));
         w.timeline = timeline;
+        w.checkpoints = Checkpoints(kept);
         let back = w.t;
         w.timeline.push(Entry {
             t0: back,

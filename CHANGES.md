@@ -31,6 +31,15 @@ version.
 
 - 12:12 `docs` Ask E14: a notice when the evaluator's public Rust types change (`Value::Range` broke an exhaustive match here, unannounced).
 - 12:11 `vendor` X_eTaL moved from 8c49bd8 to bcdd353 (2026-11-29, main): its evaluator's `Value` gained `Range` (a lazy `r_ange` or `o_ffsets`, D211), so xetal-ext-values passes a range across as its Int vector (tested); every Cargo.lock gains xetal-assemble, xetal-progression, xetal-range and xetal-window. Goldens, cargo tests, xetal against xetal-x and the page crates unchanged; the Blender-backed goldens not run (no Blender here).
+- 11:47 `plan` decision C26 and Saga 17 step 37 cell-power-up (the user: power the circuit as built, an ohmmeter, voltmeter, scope and signal generator, the LEDs flashing); the cameras and the rest 38 to 41 (the commit's subject repeats the rework's, which landed at 11:35).
+- 11:35 `ext` cell, rework: flux S1 at=J (the flux pen beside the iron: fresh flux, a dull joint's oxide off, active for the next melt) and desolder S1 at=J (braid wicks the molten joint's solder; the joint gone, its leads free); tests a_dull_joint_reworked_with_fresh_flux (and the same reflow without flux stays dull) and a_joint_desoldered_frees_its_leads; the command table and the facade golden.
+- 11:10 `fix` cell, a jumper's lap end at a point along a lead (span=R1.1.3+...) is laid along the straight run that point is on, toward the body or, short of room, toward the tip (it was laid along the lead's last run, past a bend, and met the lead end-on: a butt joint); a tip's lap as before; test a_lap_at_a_point_along_a_lead (weak, 0 mm before; good, 3.2 mm now).
+- 11:02 `ext` cell, lay takes mm= (how far out it comes in from, 25 if not given) and via= (a waypoint for the tool's tip on the way, round a tall part); the command table and the facade golden with them; test a_jumper_is_laid_from_farther_out_and_through_a_waypoint.
+- 10:54 `ext` cell, a collision says where: the contact point in the cell's frame (`... with the vise's jaw near (20, 11, -32) at 38.357 s`), asked of parry only once the shapes hit; the planned programs' refusal comments and the grip golden with it.
+- 10:42 `ext` cell, a rewind starts from a checkpoint (a copy of the cell every 50 commands since the reset, shared, never saved) and replays only the commands after it: the agent's session replays in 138 s (229 before, 4335 at first); test a_rewind_from_a_checkpoint_is_a_rewind_from_the_start.
+- 10:37 `fix` three, the cell player's step list follows the current step (scrolled to keep it in the middle, marked with a background), and its numbers have room for three digits (the user: the list showed only the first steps).
+- 09:53 `feat` three, the cell player's speed goes to 8x, 16x and 32x (the user: a whole circuit takes half an hour at 1x).
+- 09:49 `ext` cell MCP: cell_attempt_first (candidate blocks tried side by side, the first kept), cell_part (one part's state and its joints with their laps), cell_attempt refuses a joint not good or a new short as the planner's search does (src/search.rs, shared by the planner's ce:t_ryFirst and the server).
 
 ## 2026-11-28
 
