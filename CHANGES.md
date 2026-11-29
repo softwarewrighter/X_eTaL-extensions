@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-29
 
+- 12:12 `docs` Ask E14: a notice when the evaluator's public Rust types change (`Value::Range` broke an exhaustive match here, unannounced).
 - 12:11 `vendor` X_eTaL moved from 8c49bd8 to bcdd353 (2026-11-29, main): its evaluator's `Value` gained `Range` (a lazy `r_ange` or `o_ffsets`, D211), so xetal-ext-values passes a range across as its Int vector (tested); every Cargo.lock gains xetal-assemble, xetal-progression, xetal-range and xetal-window. Goldens, cargo tests, xetal against xetal-x and the page crates unchanged; the Blender-backed goldens not run (no Blender here).
 
 ## 2026-11-28
