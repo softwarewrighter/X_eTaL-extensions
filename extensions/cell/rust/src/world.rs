@@ -1916,11 +1916,12 @@ impl World {
             }
             "lay" => {
                 let id = c.word("part").unwrap_or("").to_string();
-                let from = match c.get("from") {
+                let vec = |k: &str| match c.get(k) {
                     Some(Value::Numbers(v)) => Some([v[0], v[1], v[2]]),
                     _ => None,
                 };
-                self.lay(i, &rig, &id, from, did, events)?;
+                let ways = (vec("from"), c.number("mm"), vec("via"));
+                self.lay(i, &rig, &id, ways, did, events)?;
             }
             "insert" => {
                 let on = c.word("on").unwrap_or("");

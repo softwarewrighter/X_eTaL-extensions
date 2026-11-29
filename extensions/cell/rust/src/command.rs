@@ -569,11 +569,23 @@ pub const COMMANDS: &[Spec] = &[
         family: "tweezers",
         summary: "a jumper formed to its route (wire span= via=) carried onto it, both its joints made",
         positional: &[ARM, req("part", Kind::Part, "the formed wire")],
-        named: &[opt(
-            "from",
-            Kind::Vec3("mm"),
-            "the way it comes in, a direction from the route (from above if not given)",
-        )],
+        named: &[
+            opt(
+                "from",
+                Kind::Vec3("mm"),
+                "the way it comes in, a direction from the route (from above if not given)",
+            ),
+            opt(
+                "mm",
+                Kind::Number("mm", 2.0, 80.0),
+                "how far out it comes in from, in a straight line (25 if not given)",
+            ),
+            opt(
+                "via",
+                Kind::Vec3("mm"),
+                "a point the tool's tip passes through before it comes in (the cell's frame): round a tall part",
+            ),
+        ],
     },
     Spec {
         op: "wrap",

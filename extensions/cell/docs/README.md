@@ -1499,7 +1499,7 @@ Units are in the placeholders: `MM`, `DEG`, `S`, `C`, `J`;
 | `shrink STATION on=PIN [dwell=S]` | sleeve | the sleeve station's hot air shrinks the sleeve on a lead, presented at its point |
 | `trim STATION on=PIN at=MM` | cutter | a cutter station cuts a lead, what is past the cut falling into the bin |
 | `bring ARM PIN to=FRAME [along=X,Y,Z] [gap=MM] [roll=DEG] [from=X,Y,Z] [end=FRAME] [lap=MM]` | tweezers | the held part turned and carried so a lead's tip comes in toward a frame along a direction (its body out that way), stopping short: for the planner |
-| `lay ARM PART [from=X,Y,Z]` | tweezers | a jumper formed to its route (wire span= via=) carried onto it, both its joints made |
+| `lay ARM PART [from=X,Y,Z] [mm=MM] [via=X,Y,Z]` | tweezers | a jumper formed to its route (wire span= via=) carried onto it, both its joints made |
 | `wrap ARM on=PIN around=PIN turns=TURNS` | wrapper | the wrap tool's bit slips over a lead's end and winds a wire's end round it, holding it while it is soldered |
 | `snip ARM on=PIN` | wrapper | the wrap tool's blade cuts the wire's tail past its turns, and the bit lifts off |
 | `insert ARM on=PIN [at=MM] [roll=DEG]` | bender | the arm slides a held part's lead into the bending rig, at a distance from the body at its mandrel |

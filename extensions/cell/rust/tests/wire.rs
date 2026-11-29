@@ -239,3 +239,46 @@ fn the_enamel_program_laps_its_wire_onto_pin_3() {
     assert!(j.lap >= 3.2, "{j:?}");
     assert_eq!(said(out.last().unwrap()), "shorts: none");
 }
+
+#[test]
+fn a_jumper_is_laid_from_farther_out_and_through_a_waypoint() {
+    // the blinker's first jumper (pins 4 to 8), laid as the planner lays
+    // it, then from 40 mm out through a waypoint (where the tool's tip is
+    // before it is laid), then through one it cannot reach
+    let head = "reset circuit=blinker\ntool A tweezers\npick A U1 grasp=ends\nplace A U1 at=0,0,-24 rpy=180,0,90\nvise close\nrelease A U1\nlift A mm=60\nwire S5 awg=30 lap=3.2 span=U1.4.tip+U1.8.tip enamel=yes\npick A W1 grasp=middle\ncut S5\nlift A mm=60";
+    let lay = |extra: &str| -> (World, xetal_ext_cell::world::Outcome) {
+        let mut w = World::default();
+        for o in w.apply_all(&parse_program(head).unwrap()) {
+            assert!(o.ok, "{o:?}");
+        }
+        let line = format!("lay A W1{extra}");
+        let o = w.apply(&xetal_ext_cell::command::parse_line(&line).unwrap());
+        (w, o)
+    };
+    let (_, o1) = lay("");
+    assert!(
+        o1.ok && o1.events.iter().any(|e| e.contains("W1.1 alongside U1.4")),
+        "{o1:?}"
+    );
+    // where the tool's tip was before laying it: a waypoint it can reach
+    let mut before = World::default();
+    for o in before.apply_all(&parse_program(head).unwrap()) {
+        assert!(o.ok, "{o:?}");
+    }
+    let p = before.tip("A").unwrap().p;
+    let (_, o2) = lay(&format!(" mm=40 via={},{},{}", p[0], p[1], p[2]));
+    assert!(o2.ok, "{o2:?}");
+    // the same laps, a different way there
+    let laps = |o: &xetal_ext_cell::world::Outcome| -> Vec<String> {
+        o.events
+            .iter()
+            .filter(|e| e.contains("alongside"))
+            .cloned()
+            .collect()
+    };
+    assert_eq!(laps(&o1), laps(&o2));
+    assert!((o1.t1 - o2.t1).abs() > 1e-6, "{} {}", o1.t1, o2.t1);
+    // under the floor: refused, said why
+    let (_, o3) = lay(" via=0,0,-500");
+    assert!(!o3.ok && o3.refused.is_some(), "{o3:?}");
+}

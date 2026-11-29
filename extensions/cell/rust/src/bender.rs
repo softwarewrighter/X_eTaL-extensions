@@ -210,11 +210,12 @@ impl World {
         let r = kin::mm(&about(want, roll.to_radians()), &r);
         let goal_p = kin::sub(point, kin::mv(&r, local));
         let goal = Pose { p: goal_p, r };
-        self.carry_to(i, rig, k, &goal, front, allowed, did)
+        self.carry_to(i, rig, k, &goal, front, None, allowed, did)
     }
 
     /// The held part `k` carried to the pose `goal`: up clear first,
-    /// there in joint space, then in from `front` (an offset from the
+    /// there in joint space (above where it comes in from, or through the
+    /// tool-tip waypoint `via`), then in from `front` (an offset from the
     /// goal), the last of the way slowly, `allowed` touching at the end.
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn carry_to(
@@ -224,6 +225,7 @@ impl World {
         k: usize,
         goal: &Pose,
         front: V3,
+        via: Option<V3>,
         allowed: &[String],
         did: &mut Vec<String>,
     ) -> Result<(), Halt> {
@@ -248,7 +250,7 @@ impl World {
             self.line(i, rig, &up, LINE_SPEED, &[], did)?;
         }
         let above = Pose {
-            p: [ahead.p[0], ahead.p[1], high],
+            p: via.unwrap_or([ahead.p[0], ahead.p[1], high]),
             r: target.r,
         };
         self.joint_to(i, rig, &above, did)?;
@@ -330,7 +332,7 @@ impl World {
             // in from the side it lies on, level with it, unless told
             let side = goal.1;
             let front = from.map_or(kin::scale(side, FRONT), |_| front);
-            self.carry_to(i, rig, k, &goal.0, front, &allowed, did)?;
+            self.carry_to(i, rig, k, &goal.0, front, None, &allowed, did)?;
         } else {
             self.carry_lead(
                 i,
@@ -475,15 +477,17 @@ impl World {
         Ok((Pose { p, r }, side))
     }
 
-    /// `lay ARM WIRE [from=]`: a jumper formed to its route laid on it --
-    /// carried to where its route says (moved with the turntable since),
-    /// both its joints made.
+    /// `lay ARM WIRE [from=] [mm=] [via=]`: a jumper formed to its route
+    /// laid on it -- carried to where its route says (moved with the
+    /// turntable since), coming in from `from` the last `mm` (25) in a
+    /// straight line, through the tool-tip waypoint `via` before that if
+    /// given, both its joints made.
     pub(crate) fn lay(
         &mut self,
         i: usize,
         rig: &crate::rig::Rig,
         id: &str,
-        from: Option<V3>,
+        (from, mm, via): (Option<V3>, Option<f64>, Option<V3>),
         did: &mut Vec<String>,
         events: &mut Vec<String>,
     ) -> Result<(), Halt> {
@@ -513,10 +517,11 @@ impl World {
             }
         }
         allowed.retain(|x| x != &format!("part:{id}"));
-        let front = from.map_or([0.0, 0.0, FRONT], |f| {
-            kin::scale(f, FRONT / kin::norm(f).max(1e-9))
+        let far = mm.unwrap_or(FRONT);
+        let front = from.map_or([0.0, 0.0, far], |f| {
+            kin::scale(f, far / kin::norm(f).max(1e-9))
         });
-        self.carry_to(i, rig, k, &goal, front, &allowed, did)?;
+        self.carry_to(i, rig, k, &goal, front, via, &allowed, did)?;
         for (f, pin, end) in [(&a, &pa, "1"), (&b, &pb, "2")] {
             let off = self
                 .frame(&format!("{id}.{end}.tip"))
