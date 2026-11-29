@@ -2357,6 +2357,13 @@ impl World {
         let keep = live.iter().take_while(|e| e.t1 <= t + 1e-9).count();
         let mut w = World::default();
         for e in &live[..keep] {
+            // an earlier rewind is history, not replayed: what it undid is
+            // already marked rewound (replaying it replayed everything
+            // again, so each rewind took twice as long as the last)
+            if e.command.starts_with("rewind") {
+                w.timeline.push(e.clone());
+                continue;
+            }
             if let Ok(c) = crate::command::parse_line(&e.command) {
                 w.apply(&c);
             }

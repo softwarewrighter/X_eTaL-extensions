@@ -295,3 +295,34 @@ fn a_dropped_part_lands_on_what_is_below_it() {
     ok(&mut w, "pick A R1 grasp=body");
     assert!(w.clashes().is_empty(), "{:?}", w.clashes());
 }
+
+#[test]
+fn rewinds_in_a_row_cost_one_replay_each() {
+    // an agent tries a move, rewinds it, tries another: each rewind replays
+    // the commands it keeps, not the rewinds before it (which made each
+    // take twice as long as the last: 40 minutes for an agent's eighth)
+    let mut w = World::default();
+    ok(
+        &mut w,
+        "reset circuit=demo\ntool A tweezers\npick A U1 grasp=ends",
+    );
+    let at_pick = w.timeline[2].t1;
+    let mut fresh = World::default();
+    ok(
+        &mut fresh,
+        "reset circuit=demo\ntool A tweezers\npick A U1 grasp=ends",
+    );
+    let base = w.timeline.len();
+    let start = std::time::Instant::now();
+    for k in 1..=12 {
+        ok(&mut w, &format!("move A to={},120,60", 40 + k));
+        let o = w.apply(&parse_line(&format!("rewind t={at_pick}")).unwrap());
+        assert!(o.ok, "{o:?}");
+        assert_eq!(w.arms, fresh.arms, "after rewind {k}");
+        assert_eq!(w.parts, fresh.parts, "after rewind {k}");
+        // the move, marked rewound, and the rewind itself: two entries a round
+        assert_eq!(w.timeline.len(), base + 2 * k, "after rewind {k}");
+    }
+    let took = start.elapsed().as_secs_f64();
+    assert!(took < 30.0, "twelve rewinds took {took} s");
+}
