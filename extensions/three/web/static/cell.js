@@ -1050,7 +1050,9 @@ export function cellPlayer(host, calls, options = {}) {
     box.append(play, back, ahead, time, bar, rate, zoom, ghosts);
     const list = document.createElement('ol');
     list.id = 'cellsteps';
-    list.style.cssText = 'position:fixed;right:12px;top:12px;max-height:60vh;overflow:auto;margin:0;background:rgba(8,9,14,0.82);color:#e8eaf0;padding:8px 12px 8px 36px;border-radius:8px;font:13px/1.5 ui-monospace,Menlo,monospace;max-width:40vw';
+    // room on the left for the longest step number ("644.")
+    const digits = String(s.steps.length).length;
+    list.style.cssText = `position:fixed;right:12px;top:12px;max-height:60vh;overflow:auto;margin:0;background:rgba(8,9,14,0.82);color:#e8eaf0;padding:8px 12px 8px calc(${digits + 1.5}ch + 12px);border-radius:8px;font:13px/1.5 ui-monospace,Menlo,monospace;max-width:40vw`;
     s.steps.forEach((k, i) => {
       const li = document.createElement('li');
       li.textContent = k.label;
@@ -1080,7 +1082,14 @@ export function cellPlayer(host, calls, options = {}) {
         bar.value = now;
         const n = stepAt(now);
         if (n !== shown) {
-          [...list.children].forEach((li, i) => { li.style.color = i + 1 === n ? '#ffd27f' : ''; });
+          [...list.children].forEach((li, i) => {
+            li.style.color = i + 1 === n ? '#ffd27f' : '';
+            li.style.background = i + 1 === n ? 'rgba(255,210,127,0.14)' : '';
+          });
+          // the current step kept in view: the list (not the page)
+          // scrolled to put it in the middle
+          const cur = list.children[n - 1];
+          if (cur) list.scrollTop = Math.max(0, cur.offsetTop - (list.clientHeight - cur.offsetHeight) / 2);
           shown = n;
         }
         if (options.onFrame) options.onFrame(controls.state);
