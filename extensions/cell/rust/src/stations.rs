@@ -1021,18 +1021,38 @@ impl World {
                     .pin(pn)
                     .ok_or_else(|| Halt::Refused(format!("{pid} has no pin {pn}")))?;
                 let line = crate::solder::lead_in(&part.pose(), &p.lead);
-                let m = line.len();
-                let d = kin::sub(line[m - 1], line[m - 2]);
-                let t = kin::scale(d, 1.0 / kin::norm(d).max(1e-12));
                 let tip = self.frame(pin_frame).map_err(Halt::Refused)?.p;
+                // the straight run the frame is on: the last for its tip, or
+                // the one through a point along the lead (R4.1.3)
+                let mut on = line.len() - 2;
+                let mut best = f64::INFINITY;
+                for j in 0..line.len() - 1 {
+                    let ab = kin::sub(line[j + 1], line[j]);
+                    let u = (kin::dot(kin::sub(tip, line[j]), ab) / kin::dot(ab, ab).max(1e-12))
+                        .clamp(0.0, 1.0);
+                    let dist = kin::norm(kin::sub(tip, kin::add(line[j], kin::scale(ab, u))));
+                    if dist <= best + 1e-9 {
+                        best = dist;
+                        on = j;
+                    }
+                }
+                let d = kin::sub(line[on + 1], line[on]);
+                let t = kin::scale(d, 1.0 / kin::norm(d).max(1e-12));
                 let out = kin::sub(next, tip);
                 let side = kin::sub(out, kin::scale(t, kin::dot(out, t)));
                 let side = kin::scale(side, 1.0 / kin::norm(side).max(1e-12));
                 let corner = kin::add(tip, kin::scale(side, (wd + p.diameter) / 2.0));
-                // no farther than the leg's last straight run, short of the body
-                let run = kin::norm(d);
+                // along that run toward the body (short of the bend before
+                // it), or toward the tip where the body side is too short
+                let back = kin::norm(kin::sub(tip, line[on]));
+                let ahead = kin::norm(kin::sub(line[on + 1], tip));
+                let (dir, room) = if ahead < 0.05 || back >= lap + 0.2 || back >= ahead {
+                    (-1.0, back)
+                } else {
+                    (1.0, ahead)
+                };
                 Ok([
-                    kin::sub(corner, kin::scale(t, lap.min(run - 0.2).max(0.0))),
+                    kin::add(corner, kin::scale(t, dir * lap.min(room - 0.2).max(0.0))),
                     corner,
                 ])
             };

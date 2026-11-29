@@ -290,3 +290,51 @@ fn the_planned_multivibrator_matches_its_netlist() {
             .collect::<Vec<_>>()
     );
 }
+
+#[test]
+fn a_lap_at_a_point_along_a_lead() {
+    // the multivibrator's R1 lapped onto its post, its other lead bent up
+    // 10 mm from the body; a jumper lapped 3 mm along that lead, before the
+    // bend: laid along the straight run the point is on, toward the bend
+    // (3 mm is too little room toward the body) -- once laid along the run
+    // past the bend, so it met the lead end-on: a butt joint
+    let hand = include_str!("../../programs/multivibrator.cell");
+    let head: Vec<&str> = hand
+        .lines()
+        .take_while(|l| *l != "present R1.1.10 at=S4")
+        .collect();
+    let program = head.join("\n")
+        + "
+bend P1 on=R1.1 at=10 angle=90 toward=0,0,1
+unpinch P2
+park P2
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=R1.1.3+T1.5.tip lap=3.2 via=-24,4,-12 enamel=yes
+pick A W2 grasp=middle
+cut S5
+lift A mm=60
+lay A W2
+pinch P2 on=W2.1 at=1.5
+release A W2
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R1.1+W2.1 at=S1
+touch S1 at=R1.1+W2.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R1.1+W2.1 below=100
+inspect R1.1+W2.1";
+    let mut w = World::default();
+    let out = run(&mut w, &program);
+    all_ok(&out);
+    let j = joint(&w, "R1.1+W2.1");
+    assert!(
+        j.result.as_deref() == Some("good") && j.lap >= 3.2,
+        "{:?} {:?}",
+        j.result,
+        j.lap
+    );
+}

@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-29
 
+- 11:10 `fix` cell, a jumper's lap end at a point along a lead (span=R1.1.3+...) is laid along the straight run that point is on, toward the body or, short of room, toward the tip (it was laid along the lead's last run, past a bend, and met the lead end-on: a butt joint); a tip's lap as before; test a_lap_at_a_point_along_a_lead (weak, 0 mm before; good, 3.2 mm now).
 - 11:02 `ext` cell, lay takes mm= (how far out it comes in from, 25 if not given) and via= (a waypoint for the tool's tip on the way, round a tall part); the command table and the facade golden with them; test a_jumper_is_laid_from_farther_out_and_through_a_waypoint.
 - 10:54 `ext` cell, a collision says where: the contact point in the cell's frame (`... with the vise's jaw near (20, 11, -32) at 38.357 s`), asked of parry only once the shapes hit; the planned programs' refusal comments and the grip golden with it.
 - 10:42 `ext` cell, a rewind starts from a checkpoint (a copy of the cell every 50 commands since the reset, shared, never saved) and replays only the commands after it: the agent's session replays in 138 s (229 before, 4335 at first); test a_rewind_from_a_checkpoint_is_a_rewind_from_the_start.
