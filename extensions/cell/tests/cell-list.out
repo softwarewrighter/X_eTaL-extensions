@@ -11,7 +11,7 @@ cell 0.1.0
   cell/scene : Char -> Char -> Char    # name program: the program run on a new cell, written as a scene for the players (cell(...), rig, track, step, ...).
   cell/rig : Unit -> Char    # The arm's rig as JSON: its joints' DH parameters, limits, speeds and home.
   cell/begin : Char -> Char    # A new session cell for a circuit (the planner's): the reset's outcome.
-  cell/attempt : Char -> Char    # Commands tried on the session's cell: kept if all are ok and every joint they make is good (ok, then the outcomes), else the cell as it was and: no COMMAND: why.
+  cell/attempt : Char -> Char    # Commands tried on the session's cell: kept if all are ok, every joint they make is good and they make no short (ok, then the outcomes), else the cell as it was and: no COMMAND: why.
   cell/frame : Char -> Char    # Where a frame of the session's cell is now: x y z, mm.
   cell/kind : Char -> Char    # A part of the session's cell: its kind, then kitted if its leads came cut.
   cell/next_wire : Unit -> Char    # The id the session's next wire will have.

@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-28
 
+- 16:14 `fix` cell, the function-list golden rebased for attempt's description (no short made).
 - 15:10 `ext` cell, the planner plans the whole multivibrator from its netlist (8 of 8, every joint a good lap; programs/multivibrator-planned.cell, golden cell-plan-multivibrator, on the live page) and runs 20 times faster: built for release, each step's candidates tried side by side on copies of the session cell (ce:t_ryFirst, the same program as one by one; 41 minutes to 2); an attempt refused for a joint not good or a short; ce:s_tage; new rules from the hand build (axial laps before jumpers, least shared net first, LED before capacitor with its cathode bent and cut, TO-92 leads bent out of the row, turned-stage retries, the battery's turn and routes); the blinker replanned, 7 of 7, in 44 s; cell-plan.sh takes an output name.
 - 11:38 `ext` cell, the multivibrator's recording from the live page (videos/multivibrator.webm and .webp) on its page and the site; cell-record.py measures a drawn frame between the controls and the step list (the list's dark panel brought every frame under the line); plan: step 35 cell-plan-multivibrator inserted (the planner and the agent's build), cameras and the rest renumbered 36 to 39.
 - 10:27 `test` cell, a pincer on a TO-92's lead is its heatsink: in the multivibrator Q1's body warms 2.1 C for its clipped collector joint against 47.5 C for its bare emitter's; the cell page's multivibrator section; plan row 34's progress and what the planner learns from the hand build.
