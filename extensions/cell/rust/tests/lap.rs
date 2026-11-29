@@ -338,3 +338,97 @@ inspect R1.1+W2.1";
         j.lap
     );
 }
+
+/// The multivibrator's R1 on its post, its free lead bent up 8 mm out, a
+/// jumper soldered 4 mm along it: near R1's body it stays molten longer
+/// than its flux lasts, a dull joint (C22's rework tests start from it).
+fn dull_jumper() -> (World, Vec<Outcome>) {
+    let hand = include_str!("../../programs/multivibrator.cell");
+    let head: Vec<&str> = hand
+        .lines()
+        .take_while(|l| *l != "present R1.1.10 at=S4")
+        .collect();
+    let program = head.join("\n")
+        + "
+bend P1 on=R1.1 at=8 angle=90 toward=0,0,1
+unpinch P2
+park P2
+park P1
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=R1.1.4+T1.5.tip lap=3.2 via=-24,4,-12 enamel=yes
+pick A W2 grasp=middle
+cut S5
+lift A mm=60
+lay A W2
+pinch P2 on=W2.1 at=1.5
+release A W2
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R1.1+W2.1 at=S1
+touch S1 at=R1.1+W2.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R1.1+W2.1 below=100";
+    let mut w = World::default();
+    let out = run(&mut w, &program);
+    all_ok(&out);
+    assert_eq!(joint(&w, "R1.1+W2.1").result.as_deref(), Some("dull"));
+    (w, out)
+}
+
+#[test]
+fn a_dull_joint_reworked_with_fresh_flux() {
+    // fresh flux takes the oxide off; reflowed briefly, no more solder,
+    // it wets and freezes good
+    let (mut w, _) = dull_jumper();
+    let out = run(
+        &mut w,
+        "flux S1 at=R1.1+W2.1\ntouch S1 at=R1.1+W2.1 dwell=0.5\nback S1\nwait until=R1.1+W2.1 below=100\ninspect R1.1+W2.1",
+    );
+    all_ok(&out);
+    assert!(out[0].events[0].contains("fresh flux"), "{:?}", out[0]);
+    let j = joint(&w, "R1.1+W2.1");
+    assert_eq!(j.result.as_deref(), Some("good"), "{:?}", out.last());
+    // the same reflow without fresh flux: still dull (the oxide stays)
+    let (mut w, _) = dull_jumper();
+    all_ok(&run(
+        &mut w,
+        "touch S1 at=R1.1+W2.1 dwell=0.5\nback S1\nwait until=R1.1+W2.1 below=100",
+    ));
+    assert_eq!(joint(&w, "R1.1+W2.1").result.as_deref(), Some("dull"));
+}
+
+#[test]
+fn a_joint_desoldered_frees_its_leads() {
+    let (mut w, _) = dull_jumper();
+    // not molten: refused
+    let o = w.apply(&xetal_ext_cell::command::parse_line("desolder S1 at=R1.1+W2.1").unwrap());
+    assert!(
+        !o.ok && o.refused.as_deref().unwrap_or("").contains("not on"),
+        "{o:?}"
+    );
+    // the iron on it, its solder molten: the braid takes it, the joint gone
+    let out = run(
+        &mut w,
+        "touch S1 at=R1.1+W2.1 dwell=1.5\ndesolder S1 at=R1.1+W2.1\nback S1",
+    );
+    all_ok(&out);
+    assert!(
+        out[1].events[0].contains("its leads are free"),
+        "{:?}",
+        out[1]
+    );
+    assert!(w.joints.iter().all(|j| j.name != "R1.1+W2.1"));
+    // an arm cannot: a station's iron does it
+    let o = w.apply(&xetal_ext_cell::command::parse_line("flux A at=T1.2+R1.2").unwrap());
+    assert!(
+        !o.ok
+            && o.refused
+                .as_deref()
+                .unwrap_or("")
+                .contains("a station's iron"),
+        "{o:?}"
+    );
+}

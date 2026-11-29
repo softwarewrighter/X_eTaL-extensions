@@ -1485,6 +1485,8 @@ Units are in the placeholders: `MM`, `DEG`, `S`, `C`, `J`;
 | `release ARM PART` | tweezers | open the tweezers and let the part go |
 | `clip ARM on=PIN at=MM` | clip | clip a heatsink on a lead, between the body and the joint |
 | `touch ARM\|STATION at=JOINT [dwell=S] [temp=C]` | iron | put the iron's tip on a joint and hold it there |
+| `flux ARM\|STATION at=JOINT` | iron | rework: the flux pen beside a station's iron dabs fresh flux on a joint presented at its point (a dull joint's oxide off; active for the next melt) |
+| `desolder ARM\|STATION at=JOINT` | iron | rework: braid wicks the solder off a joint a station's iron has molten; the joint is gone, its leads free |
 | `feed ARM\|STATION mm=MM [rate=MM/S]` | solder | feed solder wire into the joint the iron is on |
 | `weld ARM\|STATION at=JOINT energy=J [risky=refuse\|allow]` | welder | spot weld a lap of two leads by a capacitor discharge |
 | `wire STATION awg=N [mm=MM] [via=X,Y,Z] [via2=X,Y,Z] [wrap=TURNS] [lap=MM] [span=FRAME+FRAME] [enamel=no\|yes] [metal=copper\|steel] [support=no\|yes]` | wire | the wire feeder station feeds bare or enameled wire from its spool out of its nozzle |

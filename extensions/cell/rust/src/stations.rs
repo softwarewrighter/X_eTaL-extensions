@@ -825,13 +825,68 @@ impl World {
                 self.extend(si, 0.0, STATION_SPEED, &allowed, did)?;
                 r?;
             }
+            "flux" => {
+                // rework: the flux pen beside the iron dabs fresh liquid
+                // flux on a joint presented at its point; it takes off the
+                // oxide (a dull joint's) and is active for the next melt
+                need("iron")?;
+                let name = c.word("at").unwrap_or("");
+                let ji = at_point(self, name)?;
+                let secs = crate::solder::data()
+                    .map_err(Halt::Refused)?
+                    .joint
+                    .flux_seconds;
+                self.advance(0.5, None);
+                let j = &mut self.joints[ji];
+                j.flux = secs;
+                j.dry = 0.0;
+                did.push(format!("flux on {}", j.name));
+                events.push(format!(
+                    "{}'s flux pen on {}: fresh flux, its oxide off, active {} s molten",
+                    s.name,
+                    j.name,
+                    num1(secs)
+                ));
+            }
+            "desolder" => {
+                // rework: braid on the molten joint (the station's iron on
+                // it) wicks its solder away; the joint is gone, its leads
+                // free to be joined again
+                need("iron")?;
+                let name = c.word("at").unwrap_or("");
+                let ji = at_point(self, name)?;
+                let rig = Rig::arm().map_err(Halt::Refused)?;
+                let on = self.iron_on_joint(&rig, "").ok();
+                if on.as_ref().map(|(k, iron)| (*k, iron.as_str())) != Some((ji, s.name.as_str())) {
+                    return Err(Halt::Refused(format!(
+                        "{}'s iron is not on {name}: touch it first (touch {} at={name})",
+                        s.name, s.name
+                    )));
+                }
+                if !self.joints[ji].molten {
+                    return Err(Halt::Refused(format!(
+                        "{name}'s solder is not molten: touch it longer (dwell=)"
+                    )));
+                }
+                let mm3 = self.joints[ji].solder;
+                self.advance(1.0, None);
+                let joint = self.joints[ji].name.clone();
+                self.joints.retain(|j| j.name != joint);
+                self.sync_carriers();
+                did.push(format!("desolder {joint}"));
+                events.push(format!(
+                    "{}'s braid took {} mm3 of solder from {joint}: its leads are free",
+                    s.name,
+                    num1(mm3)
+                ));
+            }
             "back" => {
                 let leave = self.near_tip(s.tip(self.stations[si].ext));
                 self.extend(si, 0.0, STATION_SPEED, &leave, did)?;
             }
             op => {
                 return Err(Halt::Refused(format!(
-                    "{op}: a station touches, feeds, welds or backs away (an arm does the rest)"
+                    "{op}: a station touches, feeds, fluxes, desolders, welds or backs away (an arm does the rest)"
                 )));
             }
         }

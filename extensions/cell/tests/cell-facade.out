@@ -24,6 +24,8 @@ align ARM FRAME to=FRAME [gap=MM] -- bring a frame of the held part to another f
 release ARM PART -- open the tweezers and let the part go
 clip ARM on=PIN at=MM -- clip a heatsink on a lead, between the body and the joint
 touch ARM|STATION at=JOINT [dwell=S] [temp=C] -- put the iron's tip on a joint and hold it there
+flux ARM|STATION at=JOINT -- rework: the flux pen beside a station's iron dabs fresh flux on a joint presented at its point (a dull joint's oxide off; active for the next melt)
+desolder ARM|STATION at=JOINT -- rework: braid wicks the solder off a joint a station's iron has molten; the joint is gone, its leads free
 feed ARM|STATION mm=MM [rate=MM/S] -- feed solder wire into the joint the iron is on
 weld ARM|STATION at=JOINT energy=J [risky=refuse|allow] -- spot weld a lap of two leads by a capacitor discharge
 wire STATION awg=N [mm=MM] [via=X,Y,Z] [via2=X,Y,Z] [wrap=TURNS] [lap=MM] [span=FRAME+FRAME] [enamel=no|yes] [metal=copper|steel] [support=no|yes] -- the wire feeder station feeds bare or enameled wire from its spool out of its nozzle

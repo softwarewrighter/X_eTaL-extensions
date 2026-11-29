@@ -279,6 +279,20 @@ pub const COMMANDS: &[Spec] = &[
         ],
     },
     Spec {
+        op: "flux",
+        family: "iron",
+        summary: "rework: the flux pen beside a station's iron dabs fresh flux on a joint presented at its point (a dull joint's oxide off; active for the next melt)",
+        positional: &[ACTOR],
+        named: &[req("at", Kind::Joint, "the joint")],
+    },
+    Spec {
+        op: "desolder",
+        family: "iron",
+        summary: "rework: braid wicks the solder off a joint a station's iron has molten; the joint is gone, its leads free",
+        positional: &[ACTOR],
+        named: &[req("at", Kind::Joint, "the joint")],
+    },
+    Spec {
         op: "feed",
         family: "solder",
         summary: "feed solder wire into the joint the iron is on",

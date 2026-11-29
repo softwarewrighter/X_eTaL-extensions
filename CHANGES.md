@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-29
 
+- 11:35 `ext` cell, rework: flux S1 at=J (the flux pen beside the iron: fresh flux, a dull joint's oxide off, active for the next melt) and desolder S1 at=J (braid wicks the molten joint's solder; the joint gone, its leads free); tests a_dull_joint_reworked_with_fresh_flux (and the same reflow without flux stays dull) and a_joint_desoldered_frees_its_leads; the command table and the facade golden.
 - 11:10 `fix` cell, a jumper's lap end at a point along a lead (span=R1.1.3+...) is laid along the straight run that point is on, toward the body or, short of room, toward the tip (it was laid along the lead's last run, past a bend, and met the lead end-on: a butt joint); a tip's lap as before; test a_lap_at_a_point_along_a_lead (weak, 0 mm before; good, 3.2 mm now).
 - 11:02 `ext` cell, lay takes mm= (how far out it comes in from, 25 if not given) and via= (a waypoint for the tool's tip on the way, round a tall part); the command table and the facade golden with them; test a_jumper_is_laid_from_farther_out_and_through_a_waypoint.
 - 10:54 `ext` cell, a collision says where: the contact point in the cell's frame (`... with the vise's jaw near (20, 11, -32) at 38.357 s`), asked of parry only once the shapes hit; the planned programs' refusal comments and the grip golden with it.

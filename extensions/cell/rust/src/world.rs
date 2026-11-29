@@ -2005,6 +2005,12 @@ impl World {
                 let target = c.word("target").unwrap_or("");
                 events.push(self.inspect(target).map_err(Halt::Refused)?);
             }
+            "flux" | "desolder" => {
+                return refuse(format!(
+                    "{}: a station's iron does it ({} S1 at=JOINT)",
+                    c.op, c.op
+                ));
+            }
             op => return refuse(format!("{op} is not simulated yet")),
         }
         Ok(())
