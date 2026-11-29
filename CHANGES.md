@@ -27,6 +27,10 @@ version.
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
+## 2026-11-29
+
+- 09:49 `ext` cell MCP: cell_attempt_first (candidate blocks tried side by side, the first kept), cell_part (one part's state and its joints with their laps), cell_attempt refuses a joint not good or a new short as the planner's search does (src/search.rs, shared by the planner's ce:t_ryFirst and the server).
+
 ## 2026-11-28
 
 - 22:11 `docs` cell, the multivibrator's three builds compared on its page (by hand 8 of 8, the planner 8 of 8 in about 2 minutes, an agent over MCP 6 of 8 in 182 turns) and what the agent asked for; plan: step 36 cell-agent-tools inserted, the cameras and the rest 37 to 40.
