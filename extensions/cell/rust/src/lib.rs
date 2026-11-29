@@ -22,6 +22,7 @@ pub mod model;
 pub mod motion;
 pub mod parts;
 pub mod pincers;
+pub mod power;
 pub mod rig;
 pub mod scene;
 pub mod scope;

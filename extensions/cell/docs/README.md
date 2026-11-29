@@ -846,6 +846,43 @@ cores. `ce:f_rame`, `ce:k_ind`, `ce:n_extWire`, `ce:j_oined`,
 `ce:c_ommon` and `ce:s_tage` answer the planner's questions about the
 session cell.
 
+## The bench: powering and measuring the work
+
+The circuit as built can be powered and measured, in progress or done.
+What conducts is what the cell made -- its good and weak joints, welds,
+wires, a ground plane's posts and any short, as `check` judges them --
+so a missed joint, a short or a part gone open behaves so; each part is
+its electrical model (the component tester's: a resistor or capacitor
+by its marking within its tolerance, an LED by its color, a transistor
+by its type and gain; a 555 behavioral; the battery 9 V behind an ohm).
+
+```
+probe R2.1 R2.2              # an ohmmeter, unpowered: R2.1 to R2.2: 48.440k ohms (47k, 5%)
+power on s=4                 # the battery connected, 4 s run
+osc ch=1 at=U1.3             # a scope channel: levels, frequency, duty
+volts at=U1.8 ref=U1.1 t=2   # a voltmeter, 2 s into the run
+gen at=U1.2 wave=square freq=1000 amp=1 offset=4.5   # for the next run
+gen off
+```
+
+`power on` says what each LED did. The blinker: `D1 flashes at 1.3 Hz,
+lit 54% of the time, 11.2 mA at its brightest`, its parts' own values in
+the 555's 1.44/((R1 + 2 R2) C); the multivibrator's two LEDs take turns
+at 1.7 Hz -- faster than the textbook's 0.69 R C a half, which takes the
+collector's swing to be the whole supply: with an LED in the collector's
+path it rises only to the supply less the LED's drop, and each base is
+kicked down less far (R C ln((9 - 0.65 + swing) / (9 - 0.65)) a half).
+With a transistor gone open, its LED stays dark and the other's is lit
+steadily.
+
+The solver (`src/electric.rs`) is the cell's own, so it runs in the
+page: modified nodal analysis, backward Euler for capacitors, damped
+Newton for the diodes and transistors (Ebers-Moll, with their junction
+capacitances: without them the multivibrator's regenerative loop flips
+in no time and no step can follow it), a step halved down to
+picoseconds at a switching edge. Over MCP each instrument is a tool
+(`cell_power`, `cell_volts`, `cell_osc`, `cell_gen`, `cell_probe`).
+
 ## Insulation: heat-shrink sleeving
 
 Leads of different nets that cross in a compact build would short.
@@ -1529,7 +1566,11 @@ Units are in the placeholders: `MM`, `DEG`, `S`, `C`, `J`;
 | `verify PART` | tester | the part's last test against what the netlist wants and what its marking says: good, wrong part, mislabeled, reversed marking or failed |
 | `check` | tester | the work against its circuit's netlist: every net joined, no two nets joined, every joint good, nothing damaged |
 | `identify PART [mode=oracle\|sensed] [zoom=N]` | scope | the microscope turns onto a part and reads its marking: bands, printed text, color |
-| `probe PIN PIN` | scope | measure continuity and resistance between two pins |
+| `probe PIN PIN` | bench | an ohmmeter between two pins of the unpowered work (a capacitor reads as it charges, a diode one way) |
+| `power on [s=S]` | bench | the battery connected and the circuit as built run for a time (the signal generators on): what each LED does |
+| `volts at=PIN [ref=PIN] [t=S]` | bench | a voltmeter's reading off the last run, at a pin |
+| `osc ch=N at=PIN` | bench | a scope's channel on a pin over the last run: its trace drawn, its levels, frequency and duty said |
+| `gen [off] [at=PIN] [wave=square\|sine] [freq=HZ] [amp=V] [offset=V]` | bench | a signal generator on a pin for the next run (50 ohms out, its common on the battery's -), or off |
 | `rewind t=S` | cell | put the cell back as it was at a time (the timeline keeps both branches) |
 
 Arguments: `ARM` is A; `STATION` S1 or S3; `PINCER` P1 or P2; `TOOL` one of tweezers, iron, solder,

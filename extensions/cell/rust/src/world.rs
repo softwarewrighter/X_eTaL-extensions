@@ -412,6 +412,15 @@ pub struct World {
     /// for a rewind to start from; never saved, not compared.
     #[serde(skip)]
     pub(crate) checkpoints: Checkpoints,
+    /// The signal generators set for the next run (decision C26).
+    #[serde(default)]
+    pub gens: Vec<crate::power::Gen>,
+    /// The scope's channels: each one's number and pin.
+    #[serde(default)]
+    pub osc: Vec<(u8, String)>,
+    /// The last run of the circuit as built; never saved.
+    #[serde(skip)]
+    pub powered: Option<crate::power::Powered>,
 }
 
 /// How many commands since the reset between checkpoints.
@@ -601,6 +610,9 @@ impl World {
             timeline: Vec::new(),
             notes: Vec::new(),
             checkpoints: Checkpoints::default(),
+            gens: Vec::new(),
+            osc: Vec::new(),
+            powered: None,
         }
     }
 
@@ -1525,8 +1537,47 @@ impl World {
     ) -> Result<(), Halt> {
         let refuse = |why: String| Err(Halt::Refused(why));
         let rig = Rig::arm().map_err(Halt::Refused)?;
-        // a pincer's command
+        // a pincer's command, or the bench's instruments (decision C26)
         match c.op.as_str() {
+            "power" => return self.power_on(c.number("s").unwrap_or(3.0), events),
+            "volts" => {
+                return self.volts(
+                    c.word("at").unwrap_or(""),
+                    c.word("ref"),
+                    c.number("t"),
+                    events,
+                );
+            }
+            "osc" => {
+                #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+                let ch = c.number("ch").unwrap_or(1.0) as u8;
+                return self.osc(ch, c.word("at").unwrap_or(""), events);
+            }
+            "gen" => {
+                if c.word("state") == Some("off") {
+                    self.set_gen(None, events);
+                    return Ok(());
+                }
+                let at = c
+                    .word("at")
+                    .ok_or_else(|| Halt::Refused("gen: at=PIN, or gen off".into()))?;
+                let g = crate::power::Gen {
+                    at: at.to_string(),
+                    wave: c.word("wave").unwrap_or("square").to_string(),
+                    freq: c.number("freq").unwrap_or(1000.0),
+                    amp: c.number("amp").unwrap_or(1.0),
+                    offset: c.number("offset").unwrap_or(0.0),
+                };
+                self.set_gen(Some(g), events);
+                return Ok(());
+            }
+            "probe" => {
+                return self.probe_ohms(
+                    c.word("from").unwrap_or(""),
+                    c.word("to").unwrap_or(""),
+                    events,
+                );
+            }
             "pinch" => {
                 let at = c.number("at").unwrap_or(5.0);
                 return self.pinch(

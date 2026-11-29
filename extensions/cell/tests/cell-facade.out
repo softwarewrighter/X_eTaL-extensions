@@ -55,7 +55,11 @@ test PART -- the component tester: the probes (the turntable's pincers) on each 
 verify PART -- the part's last test against what the netlist wants and what its marking says: good, wrong part, mislabeled, reversed marking or failed
 check -- the work against its circuit's netlist: every net joined, no two nets joined, every joint good, nothing damaged
 identify PART [mode=oracle|sensed] [zoom=N] -- the microscope turns onto a part and reads its marking: bands, printed text, color
-probe PIN PIN -- measure continuity and resistance between two pins
+probe PIN PIN -- an ohmmeter between two pins of the unpowered work (a capacitor reads as it charges, a diode one way)
+power on [s=S] -- the battery connected and the circuit as built run for a time (the signal generators on): what each LED does
+volts at=PIN [ref=PIN] [t=S] -- a voltmeter's reading off the last run, at a pin
+osc ch=N at=PIN -- a scope's channel on a pin over the last run: its trace drawn, its levels, frequency and duty said
+gen [off] [at=PIN] [wave=square|sine] [freq=HZ] [amp=V] [offset=V] -- a signal generator on a pin for the next run (50 ohms out, its common on the battery's -), or off
 rewind t=S -- put the cell back as it was at a time (the timeline keeps both branches)
 
 {"op":"tool","arm":"A","tool":"tweezers"}

@@ -9,10 +9,11 @@ use crate::world::World;
 use std::collections::BTreeMap;
 
 /// Union-find over pin names.
-struct Sets(BTreeMap<String, String>);
+#[derive(Default)]
+pub(crate) struct Sets(BTreeMap<String, String>);
 
 impl Sets {
-    fn find(&mut self, a: &str) -> String {
+    pub(crate) fn find(&mut self, a: &str) -> String {
         let p = self
             .0
             .entry(a.to_string())
@@ -25,7 +26,7 @@ impl Sets {
         self.0.insert(a.to_string(), r.clone());
         r
     }
-    fn join(&mut self, a: &str, b: &str) {
+    pub(crate) fn join(&mut self, a: &str, b: &str) {
         let (ra, rb) = (self.find(a), self.find(b));
         if ra != rb {
             self.0.insert(ra, rb);
@@ -45,6 +46,37 @@ pub struct Report {
 }
 
 impl World {
+    /// What conducts, as built (the rules `check_work` judges by, with
+    /// nothing said): good and weak joints and welds join their pins; a
+    /// part's common pins are one conductor (a ground plane's posts); a
+    /// wire is one end to end; bare leads touching (a short) join.
+    pub(crate) fn conductors(&self) -> Sets {
+        let mut sets = Sets::default();
+        for j in &self.joints {
+            if j.holds()
+                && (matches!(j.result.as_deref(), Some("good" | "weak")) || j.weld.is_some())
+            {
+                sets.join(&j.a, &j.b);
+            }
+        }
+        for p in self.parts.iter().filter(|p| !p.lost) {
+            if let Ok(k) = p.kind_of() {
+                for w in k.common.windows(2) {
+                    sets.join(&format!("{}.{}", p.id, w[0]), &format!("{}.{}", p.id, w[1]));
+                }
+            }
+            if p.wire.is_some() {
+                sets.join(&format!("{}.1", p.id), &format!("{}.2", p.id));
+            }
+        }
+        for (a, b, _) in self.leads_near(0.0) {
+            if !self.same_node(&a, &b) {
+                sets.join(&a, &b);
+            }
+        }
+        sets
+    }
+
     /// The work's connections against the circuit's netlist.
     #[must_use]
     pub fn check_work(&self) -> Report {

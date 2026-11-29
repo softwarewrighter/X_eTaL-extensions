@@ -781,13 +781,82 @@ pub const COMMANDS: &[Spec] = &[
     },
     Spec {
         op: "probe",
-        family: "scope",
-        summary: "measure continuity and resistance between two pins",
+        family: "bench",
+        summary: "an ohmmeter between two pins of the unpowered work (a capacitor reads as it charges, a diode one way)",
         positional: &[
-            req("from", Kind::Pin, "one pin"),
+            req("from", Kind::Pin, "one pin (the meter's +)"),
             req("to", Kind::Pin, "the other"),
         ],
         named: &[],
+    },
+    Spec {
+        op: "power",
+        family: "bench",
+        summary: "the battery connected and the circuit as built run for a time (the signal generators on): what each LED does",
+        positional: &[req("state", Kind::Choice(&["on"]), "on")],
+        named: &[opt(
+            "s",
+            Kind::Number("s", 0.01, 30.0),
+            "how long (3 if not given)",
+        )],
+    },
+    Spec {
+        op: "volts",
+        family: "bench",
+        summary: "a voltmeter's reading off the last run, at a pin",
+        positional: &[],
+        named: &[
+            req("at", Kind::Pin, "the pin (the meter's +)"),
+            opt(
+                "ref",
+                Kind::Pin,
+                "the meter's - (the battery's - if not given)",
+            ),
+            opt(
+                "t",
+                Kind::Number("s", 0.0, 30.0),
+                "seconds into the run (its end if not given)",
+            ),
+        ],
+    },
+    Spec {
+        op: "osc",
+        family: "bench",
+        summary: "a scope's channel on a pin over the last run: its trace drawn, its levels, frequency and duty said",
+        positional: &[],
+        named: &[
+            req("ch", Kind::Int(1, 2), "the channel"),
+            req(
+                "at",
+                Kind::Pin,
+                "the probe's pin (its ground on the battery's -)",
+            ),
+        ],
+    },
+    Spec {
+        op: "gen",
+        family: "bench",
+        summary: "a signal generator on a pin for the next run (50 ohms out, its common on the battery's -), or off",
+        positional: &[opt("state", Kind::Choice(&["off"]), "off: no generator")],
+        named: &[
+            opt("at", Kind::Pin, "the pin it drives"),
+            opt(
+                "wave",
+                Kind::Choice(&["square", "sine"]),
+                "square if not given",
+            ),
+            opt(
+                "freq",
+                Kind::Number("Hz", 0.01, 100_000.0),
+                "1000 if not given",
+            ),
+            opt("amp", Kind::Number("V", 0.0, 20.0), "peak, 1 if not given"),
+            opt(
+                "offset",
+                Kind::Number("V", -20.0, 20.0),
+                "its middle, 0 if not given",
+            ),
+        ],
     },
     Spec {
         op: "rewind",
@@ -1286,7 +1355,11 @@ pub fn synopsis(s: &Spec) -> String {
     let mut out = s.op.to_string();
     for a in s.positional {
         out.push(' ');
-        out.push_str(&placeholder(a));
+        if a.required {
+            out.push_str(&placeholder(a));
+        } else {
+            let _ = write!(out, "[{}]", placeholder(a));
+        }
     }
     for a in s.named {
         let t = format!("{}={}", a.name, placeholder(a));
