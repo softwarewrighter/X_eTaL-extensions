@@ -157,6 +157,18 @@ fn an_arm_that_meets_the_vise_stops_where_it_touches() {
         !o.ok && why.starts_with("collision: arm A") && why.contains("the vise"),
         "{o:?}"
     );
+    // and where: the contact point, in the cell's frame, near the jaws
+    // (the arm came straight down over the vise's middle)
+    let near: Vec<f64> = why
+        .split(" near (")
+        .nth(1)
+        .and_then(|r| r.split(')').next())
+        .map(|r| r.split(", ").filter_map(|x| x.parse().ok()).collect())
+        .unwrap_or_default();
+    assert!(
+        near.len() == 3 && near[0].abs() < 40.0 && near[1].abs() < 40.0,
+        "{why}"
+    );
     // stopped short, the motion up to there kept and on the timeline
     assert!(o.t1 > o.t0);
     assert_eq!(w.t, o.t1);
