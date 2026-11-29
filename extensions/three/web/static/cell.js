@@ -1029,7 +1029,7 @@ export function cellPlayer(host, calls, options = {}) {
     Object.assign(bar, { type: 'range', min: 0, max: duration, step: 0.01, value: 0 });
     bar.style.flex = '1';
     const rate = document.createElement('select');
-    for (const v of [0.25, 0.5, 1, 2, 4]) rate.add(new Option(v + 'x', v, v === 1, v === 1));
+    for (const v of [0.25, 0.5, 1, 2, 4, 8, 16, 32]) rate.add(new Option(v + 'x', v, v === 1, v === 1));
     // step by step through the list: the time to the next step's start,
     // or back to this step's start (the one before, when already there)
     const back = document.createElement('button');
