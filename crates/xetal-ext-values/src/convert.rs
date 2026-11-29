@@ -12,9 +12,10 @@ use crate::Error;
 ///
 /// Int, Float and Bool scalars cross as they are; a Char vector is
 /// text; any other array is dense, its items all of one kind (Int,
-/// Float, Bool or Char), row-major, its shape kept. A Char scalar is a
-/// Char array of rank 0. An empty array of numbers is a Float array:
-/// the evaluator does not say which number an empty array holds.
+/// Float, Bool or Char), row-major, its shape kept; a lazy range is the
+/// Int vector it stands for. A Char scalar is a Char array of rank 0.
+/// An empty array of numbers is a Float array: the evaluator does not
+/// say which number an empty array holds.
 ///
 /// # Errors
 ///
@@ -36,6 +37,14 @@ pub fn to_abi(caller: &str, value: &Value<'_>) -> Result<Abi, Error> {
                 }
                 data => array(caller, a.shape().to_vec(), data),
             }
+        }
+        // A lazy range (`r_ange n`, `o_ffsets n`): its Ints, as the array
+        // it stands for.
+        Value::Range(p) => {
+            let a =
+                xetal_value::range_array(p).map_err(|e| Error::new(caller, format!("{e:?}")))?;
+            let data = dense(caller, a.data(), a.kind())?;
+            array(caller, a.shape().to_vec(), data)
         }
         other => Err(Error::new(
             caller,
@@ -165,6 +174,7 @@ fn name(value: &Value<'_>) -> &'static str {
         Value::Tag(..) => "a tag",
         Value::Unit => "the unit value",
         Value::Array(_) => "an array",
+        Value::Range(_) => "a range",
         Value::Boxed(_) => "a box",
         Value::Closure(_) | Value::Prim(_) => "a function",
         Value::Error(_) => "an error",

@@ -75,6 +75,21 @@ fn arrays_cross_typed_and_come_back_the_same() {
 }
 
 #[test]
+fn ranges_cross_as_their_ints() {
+    // A lazy range (`Value::Range`, what `r_ange` and `o_ffsets` make
+    // inside the evaluator) crosses as the Int vector it stands for.
+    let range = Value::Range(xetal_progression::Progression::new(1, 1, 4).unwrap());
+    assert_eq!(to_abi("t", &range).unwrap(), ints(&[4], &[1, 2, 3, 4]));
+    let empty = Value::Range(xetal_progression::Progression::new(0, 1, 0).unwrap());
+    assert_eq!(to_abi("t", &empty).unwrap(), floats(&[0], &[]));
+    // And as a program's value, however the evaluator holds it.
+    run("r_ange 4\no_ffsets 3\n", |v, _| {
+        assert_eq!(to_abi("t", &v[0]).unwrap(), ints(&[4], &[1, 2, 3, 4]));
+        assert_eq!(to_abi("t", &v[1]).unwrap(), ints(&[3], &[0, 1, 2]));
+    });
+}
+
+#[test]
 fn scalars_text_bools_and_empties_cross() {
     run(
         "7\n2.5\n\"abc\"\n1 2 3 = 1 5 3\n0 3 r_eshape 0.0\n\"\"\n2 2 r_eshape \"abcd\"\n",
