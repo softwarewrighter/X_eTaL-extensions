@@ -27,6 +27,10 @@ version.
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
+## 2026-11-29
+
+- 12:11 `vendor` X_eTaL moved from 8c49bd8 to bcdd353 (2026-11-29, main): its evaluator's `Value` gained `Range` (a lazy `r_ange` or `o_ffsets`, D211), so xetal-ext-values passes a range across as its Int vector (tested); every Cargo.lock gains xetal-assemble, xetal-progression, xetal-range and xetal-window. Goldens, cargo tests, xetal against xetal-x and the page crates unchanged; the Blender-backed goldens not run (no Blender here).
+
 ## 2026-11-28
 
 - 22:11 `docs` cell, the multivibrator's three builds compared on its page (by hand 8 of 8, the planner 8 of 8 in about 2 minutes, an agent over MCP 6 of 8 in 182 turns) and what the agent asked for; plan: step 36 cell-agent-tools inserted, the cameras and the rest 37 to 40.
