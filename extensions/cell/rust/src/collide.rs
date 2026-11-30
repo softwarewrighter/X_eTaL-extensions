@@ -298,6 +298,40 @@ fn owner(label: &str) -> Option<&str> {
     label.split([' ', '.']).next()
 }
 
+/// What a line of sight from `from` to `to` meets first, `short` mm
+/// before `to` (so the target's own lead does not hide it), the solids
+/// `skip` names left out: its label, or nothing (the point is in view).
+#[must_use]
+pub fn sight(
+    groups: &[Group],
+    from: V3,
+    to: V3,
+    short: f64,
+    skip: &dyn Fn(&str) -> bool,
+) -> Option<String> {
+    let d = kin::sub(to, from);
+    let len = kin::norm(d);
+    if len <= short {
+        return None;
+    }
+    let ray = query::Ray::new(v(from), v(kin::scale(d, 1.0 / len)));
+    let mut best: Option<(f64, &str)> = None;
+    for g in groups {
+        for s in &g.solids {
+            if skip(&s.label) {
+                continue;
+            }
+            let (pose, shape) = s.shape.placed();
+            if let Some(t) = shape.cast_ray(&pose, &ray, len - short, true) {
+                if best.is_none_or(|b| t < b.0) {
+                    best = Some((t, &s.label));
+                }
+            }
+        }
+    }
+    best.map(|b| b.1.to_string())
+}
+
 /// The first solid of `moving` touching one of `others` (or the floor),
 /// skipping the groups in `allowed` and, for an allowed `part:ID`, that
 /// part's solids wherever they are (carried by another arm, in the

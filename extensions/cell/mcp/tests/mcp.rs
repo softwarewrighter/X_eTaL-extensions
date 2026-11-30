@@ -110,6 +110,8 @@ fn the_tools_come_from_the_command_table() {
         "cell_plan",
         "cell_attempt_first",
         "cell_part",
+        "cell_cameras",
+        "cell_look",
         "cell_reset",
         "cell_do",
         "cell_run",
@@ -127,7 +129,7 @@ fn the_tools_come_from_the_command_table() {
     assert_eq!(sorted.len(), names.len(), "a tool named twice");
     assert_eq!(
         names.len(),
-        12 + xetal_ext_cell::command::COMMANDS.len() - 3
+        14 + xetal_ext_cell::command::COMMANDS.len() - 3
     );
     // a typed tool's schema is the command's, with op implied
     let mv = tools.iter().find(|t| t["name"] == "cell_move").unwrap();
@@ -416,6 +418,23 @@ fn an_agent_reads_a_netlist_and_tries_steps() {
     );
     let (err, _) = c.tool("cell_part", json!({"id": "U9"}));
     assert!(err, "no part U9");
+    // the cameras, and what the front one sees: the chip's pins
+    let (err, r) = c.tool("cell_cameras", json!({}));
+    assert!(
+        !err && r["cameras"].as_array().unwrap().len() == 5 && r["stereo"][0]["name"] == "stereo",
+        "{r}"
+    );
+    let (err, r) = c.tool("cell_look", json!({"camera": "front"}));
+    assert!(
+        !err && r["pins"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|p| p["pin"] == "U1.3"),
+        "{r}"
+    );
+    let (err, _) = c.tool("cell_look", json!({"camera": "nowhere"}));
+    assert!(err, "no camera nowhere");
     let (_, p) = c.tool("cell_program", json!({}));
     assert!(
         p["program"].as_str().unwrap().ends_with("release A U1"),

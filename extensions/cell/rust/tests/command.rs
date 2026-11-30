@@ -43,6 +43,7 @@ weld S3 at=Q1.1+R2.2 energy=2 risky=allow
 wire S5 awg=26 mm=40
 cut S5
 probe U1.3 R1.2
+measure U1.3.tip R1.2.tip stereo=stereo mode=oracle
 power on s=3
 volts at=U1.3 ref=U1.1 t=1.5
 osc ch=1 at=U1.3
@@ -77,7 +78,7 @@ wrap A on=W1.1 around=U1.4 turns=1.75
 snip A on=W1.1
 ";
     let p = parse_program(program).unwrap();
-    assert_eq!(p.len(), 60);
+    assert_eq!(p.len(), 61);
     for c in &p {
         round_trip(&c.to_text());
     }
@@ -97,7 +98,8 @@ fn every_command_has_an_example() {
         "release", "clip", "touch", "flux", "desolder", "feed", "weld", "wire", "cut", "stage",
         "present", "pinch", "unpinch", "park", "bend", "sleeve", "shrink", "trim", "bring", "lay",
         "wrap", "snip", "insert", "form", "shear", "vise", "wait", "scope", "snap", "inspect",
-        "test", "verify", "check", "identify", "probe", "power", "volts", "osc", "gen", "rewind",
+        "test", "verify", "check", "identify", "probe", "measure", "power", "volts", "osc", "gen",
+        "rewind",
     ];
     let ops: Vec<&str> = COMMANDS.iter().map(|s| s.op).collect();
     assert_eq!(ops, covered);

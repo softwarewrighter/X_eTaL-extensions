@@ -889,7 +889,7 @@ impl World {
     }
 
     /// Everything but arm `i` and what it holds, as it is now.
-    fn others(&self, i: usize, rig: &Rig) -> Vec<Group> {
+    pub(crate) fn others(&self, i: usize, rig: &Rig) -> Vec<Group> {
         let mut out = self.fixture_groups();
         out.push(self.stage_group_at(self.stage, self.tilt, self.offset));
         for (j, a) in self.arms.iter().enumerate() {
@@ -1540,6 +1540,15 @@ impl World {
         // a pincer's command, or the bench's instruments (decision C26)
         match c.op.as_str() {
             "power" => return self.power_on(c.number("s").unwrap_or(3.0), events),
+            "measure" => {
+                return self.measure(
+                    c.word("from").unwrap_or(""),
+                    c.word("to").unwrap_or(""),
+                    c.word("stereo").unwrap_or("stereo"),
+                    c.word("mode") == Some("oracle"),
+                    events,
+                );
+            }
             "volts" => {
                 return self.volts(
                     c.word("at").unwrap_or(""),

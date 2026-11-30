@@ -281,6 +281,19 @@ fn tools() -> Vec<Tool> {
             ),
         ),
         Tool::new(
+            "cell_cameras",
+            "The cell's cameras: each one's name, its lens, the way it looks, its field and picture (the fixed ones, and the microscope where it points now); and the stereo pairs (measure A B stereo=NAME finds two points in both lenses and gives the gap along x, y and z with an error bound).",
+            s(json!({}), &[]),
+        ),
+        Tool::new(
+            "cell_look",
+            "What a camera sees: each pin in its picture, the pixel of its tip (from the picture's top left) and what hides it from the lens, if something does.",
+            s(
+                json!({ "camera": { "type": "string", "description": "a camera's name (cell_cameras lists them)" } }),
+                &["camera"],
+            ),
+        ),
+        Tool::new(
             "cell_plan",
             "Plan a netlist (cell_netlist's text, or a circuit's own): CellPlan.xtl's search tries each step on a simulator of its own and keeps the first it takes (a comment for each it refused), and returns the whole program -- not run: cell_run runs it, or take what helps. A circuit of nets takes some minutes.",
             s(
@@ -461,6 +474,31 @@ impl ServerHandler for Cell {
                     text(&s.attempt_first(&blocks))
                 }
             }
+            "cell_cameras" => match (s.world.cameras(), xetal_ext_cell::cameras::data()) {
+                (Ok(cams), Ok((_, pairs))) => {
+                    let r = |v: [f64; 3]| v.map(|x| (x * 100.0).round() / 100.0);
+                    let cams: Vec<Json> = cams
+                        .iter()
+                        .map(|c| json!({ "name": c.name, "eye": r(c.eye), "forward": r(c.forward), "picture": [c.size.0, c.size.1], "focal_px": (c.f * 10.0).round() / 10.0 }))
+                        .collect();
+                    let pairs: Vec<Json> = pairs
+                        .iter()
+                        .map(|p| json!({ "name": p.name, "center": p.center, "at": p.at, "baseline_mm": p.baseline, "fov": p.fov, "picture": [p.width, p.height] }))
+                        .collect();
+                    text(&json!({ "cameras": cams, "stereo": pairs }))
+                }
+                (Err(e), _) | (_, Err(e)) => failed(e),
+            },
+            "cell_look" => match s.world.view_of(&arg("camera").unwrap_or_default()) {
+                Ok(seen) => {
+                    let pins: Vec<Json> = seen
+                        .iter()
+                        .map(|v| json!({ "pin": v.pin, "px": [v.px.0.round(), v.px.1.round()], "hidden_by": v.hidden }))
+                        .collect();
+                    text(&json!({ "pins": pins }))
+                }
+                Err(e) => failed(e),
+            },
             "cell_part" => match part_state(&s.world, &arg("id").unwrap_or_default()) {
                 Ok(j) => text(&j),
                 Err(e) => failed(e),

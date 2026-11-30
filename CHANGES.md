@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-30
 
+- 09:23 `ext` cell, cameras (C25): cameras.toml (front, side, top, the vise close up, a stereo pair; the microscope as one), pinholes that say where a point falls and what hides it (a ray through the cell's solids); measure A B stereo= (both lenses, pixels rounded with noise, triangulated: the gap along x, y and z with an error bound from the geometry); MCP cell_cameras and cell_look; tests: projection, triangulation within its bound, depth error four times at twice the distance and half at twice the baseline, a measured gap against the true one, a hidden pin.
 - 09:13 `plan` the user's additions to the 2D mode: enameled traces of several gauges and the rig forming a trace's 2D shape laid on putty (C27), non-conducting tape between layers and via-like jumpers (C28); C29 a plastic case with lugs as the frame, the grids soldered to them; step 44 cell-case-frame, the release 45.
 - 09:10 `plan` decisions C27 (a 2D mode: the circuit's wiring in one plane, rigid bus wire as traces, a virtual PCB, through-hole and SMD) and C28 (its layers: wire planes stacked with a non-conducting putty between them, vias through it); Saga 17 steps 39 cell-2d-plane, 41 cell-2d-smd and 43 cell-2d-layers inserted, the rest renumbered to 44.
 

@@ -1,0 +1,53 @@
+# The cell's cameras (decision C25): each a pinhole -- where its lens is
+# (eye), what it looks at (at), its field across (fov, degrees), its
+# picture (width and height, pixels) and its sensor's noise (pixels, one
+# standard deviation). A stereo pair is two lenses side by side a
+# baseline apart, both looking the same way (from center toward at). The
+# cell's frame, mm, Z up; the vise's work is about 0,0,-20. The
+# microscope is a camera too, where it points now. Illustrative values.
+
+[[camera]]
+name = "front"
+eye = [0.0, -420.0, 120.0]
+at = [0.0, 0.0, -20.0]
+fov = 40.0
+width = 1280
+height = 720
+noise = 0.3
+
+[[camera]]
+name = "side"
+eye = [420.0, 0.0, 120.0]
+at = [0.0, 0.0, -20.0]
+fov = 40.0
+width = 1280
+height = 720
+noise = 0.3
+
+[[camera]]
+name = "top"
+eye = [0.0, -1.0, 480.0]
+at = [0.0, 0.0, -20.0]
+fov = 40.0
+width = 1280
+height = 720
+noise = 0.3
+
+[[camera]]
+name = "vise"
+eye = [60.0, -120.0, 40.0]
+at = [0.0, 0.0, -20.0]
+fov = 30.0
+width = 1280
+height = 720
+noise = 0.3
+
+[[stereo]]
+name = "stereo"
+center = [0.0, -160.0, 60.0]
+at = [0.0, 0.0, -20.0]
+baseline = 40.0
+fov = 30.0
+width = 1280
+height = 960
+noise = 0.3

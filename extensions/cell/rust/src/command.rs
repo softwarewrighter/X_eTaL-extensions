@@ -790,6 +790,27 @@ pub const COMMANDS: &[Spec] = &[
         named: &[],
     },
     Spec {
+        op: "measure",
+        family: "bench",
+        summary: "two points through a stereo camera pair: each found in both lenses, triangulated, the gap between them along x, y and z with its error bound",
+        positional: &[
+            req(
+                "from",
+                Kind::Frame,
+                "one point (a pin's tip, a point along a lead)",
+            ),
+            req("to", Kind::Frame, "the other"),
+        ],
+        named: &[
+            opt("stereo", Kind::Name, "the pair (stereo if not given)"),
+            opt(
+                "mode",
+                Kind::Choice(&["sensed", "oracle"]),
+                "oracle: the true gap said beside it",
+            ),
+        ],
+    },
+    Spec {
         op: "power",
         family: "bench",
         summary: "the battery connected and the circuit as built run for a time (the signal generators on): what each LED does",

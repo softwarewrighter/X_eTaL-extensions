@@ -1575,6 +1575,7 @@ Units are in the placeholders: `MM`, `DEG`, `S`, `C`, `J`;
 | `check` | tester | the work against its circuit's netlist: every net joined, no two nets joined, every joint good, nothing damaged |
 | `identify PART [mode=oracle\|sensed] [zoom=N]` | scope | the microscope turns onto a part and reads its marking: bands, printed text, color |
 | `probe PIN PIN` | bench | an ohmmeter between two pins of the unpowered work (a capacitor reads as it charges, a diode one way) |
+| `measure FRAME FRAME [stereo=NAME] [mode=sensed\|oracle]` | bench | two points through a stereo camera pair: each found in both lenses, triangulated, the gap between them along x, y and z with its error bound |
 | `power on [s=S]` | bench | the battery connected and the circuit as built run for a time (the signal generators on): what each LED does |
 | `volts at=PIN [ref=PIN] [t=S]` | bench | a voltmeter's reading off the last run, at a pin |
 | `osc ch=N at=PIN` | bench | a scope's channel on a pin over the last run: its trace drawn, its levels, frequency and duty said |

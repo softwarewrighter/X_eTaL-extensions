@@ -111,7 +111,7 @@ pub fn view_angle(zoom: f64, dist: f64) -> f64 {
 impl World {
     /// Where the scope looks: what it is aimed at, else the work zone
     /// straight below its eye.
-    fn scope_target(&self) -> V3 {
+    pub(crate) fn scope_target(&self) -> V3 {
         if let Some(t) = self.scope.aim.as_deref() {
             if let Ok(p) = self.spot_point(t) {
                 return p;
