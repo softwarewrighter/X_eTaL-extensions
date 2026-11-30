@@ -127,3 +127,29 @@ fn the_multivibrator_powered_alternates_and_a_part_open_stops_it() {
         "{power}"
     );
 }
+
+#[test]
+fn a_signal_generator_drives_a_pin() {
+    // in the tray, R2 joined to nothing: a 10 Hz sine of 2 V on one lead
+    // reaches the other (through R2, nothing loading it), as the scope says
+    let mut w = World::default();
+    run(&mut w, "reset circuit=blinker");
+    let out = run(
+        &mut w,
+        "gen at=R2.1 wave=sine freq=10 amp=2\npower on s=1\nosc ch=1 at=R2.2",
+    );
+    assert!(
+        said(&out[0]).contains("a sine wave, 10 Hz, 2 V peak"),
+        "{}",
+        said(&out[0])
+    );
+    let scope = said(&out[2]);
+    assert!(
+        scope.starts_with("channel 1 on R2.2: -2.00 to 2.00 V"),
+        "{scope}"
+    );
+    assert!(scope.contains(", 10 Hz,"), "{scope}");
+    // off: the next run without it
+    let out = run(&mut w, "gen off\npower on s=0.2\nosc ch=1 at=R2.2");
+    assert!(said(&out[2]).contains("steady"), "{}", said(&out[2]));
+}

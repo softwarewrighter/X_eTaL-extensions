@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-29
 
+- 16:08 `test` cell, a signal generator's sine reaches the scope (R2 in the tray, 10 Hz, 2 V); the cell's page on Power on and the plan's step 37 done.
 - 16:01 `chore` pages rebuilt after the X_eTaL bcdd353 merge (the full gate's only finding; its tests and goldens all passed, under load averages of 14 to 45 from outside). The merge's message said its earlier timeouts came under a load average of 28: that was measured in an earlier gate, not that one.
 - 14:35 `vendor` merged pin/xetal-bcdd353 (X_eTaL bcdd353; the user: this repo on the latest X_eTaL): the HEX1000 models reviewed under it -- blender-keys-build-quick and blender-keys-leds-quick pass unchanged with Blender, cell-models too -- and the pair recorded in HEX1000_REVIEWED. X_eTaL's D208 (412ed6ad: a data file's relative path is found beside the program that names it, not in the working directory) moved one golden: blender-game-assets-quick runs mesh-read.xtl beside the meshes it reads.
 - 14:28 `ext` cell, Power on on the live page: the work as built run 4 s, its LEDs glowing by their current (the multivibrator's alternate) and a scope screen with two channels scrolling (&power in the address does it too); the scene's glow and trace calls; the run saved with the cell (a worker hands it back as JSON).

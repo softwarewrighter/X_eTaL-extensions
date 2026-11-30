@@ -883,6 +883,14 @@ in no time and no step can follow it), a step halved down to
 picoseconds at a switching edge. Over MCP each instrument is a tool
 (`cell_power`, `cell_volts`, `cell_osc`, `cell_gen`, `cell_probe`).
 
+On the live page, **Power on** runs the work as built for 4 s: the
+picture plays from the power coming on, close up, each LED's body lit in
+its color as bright as its current (the multivibrator's red and green
+take turns), and a scope screen scrolls two channels on the circuit's
+telling nodes (the blinker: the 555's output and its timing capacitor;
+the multivibrator: the two collectors). `&power` in the page's address
+does the same after the program it loads.
+
 ## Insulation: heat-shrink sleeving
 
 Leads of different nets that cross in a compact build would short.
