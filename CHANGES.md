@@ -27,6 +27,10 @@ version.
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
+## 2026-11-30
+
+- 09:10 `plan` decisions C27 (a 2D mode: the circuit's wiring in one plane, rigid bus wire as traces, a virtual PCB, through-hole and SMD) and C28 (its layers: wire planes stacked with a non-conducting putty between them, vias through it); Saga 17 steps 39 cell-2d-plane, 41 cell-2d-smd and 43 cell-2d-layers inserted, the rest renumbered to 44.
+
 ## 2026-11-29
 
 - 16:08 `test` cell, a signal generator's sine reaches the scope (R2 in the tray, 10 Hz, 2 V); the cell's page on Power on and the plan's step 37 done.
