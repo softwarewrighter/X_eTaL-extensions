@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-30
 
+- 10:43 `fix` cell, the scene golden rebased for its camera and stereo lines (the full gate's only real finding; blender-keys-leds-quick and scene's voxels-water timed out under load averages to 61 and pass on their own).
 - 09:35 `docs` cell, the measure example on the cell's page is a real reading (the last commit's numbers were written without running it).
 - 09:34 `ext` cell, the live page looks through the cell's cameras (a menu beside the playback; the stereo pair's two pictures side by side; lens= in the address), the scene's camera and stereo calls; the front and side cameras lowered to look across the work under the microscope; the cell's page on cameras and the stereo pair.
 - 09:23 `ext` cell, cameras (C25): cameras.toml (front, side, top, the vise close up, a stereo pair; the microscope as one), pinholes that say where a point falls and what hides it (a ray through the cell's solids); measure A B stereo= (both lenses, pixels rounded with noise, triangulated: the gap along x, y and z with an error bound from the geometry); MCP cell_cameras and cell_look; tests: projection, triangulation within its bound, depth error four times at twice the distance and half at twice the baseline, a measured gap against the true one, a hidden pin.
