@@ -80,7 +80,7 @@ fn a_refused_command_changes_nothing() {
     assert_eq!(
         o.refused.as_deref(),
         Some(
-            "no circuit nowhere (circuits: none demo weld tester tester-b plan blinker lap multivibrator)"
+            "no circuit nowhere (circuits: none demo weld tester tester-b plan blinker blinker-2d lap multivibrator)"
         )
     );
     // a program stops at the first command that is not ok
