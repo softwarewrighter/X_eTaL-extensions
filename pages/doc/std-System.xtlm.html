@@ -238,11 +238,13 @@
 <li class="item"><a href="#s.e_rror-3c"><span class="c-macro">ˢe̲rror&lt;</span></a></li>
 <li><a href="#section-4">Debugging and checking</a></li>
 <li class="item"><a href="#s.d_bg-3c"><span class="c-macro">ˢd̲bg&lt;</span></a></li>
+<li class="item"><a href="#s.c_heck-3c"><span class="c-macro">ˢc̲heck&lt;</span></a></li>
 <li class="item"><a href="#s.a_ssert-3c"><span class="c-macro">ˢa̲ssert&lt;</span></a></li>
 <li><a href="#section-5">Text</a></li>
 <li class="item"><a href="#s.f_ormat-3c"><span class="c-macro">ˢf̲ormat&lt;</span></a></li>
 <li class="item"><a href="#s.p_anic-3c"><span class="c-macro">ˢp̲anic&lt;</span></a></li>
 <li class="item"><a href="#s.t_odo-3c"><span class="c-macro">ˢt̲odo&lt;</span></a></li>
+<li class="item"><a href="#s.u_nreachable-3c"><span class="c-macro">ˢu̲nreachable&lt;</span></a></li>
 <li><a href="#section-6">Errors</a></li>
 <li class="item"><a href="#s.t_ry-3c"><span class="c-macro">ˢt̲ry&lt;</span></a></li>
 <li class="item"><a href="#s.c_atch-3c"><span class="c-macro">ˢc̲atch&lt;</span></a></li>
@@ -434,29 +436,47 @@ error[too-big]</pre>
   <span class="c-string">&quot;{ v -&gt; []E_RR &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="std-System.xtlm.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> shown<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; c_at f_ormat v; v } (&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> e <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span>
 <span class="c-depth0">}</span></pre>
 </div>
-<div class="item" id="s.a_ssert-3c">
-<h3><a href="#s.a_ssert-3c"><span class="c-macro">ˢa̲ssert&lt;</span></a> <span class="type">: Char -&gt; a -&gt; Char</span></h3>
+<div class="item" id="s.c_heck-3c">
+<h3><a href="#s.c_heck-3c"><span class="c-macro">ˢc̲heck&lt;</span></a> <span class="type">: Char -&gt; a -&gt; Char</span></h3>
 <div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L130">line 130</a></div>
 <div class="doc">
 <p>When the condition on the left does not hold, write
-assertion failed: cond (message) [file:line] to standard error, the
+check failed: cond (message) [file:line] to standard error, the
 condition as written, and go on; the message on the right may be @
-for none. The value is @ either way. Unlike Rust's assert!, it never
-stops the program (p_anic&lt; does). Its right takes text or @, so
-it declares no takes: line (MC22 checks the sides by type).</p>
-<pre class="example"><span class="prompt">      </span><span class="c-string">&quot;1 &gt; 2&quot;</span> <a href="std-System.xtlm.html#s.a_ssert-3c" class="c-macro">a̲ssert&lt;</a> <span class="c-string">&quot;one is not more than two&quot;</span>
+for none. The value is @ either way: it reports and never stops the
+program (a_ssert&lt; stops). Its right takes text or @, so it declares
+no takes: line (MC22 checks the sides by type).</p>
+<pre class="example"><span class="prompt">      </span><span class="c-string">&quot;1 &gt; 2&quot;</span> <a href="std-System.xtlm.html#s.c_heck-3c" class="c-macro">c̲heck&lt;</a> <span class="c-string">&quot;one is not more than two&quot;</span>
+@</pre>
+</div>
+<pre class="code"><span class="c-macro">ˢc̲heck&lt;</span> ← <span class="c-depth0">{</span> cond note →
+  c ← <a href="std-System.xtlm.html#h.t_rim" class="c-libfunc">ʰt̲rim</a> cond
+  line ← <span class="c-string">&quot;check failed: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="std-System.xtlm.html#h.w_hy" class="c-libfunc">ʰw̲hy</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> note<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; [&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#-5b-5dF_ILE" class="c-builtin">⎕F̲ILE</a> @<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;:&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#-5b-5dL_INE" class="c-builtin">⎕L̲INE</a> @<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;]&quot;</span>
+  <span class="c-string">&quot;{ @ -&gt; (&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;) ? @; []E_RR &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="std-System.xtlm.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> line<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;; @ } @&quot;</span>
+<span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="s.a_ssert-3c">
+<h3><a href="#s.a_ssert-3c"><span class="c-macro">ˢa̲ssert&lt;</span></a> <span class="type">: Char -&gt; a -&gt; Char</span></h3>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L143">line 143</a></div>
+<div class="doc">
+<p>When the condition on the left does not hold, stop the program with
+error[assertion]: assertion failed: cond (message), the condition as
+written, at the call, as Rust's assert! does; the message on the
+right may be @ for none. When it holds, the value is @. Its right
+takes text or @, so it declares no takes: line.</p>
+<pre class="example"><span class="prompt">      </span><span class="c-string">&quot;2 &gt; 1&quot;</span> <a href="std-System.xtlm.html#s.a_ssert-3c" class="c-macro">a̲ssert&lt;</a> <span class="c-string">&quot;two is more than one&quot;</span>
 @</pre>
 </div>
 <pre class="code"><span class="c-macro">ˢa̲ssert&lt;</span> ← <span class="c-depth0">{</span> cond note →
   c ← <a href="std-System.xtlm.html#h.t_rim" class="c-libfunc">ʰt̲rim</a> cond
-  line ← <span class="c-string">&quot;assertion failed: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="std-System.xtlm.html#h.w_hy" class="c-libfunc">ʰw̲hy</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> note<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; [&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#-5b-5dF_ILE" class="c-builtin">⎕F̲ILE</a> @<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;:&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#-5b-5dL_INE" class="c-builtin">⎕L̲INE</a> @<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;]&quot;</span>
-  <span class="c-string">&quot;{ @ -&gt; (&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;) ? @; []E_RR &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="std-System.xtlm.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> line<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;; @ } @&quot;</span>
+  line ← <span class="c-string">&quot;assertion failed: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="std-System.xtlm.html#h.w_hy" class="c-libfunc">ʰw̲hy</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> note
+  <span class="c-string">&quot;{ @ -&gt; (&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;) ? @; \&quot;assertion\&quot; []S_IGNAL &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="std-System.xtlm.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> line<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; } @&quot;</span>
 <span class="c-depth0">}</span></pre>
 </div>
 <h2 class="section" id="section-5">Text</h2>
 <div class="item" id="s.f_ormat-3c">
 <h3><a href="#s.f_ormat-3c"><span class="c-macro">ˢf̲ormat&lt;</span></a> <span class="type">: Unit -&gt; Char -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L145">line 145</a></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L158">line 158</a></div>
 <div class="doc">
 <p>The text on the right with each {expr} replaced by the value of
 expr, as the function f_ormat writes it; {{ and }} are braces. An
@@ -469,7 +489,7 @@ two and two: 4 {four}</pre>
 </div>
 <div class="item" id="s.p_anic-3c">
 <h3><a href="#s.p_anic-3c"><span class="c-macro">ˢp̲anic&lt;</span></a> <span class="type">: Unit -&gt; Char -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L153">line 153</a></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L166">line 166</a></div>
 <div class="doc">
 <p>Stop the program with error[panic] and the message on the right,
 formatted as f_ormat&lt; does, at the call; it stands where any value
@@ -481,7 +501,7 @@ error[panic]</pre>
 </div>
 <div class="item" id="s.t_odo-3c">
 <h3><a href="#s.t_odo-3c"><span class="c-macro">ˢt̲odo&lt;</span></a> <span class="type">: Unit -&gt; Char -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L162">line 162</a></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L175">line 175</a></div>
 <div class="doc">
 <p>Stop the program with error[panic] and the message
 &quot;not yet implemented: &quot; followed by the text on the right (formatted
@@ -492,10 +512,26 @@ error[panic]</pre>
 </div>
 <pre class="code"><span class="c-macro">ˢt̲odo&lt;</span> ← <span class="c-depth0">{</span> @ t → <span class="c-string">&quot;@ p_anic&lt; &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="std-System.xtlm.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> <span class="c-string">&quot;not yet implemented: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> t <span class="c-depth0">}</span></pre>
 </div>
+<div class="item" id="s.u_nreachable-3c">
+<h3><a href="#s.u_nreachable-3c"><span class="c-macro">ˢu̲nreachable&lt;</span></a> <span class="type">: Unit -&gt; a -&gt; Char</span></h3>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L184">line 184</a></div>
+<div class="doc">
+<p>Stop the program with error[unreachable] and the message &quot;entered
+unreachable code&quot;, with the text on the right in parentheses (or @
+for none), at the call: a branch that cannot be reached, typed Never
+so it stands beside any other (Rust's unreachable!). Its right takes
+text or @, so it declares no takes: line.</p>
+<pre class="example"><span class="prompt">      </span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> @ <a href="std-System.xtlm.html#s.u_nreachable-3c" class="c-macro">u̲nreachable&lt;</a> @
+error[unreachable]</pre>
+</div>
+<pre class="code"><span class="c-macro">ˢu̲nreachable&lt;</span> ← <span class="c-depth0">{</span> @ note →
+  <span class="c-string">&quot;\&quot;unreachable\&quot; []S_IGNAL &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="std-System.xtlm.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> <span class="c-string">&quot;entered unreachable code&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="std-System.xtlm.html#h.w_hy" class="c-libfunc">ʰw̲hy</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> note
+<span class="c-depth0">}</span></pre>
+</div>
 <h2 class="section" id="section-6">Errors</h2>
 <div class="item" id="s.t_ry-3c">
 <h3><a href="#s.t_ry-3c"><span class="c-macro">ˢt̲ry&lt;</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L175">line 175</a> &middot; binds <code>e</code></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L199">line 199</a> &middot; binds <code>e</code></div>
 <div class="doc">
 <p>Run the statements on the left under a trap: when they stop with an
 error, the handler on the right runs with the error as e and
@@ -511,7 +547,7 @@ recovery. Both sides are written as lambda bodies ([]T_RAP).</p>
 </div>
 <div class="item" id="s.c_atch-3c">
 <h3><a href="#s.c_atch-3c"><span class="c-macro">ˢc̲atch&lt;</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L184">line 184</a></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L208">line 208</a></div>
 <div class="doc">
 <p>In a handler: the outcome on the right for an error whose code is
 one of the words on the left, and h_alt&lt; for any other error.</p>
@@ -527,7 +563,7 @@ one of the words on the left, and h_alt&lt; for any other error.</p>
 </div>
 <div class="item" id="s.f_inally-3c">
 <h3><a href="#s.f_inally-3c"><span class="c-macro">ˢf̲inally&lt;</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L199">line 199</a></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L223">line 223</a></div>
 <div class="doc">
 <p>Run the statements on the left, then the cleanup on the right,
 whether the body gave a value or an error; the value is the body's,
@@ -543,7 +579,7 @@ cleaned
 </div>
 <div class="item" id="s.r_ecover-3c">
 <h3><a href="#s.r_ecover-3c"><span class="c-macro">ˢr̲ecover&lt;</span></a> <span class="type">: Unit -&gt; Char -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L213">line 213</a></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L237">line 237</a></div>
 <div class="doc">
 <p>In a handler: recover with the value on the right, of the body's
 type; the try's value is this one ([]R_ECOVER). The right side is
@@ -558,7 +594,7 @@ none</pre>
 </div>
 <div class="item" id="s.r_etry-3c">
 <h3><a href="#s.r_etry-3c"><span class="c-macro">ˢr̲etry&lt;</span></a> <span class="type">: Unit -&gt; Unit -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L220">line 220</a></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L244">line 244</a></div>
 <div class="doc">
 <p>In a handler: run the body again (at most 1000 times; []R_ETRY).</p>
 <pre class="example"><span class="prompt">      </span>n! ← <span class="c-number">0</span></pre>
@@ -569,7 +605,7 @@ none</pre>
 </div>
 <div class="item" id="s.h_alt-3c">
 <h3><a href="#s.h_alt-3c"><span class="c-macro">ˢh̲alt&lt;</span></a> <span class="type">: Unit -&gt; Unit -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L226">line 226</a></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L250">line 250</a></div>
 <div class="doc">
 <p>In a handler: let the error go on as it was ([]H_ALT).</p>
 <pre class="example"><span class="prompt">      </span><span class="c-string">c&quot;</span><span class="c-number">1</span> <span class="c-builtin">d̲iv</span> <span class="c-number">0</span><span class="c-string">&quot;</span> <a href="std-System.xtlm.html#s.t_ry-3c" class="c-macro">t̲ry&lt;</a> <span class="c-string">c&quot;</span>@ <span class="c-macro">h̲alt&lt;</span> @<span class="c-string">&quot;</span>
@@ -579,7 +615,7 @@ error[division-by-zero]</pre>
 </div>
 <div class="item" id="s.c_ontinue-3c">
 <h3><a href="#s.c_ontinue-3c"><span class="c-macro">ˢc̲ontinue&lt;</span></a> <span class="type">: Unit -&gt; Unit -&gt; Char</span></h3>
-<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L233">line 233</a></div>
+<div class="meta">macro &middot; <a href="std-System.xtlm.src.html#L257">line 257</a></div>
 <div class="doc">
 <p>In a handler: go on from a warning ([]W_ARN) with its value
 ([]C_ONTINUE).</p>
@@ -591,54 +627,54 @@ error[division-by-zero]</pre>
 <h2 class="section" id="section-7">Private helpers</h2>
 <div class="item" id="catchCodes">
 <h3><a href="#catchCodes">catchCodes</a> <span class="type">: Char</span></h3>
-<div class="meta">value <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L237">line 237</a></div>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L261">line 261</a></div>
 <pre class="code">catchCodes ← <span class="c-string">&quot;c_atch&lt; needs error codes on its left: \&quot;io\&quot; c_atch&lt; \&quot;@ r_ecover&lt; \\\&quot;0\\\&quot;\&quot;&quot;</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.c_atch-3c"><span class="c-macro">ˢc̲atch&lt;</span></a></div>
 </div>
 <div class="item" id="h.m_atchCode">
 <h3><a href="#h.m_atchCode"><span class="c-libfunc">ʰm̲atchCode</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L241">line 241</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L265">line 265</a></div>
 <pre class="code"><span class="c-libfunc">ʰm̲atchCode</span> ← <span class="c-depth0">{</span> w → <span class="c-string">&quot;(([]E_CODE e) m_atch &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="std-System.xtlm.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> w<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;) | &quot;</span> <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.c_atch-3c"><span class="c-macro">ˢc̲atch&lt;</span></a></div>
 </div>
 <div class="item" id="ifArgs">
 <h3><a href="#ifArgs">ifArgs</a> <span class="type">: Char</span></h3>
-<div class="meta">value <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L244">line 244</a></div>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L268">line 268</a></div>
 <pre class="code">ifArgs ← <span class="c-string">&quot;i_f&lt; takes two expressions on its right, separated by ;: \&quot;c\&quot; i_f&lt; \&quot;a; b\&quot;&quot;</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.i_f-3c"><span class="c-macro">ˢi̲f&lt;</span></a></div>
 </div>
 <div class="item" id="eachAlone">
 <h3><a href="#eachAlone">eachAlone</a> <span class="type">: Char</span></h3>
-<div class="meta">value <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L245">line 245</a></div>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L269">line 269</a></div>
 <pre class="code">eachAlone ← <span class="c-string">&quot;e_ach&lt; writes statements: it stands as a statement of its own&quot;</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.e_ach-3c"><span class="c-macro">ˢe̲ach&lt;</span></a></div>
 </div>
 <div class="item" id="eachHole">
 <h3><a href="#eachHole">eachHole</a> <span class="type">: Char</span></h3>
-<div class="meta">value <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L246">line 246</a></div>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L270">line 270</a></div>
 <pre class="code">eachHole ← <span class="c-string">&quot;an e_ach&lt; template names the word as $w: \&quot;a b\&quot; e_ach&lt; \&quot;u:$w := 1\&quot;&quot;</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.e_ach-3c"><span class="c-macro">ˢe̲ach&lt;</span></a></div>
 </div>
 <div class="item" id="h.t_rim">
 <h3><a href="#h.t_rim"><span class="c-libfunc">ʰt̲rim</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L249">line 249</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L273">line 273</a></div>
 <pre class="code"><span class="c-libfunc">ʰt̲rim</span> ← <span class="c-depth0">{</span> t →
   m ← <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> t <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot; \n\t&quot;</span>
   <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">0</span> <a href="builtins.html#-2b" class="c-symbol">+</a> m ? <span class="c-string">&quot;&quot;</span>
   i ← <a href="builtins.html#w_here" class="c-builtin">w̲here</a> m
   <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#r_ev" class="c-builtin">r̲ev</a> i<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> i<span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> i<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> t
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="std-System.xtlm.html#s.i_f-3c"><span class="c-macro">ˢi̲f&lt;</span></a>, <a href="std-System.xtlm.html#s.u_nless-3c"><span class="c-macro">ˢu̲nless&lt;</span></a>, <a href="std-System.xtlm.html#s.i_nclude-3c"><span class="c-macro">ˢi̲nclude&lt;</span></a>, <a href="std-System.xtlm.html#s.c_fg-3c"><span class="c-macro">ˢc̲fg&lt;</span></a>, <a href="std-System.xtlm.html#s.e_rror-3c"><span class="c-macro">ˢe̲rror&lt;</span></a>, <a href="std-System.xtlm.html#s.d_bg-3c"><span class="c-macro">ˢd̲bg&lt;</span></a>, <a href="std-System.xtlm.html#s.a_ssert-3c"><span class="c-macro">ˢa̲ssert&lt;</span></a>, <a href="std-System.xtlm.html#s.t_ry-3c"><span class="c-macro">ˢt̲ry&lt;</span></a>, <a href="std-System.xtlm.html#s.c_atch-3c"><span class="c-macro">ˢc̲atch&lt;</span></a>, <a href="std-System.xtlm.html#s.f_inally-3c"><span class="c-macro">ˢf̲inally&lt;</span></a>, <a href="std-System.xtlm.html#s.r_ecover-3c"><span class="c-macro">ˢr̲ecover&lt;</span></a>, <a href="std-System.xtlm.html#h.p_ieces"><span class="c-libfunc">ʰp̲ieces</span></a></div>
+<div class="uses">Used in: <a href="std-System.xtlm.html#s.i_f-3c"><span class="c-macro">ˢi̲f&lt;</span></a>, <a href="std-System.xtlm.html#s.u_nless-3c"><span class="c-macro">ˢu̲nless&lt;</span></a>, <a href="std-System.xtlm.html#s.i_nclude-3c"><span class="c-macro">ˢi̲nclude&lt;</span></a>, <a href="std-System.xtlm.html#s.c_fg-3c"><span class="c-macro">ˢc̲fg&lt;</span></a>, <a href="std-System.xtlm.html#s.e_rror-3c"><span class="c-macro">ˢe̲rror&lt;</span></a>, <a href="std-System.xtlm.html#s.d_bg-3c"><span class="c-macro">ˢd̲bg&lt;</span></a>, <a href="std-System.xtlm.html#s.c_heck-3c"><span class="c-macro">ˢc̲heck&lt;</span></a>, <a href="std-System.xtlm.html#s.a_ssert-3c"><span class="c-macro">ˢa̲ssert&lt;</span></a>, <a href="std-System.xtlm.html#s.t_ry-3c"><span class="c-macro">ˢt̲ry&lt;</span></a>, <a href="std-System.xtlm.html#s.c_atch-3c"><span class="c-macro">ˢc̲atch&lt;</span></a>, <a href="std-System.xtlm.html#s.f_inally-3c"><span class="c-macro">ˢf̲inally&lt;</span></a>, <a href="std-System.xtlm.html#s.r_ecover-3c"><span class="c-macro">ˢr̲ecover&lt;</span></a>, <a href="std-System.xtlm.html#h.p_ieces"><span class="c-libfunc">ʰp̲ieces</span></a></div>
 </div>
 <div class="item" id="h.w_ords">
 <h3><a href="#h.w_ords"><span class="c-libfunc">ʰw̲ords</span></a> <span class="type">: Char -&gt; Box Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L257">line 257</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L281">line 281</a></div>
 <pre class="code"><span class="c-libfunc">ʰw̲ords</span> ← <span class="c-depth0">{</span> t → <span class="c-depth1">(</span><a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> t <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot; \n\t&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#p_artition" class="c-builtin">p̲artition</a> t <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.e_ach-3c"><span class="c-macro">ˢe̲ach&lt;</span></a>, <a href="std-System.xtlm.html#s.c_atch-3c"><span class="c-macro">ˢc̲atch&lt;</span></a></div>
 </div>
 <div class="item" id="h.s_eps">
 <h3><a href="#h.s_eps"><span class="c-libfunc">ʰs̲eps</span></a> <span class="type">: Truthy a =&gt; Char -&gt; a</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L261">line 261</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L285">line 285</a></div>
 <pre class="code"><span class="c-libfunc">ʰs̲eps</span> ← <span class="c-depth0">{</span> t →
   q ← <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\</a> <span class="c-number">0</span> <a href="builtins.html#-2b" class="c-symbol">+</a> t <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;\&quot;&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#m_od" class="c-builtin">m̲od</a> <span class="c-number">2</span>
   d ← <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\</a> <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-2b" class="c-symbol">+</a> t <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot;([{&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">0</span> <a href="builtins.html#-2b" class="c-symbol">+</a> t <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot;)]}&quot;</span>
@@ -647,65 +683,65 @@ error[division-by-zero]</pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.i_f-3c"><span class="c-macro">ˢi̲f&lt;</span></a></div>
 </div>
 <div class="item" id="h.h_oles">
-<h3><a href="#h.h_oles"><span class="c-libfunc">ʰh̲oles</span></a> <span class="type">: (Num a, Truthy a) =&gt; Char -&gt; a</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L268">line 268</a></div>
+<h3><a href="#h.h_oles"><span class="c-libfunc">ʰh̲oles</span></a> <span class="type">: Char -&gt; Int</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L292">line 292</a></div>
 <pre class="code"><span class="c-libfunc">ʰh̲oles</span> ← <span class="c-depth0">{</span> t → <span class="c-depth1">(</span>t <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;$&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> t <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;w&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">0</span> <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.e_ach-3c"><span class="c-macro">ˢe̲ach&lt;</span></a>, <a href="std-System.xtlm.html#h.c_opy"><span class="c-libfunc">ʰc̲opy</span></a></div>
 </div>
 <div class="item" id="h.j_oin">
 <h3><a href="#h.j_oin"><span class="c-libfunc">ʰj̲oin</span></a> <span class="type">: Box Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L271">line 271</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L295">line 295</a></div>
 <pre class="code"><span class="c-libfunc">ʰj̲oin</span> ← <span class="c-depth0">{</span> b → <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <span class="c-quote">'</span><span class="c-depth1">{</span> x y → <a href="builtins.html#e_nclose" class="c-builtin">e̲nclose</a> <span class="c-depth2">(</span><a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> x<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> y <span class="c-depth1">}</span> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> b <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.c_atch-3c"><span class="c-macro">ˢc̲atch&lt;</span></a>, <a href="std-System.xtlm.html#h.q_uote"><span class="c-libfunc">ʰq̲uote</span></a>, <a href="std-System.xtlm.html#h.c_opy"><span class="c-libfunc">ʰc̲opy</span></a></div>
 </div>
 <div class="item" id="h.q_uote">
 <h3><a href="#h.q_uote"><span class="c-libfunc">ʰq̲uote</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L275">line 275</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L299">line 299</a></div>
 <pre class="code"><span class="c-libfunc">ʰq̲uote</span> ← <span class="c-depth0">{</span> t →
   <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> t ? <span class="c-string">&quot;\&quot;\&quot;&quot;</span>
   <span class="c-builtin">e̲</span> ← <span class="c-depth1">{</span> c → c <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;\&quot;&quot;</span> ? <span class="c-string">&quot;\\\&quot;&quot;</span>◆ c <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;\\&quot;</span> ? <span class="c-string">&quot;\\\\&quot;</span>◆ c <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;\n&quot;</span> ? <span class="c-string">&quot;\\n&quot;</span>◆ c <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;\t&quot;</span> ? <span class="c-string">&quot;\\t&quot;</span>◆ c <span class="c-depth1">}</span>
   <span class="c-string">&quot;\&quot;&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="std-System.xtlm.html#h.j_oin" class="c-libfunc">ʰj̲oin</a> <span class="c-builtin">'</span><span class="c-builtin">e̲</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> t<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;\&quot;&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="std-System.xtlm.html#s.f_ile-3c"><span class="c-macro">ˢf̲ile&lt;</span></a>, <a href="std-System.xtlm.html#s.i_nclude-3c"><span class="c-macro">ˢi̲nclude&lt;</span></a>, <a href="std-System.xtlm.html#s.d_bg-3c"><span class="c-macro">ˢd̲bg&lt;</span></a>, <a href="std-System.xtlm.html#s.a_ssert-3c"><span class="c-macro">ˢa̲ssert&lt;</span></a>, <a href="std-System.xtlm.html#s.t_odo-3c"><span class="c-macro">ˢt̲odo&lt;</span></a>, <a href="std-System.xtlm.html#h.m_atchCode"><span class="c-libfunc">ʰm̲atchCode</span></a>, <a href="std-System.xtlm.html#h.l_it"><span class="c-libfunc">ʰl̲it</span></a></div>
+<div class="uses">Used in: <a href="std-System.xtlm.html#s.f_ile-3c"><span class="c-macro">ˢf̲ile&lt;</span></a>, <a href="std-System.xtlm.html#s.i_nclude-3c"><span class="c-macro">ˢi̲nclude&lt;</span></a>, <a href="std-System.xtlm.html#s.d_bg-3c"><span class="c-macro">ˢd̲bg&lt;</span></a>, <a href="std-System.xtlm.html#s.c_heck-3c"><span class="c-macro">ˢc̲heck&lt;</span></a>, <a href="std-System.xtlm.html#s.a_ssert-3c"><span class="c-macro">ˢa̲ssert&lt;</span></a>, <a href="std-System.xtlm.html#s.t_odo-3c"><span class="c-macro">ˢt̲odo&lt;</span></a>, <a href="std-System.xtlm.html#s.u_nreachable-3c"><span class="c-macro">ˢu̲nreachable&lt;</span></a>, <a href="std-System.xtlm.html#h.m_atchCode"><span class="c-libfunc">ʰm̲atchCode</span></a>, <a href="std-System.xtlm.html#h.l_it"><span class="c-libfunc">ʰl̲it</span></a></div>
 </div>
 <div class="item" id="h.c_opy">
 <h3><a href="#h.c_opy"><span class="c-libfunc">ʰc̲opy</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L282">line 282</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L306">line 306</a></div>
 <pre class="code"><span class="c-libfunc">ʰc̲opy</span> ← <span class="c-depth0">{</span> t w →
   h ← <a href="std-System.xtlm.html#h.h_oles" class="c-libfunc">ʰh̲oles</a> t
   g ← <span class="c-number">0</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> h
-  <span class="c-builtin">p̲</span> ← <span class="c-depth1">{</span> i → <span class="c-depth2">(</span>i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> h<span class="c-depth2">)</span> ? w◆ <span class="c-depth2">(</span>i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> g<span class="c-depth2">)</span> ? <span class="c-string">&quot;&quot;</span>◆ i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> t <span class="c-depth1">}</span>
+  <span class="c-builtin">p̲</span> ← <span class="c-depth1">{</span> i → <span class="c-depth2">(</span><span class="c-number">0</span> <a href="builtins.html#-21-3d" class="c-symbol">≠</a> i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> h<span class="c-depth2">)</span> ? w◆ <span class="c-depth2">(</span><span class="c-number">0</span> <a href="builtins.html#-21-3d" class="c-symbol">≠</a> i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> g<span class="c-depth2">)</span> ? <span class="c-string">&quot;&quot;</span>◆ i <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> t <span class="c-depth1">}</span>
   <a href="std-System.xtlm.html#h.j_oin" class="c-libfunc">ʰj̲oin</a> <span class="c-builtin">'</span><span class="c-builtin">p̲</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> <a href="builtins.html#r_ange" class="c-builtin">r̲ange</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> t
 <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.e_ach-3c"><span class="c-macro">ˢe̲ach&lt;</span></a></div>
 </div>
 <div class="item" id="h.w_hy">
 <h3><a href="#h.w_hy"><span class="c-libfunc">ʰw̲hy</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L291">line 291</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L315">line 315</a></div>
 <pre class="code"><span class="c-libfunc">ʰw̲hy</span> ← <span class="c-depth0">{</span> m → <span class="c-string">&quot;@&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> m ? <span class="c-string">&quot;&quot;</span>◆ <span class="c-string">&quot; (&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> m <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span> <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="std-System.xtlm.html#s.a_ssert-3c"><span class="c-macro">ˢa̲ssert&lt;</span></a></div>
+<div class="uses">Used in: <a href="std-System.xtlm.html#s.c_heck-3c"><span class="c-macro">ˢc̲heck&lt;</span></a>, <a href="std-System.xtlm.html#s.a_ssert-3c"><span class="c-macro">ˢa̲ssert&lt;</span></a>, <a href="std-System.xtlm.html#s.u_nreachable-3c"><span class="c-macro">ˢu̲nreachable&lt;</span></a></div>
 </div>
 <div class="item" id="h.o_rEmpty">
 <h3><a href="#h.o_rEmpty"><span class="c-libfunc">ʰo̲rEmpty</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L294">line 294</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L318">line 318</a></div>
 <pre class="code"><span class="c-libfunc">ʰo̲rEmpty</span> ← <span class="c-depth0">{</span> p → <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> p ? <span class="c-string">&quot;\&quot;\&quot;&quot;</span>◆ p <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#s.f_ormat-3c"><span class="c-macro">ˢf̲ormat&lt;</span></a>, <a href="std-System.xtlm.html#s.p_anic-3c"><span class="c-macro">ˢp̲anic&lt;</span></a></div>
 </div>
 <div class="item" id="h.l_it">
 <h3><a href="#h.l_it"><span class="c-libfunc">ʰl̲it</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L297">line 297</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L321">line 321</a></div>
 <pre class="code"><span class="c-libfunc">ʰl̲it</span> ← <span class="c-depth0">{</span> t → <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> t ? <span class="c-string">&quot;&quot;</span>◆ <a href="std-System.xtlm.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> t <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#h.p_ieces"><span class="c-libfunc">ʰp̲ieces</span></a></div>
 </div>
 <div class="item" id="h.c_j">
 <h3><a href="#h.c_j"><span class="c-libfunc">ʰc̲j</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L300">line 300</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L324">line 324</a></div>
 <pre class="code"><span class="c-libfunc">ʰc̲j</span> ← <span class="c-depth0">{</span> a b → <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> a ? b◆ <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> b ? a◆ a <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; c_at &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> b <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="std-System.xtlm.html#h.p_ieces"><span class="c-libfunc">ʰp̲ieces</span></a></div>
 </div>
 <div class="item" id="h.p_ieces">
 <h3><a href="#h.p_ieces"><span class="c-libfunc">ʰp̲ieces</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L304">line 304</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="std-System.xtlm.src.html#L328">line 328</a></div>
 <pre class="code"><span class="c-libfunc">ʰp̲ieces</span> ← <span class="c-depth0">{</span> t →
   b ← t <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot;{}&quot;</span>
   <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-number">0</span> <a href="builtins.html#-2b" class="c-symbol">+</a> b ? <a href="std-System.xtlm.html#h.l_it" class="c-libfunc">ʰl̲it</a> t
