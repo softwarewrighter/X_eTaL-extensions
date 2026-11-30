@@ -846,6 +846,49 @@ cores. `ce:f_rame`, `ce:k_ind`, `ce:n_extWire`, `ce:j_oined`,
 `ce:c_ommon` and `ce:s_tage` answer the planner's questions about the
 session cell.
 
+## The 2D mode: traces on a board
+
+In the 2D mode, all of a circuit's wiring lies in one plane, like a
+board's traces. The parts stand on a bare board (`plane-board`, FR-4,
+60 by 40 by 1.6 mm, no pins) held in the vise. Each trace is rigid
+bus wire (bare AWG 22) laid flat on the board between two legs, its
+ends lapped up them and soldered. A link the plane cannot carry
+becomes an enameled jumper over the board.
+
+`circuits/blinker-2d.toml` is the 555 blinker's parts and nets with
+the board. `programs/blinker-2d.cell` builds it; `just ext cell plane`
+writes that program again with the plane builder (`src/plane.rs`, a
+few minutes):
+
+- Each part is formed (an axial's leads bent down in the rig) and its
+  legs trimmed at the cutter to about 4 mm. A long lead is cut in
+  passes, so no piece falls onto the board. Let go onto the board, a
+  part drops onto its legs and rides with the board. The chip goes
+  last, so nothing stands near the cutter's point while it cuts.
+- The router (`src/route.rs`) routes the nets on the board's top, a
+  0.025 inch grid. Each net's tree is a chain rather than a star. Each
+  link turns as little as it can, never within 2 mm of its ends, and
+  never passes another net's pin or trace, or under a chip.
+- Each routed link is laid as a trace, 0.65 mm over the board
+  (`wire S5 awg=22 span=FOOT+FOOT lap=3.2 path=X,Y,Z/...`). Its ends
+  lap up the legs at that height (`FOOT` is a point along the lead,
+  such as `D1.1.3.6`), not at the tips, because the tips rest on the
+  board.
+- A link the router cannot route, or a trace no candidate lays,
+  becomes a jumper of enameled wire high over the board. The battery
+  snap sits beside the vise, its leads jumped in over the board's
+  edge.
+
+Every block is tried on the simulator, and the first candidate it
+takes is kept, as the planner does. `plane::faults` checks the plane:
+each trace flat at its height, and no two nets' traces closer than a
+wire's width.
+
+With these parts' places, four links cross and go over as jumpers:
+the program has 7 traces and 8 jumpers. The check makes 7 of 7 nets
+with no shorts, and `power on` flashes the LED at 1.3 Hz. The live
+page's menu has it as "555 LED blinker in 2D".
+
 ## Cameras and the stereo pair
 
 `cameras.toml` places the cell's cameras: front and side, looking across

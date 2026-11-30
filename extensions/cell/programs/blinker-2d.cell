@@ -1,0 +1,521 @@
+# blinker-2d: the 555 LED blinker built in the 2D mode (decision C27),
+# written by the plane builder (src/plane.rs; just ext cell plane):
+# the bare board in the vise; each part's leads formed and trimmed at
+# the cutter to legs of about 4 mm, the part let go onto the board
+# (the chip last); the nets routed on the board's top (src/route.rs:
+# right-angle traces, none under the chip, none within a millimeter
+# of another net's); each trace bare AWG 22 laid flat between two
+# legs, its ends lapped up them and soldered; a link the plane cannot
+# carry, an enameled jumper over it; the battery snap beside the vise,
+# its leads jumped in over the board's edge.
+# 7 traces on the plane, 8 jumpers over it.
+# Not routable on this placement (jumpers): OUT U1.3-R3.1, VCC U1.8-R1.1, GND U1.1-C1.2, DIS U1.7-R2.1.
+reset circuit=blinker-2d
+tool A tweezers
+pick A B1 grasp=body
+place A B1 at=0,0,-24 rpy=0,0,0
+vise close
+release A B1
+lift A mm=60
+pick A R1 grasp=body
+lift A mm=60
+insert A on=R1.1 at=4
+form angle=90
+lift A mm=30
+insert A on=R1.2 at=4
+form angle=90
+lift A mm=60
+move A to=8,0,38.434
+move A to=8,0,8.434
+trim S4 on=R1.1 at=13
+lift A mm=40
+move A to=8,0,35.434
+move A to=8,0,5.434
+trim S4 on=R1.1 at=10
+lift A mm=40
+move A to=-8,0,38.434
+move A to=-8,0,8.434
+trim S4 on=R1.2 at=13
+lift A mm=40
+move A to=-8,0,35.434
+move A to=-8,0,5.434
+trim S4 on=R1.2 at=10
+lift A mm=40
+move A to=-16,-11,40
+move A to=-16,-11,7.88
+place A R1 at=-16,-11,-17.12 rpy=0,0,0
+release A R1
+lift A mm=60
+pick A R2 grasp=body
+lift A mm=60
+insert A on=R2.1 at=4
+form angle=90
+lift A mm=30
+insert A on=R2.2 at=4
+form angle=90
+lift A mm=60
+move A to=8,0,38.434
+move A to=8,0,8.434
+trim S4 on=R2.1 at=13
+lift A mm=40
+move A to=8,0,35.434
+move A to=8,0,5.434
+trim S4 on=R2.1 at=10
+lift A mm=40
+move A to=-8,0,38.434
+move A to=-8,0,8.434
+trim S4 on=R2.2 at=13
+lift A mm=40
+move A to=-8,0,35.434
+move A to=-8,0,5.434
+trim S4 on=R2.2 at=10
+lift A mm=40
+move A to=-16,11,40
+move A to=-16,11,7.88
+place A R2 at=-16,11,-17.12 rpy=0,0,0
+release A R2
+lift A mm=60
+pick A R3 grasp=body
+lift A mm=60
+insert A on=R3.1 at=4
+form angle=90
+lift A mm=30
+insert A on=R3.2 at=4
+form angle=90
+lift A mm=60
+move A to=8,0,38.434
+move A to=8,0,8.434
+trim S4 on=R3.1 at=13
+lift A mm=40
+move A to=8,0,35.434
+move A to=8,0,5.434
+trim S4 on=R3.1 at=10
+lift A mm=40
+move A to=-8,0,38.434
+move A to=-8,0,8.434
+trim S4 on=R3.2 at=13
+lift A mm=40
+move A to=-8,0,35.434
+move A to=-8,0,5.434
+trim S4 on=R3.2 at=10
+lift A mm=40
+move A to=16,-11,40
+move A to=16,-11,7.88
+place A R3 at=16,-11,-17.12 rpy=0,0,0
+release A R3
+lift A mm=60
+pick A C1 grasp=body
+lift A mm=60
+move A to=1,0,39.5
+move A to=1,0,9.5
+trim S4 on=C1.1 at=4
+lift A mm=40
+move A to=-1,0,39.5
+move A to=-1,0,9.5
+trim S4 on=C1.2 at=4
+lift A mm=40
+move A to=-22,0,40
+move A to=-22,0,11.95
+place A C1 at=-22,0,-13.05 rpy=0,0,0
+release A C1
+lift A mm=60
+pick A C2 grasp=body
+lift A mm=60
+move A to=2.54,0,38.046
+move A to=2.54,0,8.046
+trim S4 on=C2.1 at=6.3
+lift A mm=40
+move A to=-2.54,0,38.046
+move A to=-2.54,0,8.046
+trim S4 on=C2.2 at=6.3
+lift A mm=40
+move A to=12,11,40
+move A to=12,11,10.5
+place A C2 at=12,11,-14.5 rpy=0,0,0
+release A C2
+lift A mm=60
+pick A D1 grasp=body
+lift A mm=60
+move A to=1.27,0,46.3
+move A to=1.27,0,16.3
+trim S4 on=D1.1 at=12
+lift A mm=40
+move A to=1.27,0,38.3
+move A to=1.27,0,8.3
+trim S4 on=D1.1 at=4
+lift A mm=40
+move A to=-1.27,0,44.3
+move A to=-1.27,0,14.3
+trim S4 on=D1.2 at=10
+lift A mm=40
+move A to=-1.27,0,38.3
+move A to=-1.27,0,8.3
+trim S4 on=D1.2 at=4
+lift A mm=40
+move A to=23,2,40
+move A to=23,2,10.75
+place A D1 at=23,2,-14.25 rpy=0,0,90
+release A D1
+lift A mm=60
+pick A U1 grasp=ends
+lift A mm=60
+move A to=0,0,40
+move A to=0,0,7.5
+place A U1 at=0,0,-17.5 rpy=0,0,90
+release A U1
+lift A mm=60
+wire S5 awg=22 span=U1.6.4.77+U1.2.4.77 lap=3.2 path=-6.14,1.27,-22.55/-6.14,6.4,-22.55/6.56,6.4,-22.55/6.56,-1.27,-22.55 enamel=no
+pick A W1 grasp=middle
+cut S5
+lift A mm=60
+lay A W1
+release A W1
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.6+W1.1 at=S1
+touch S1 at=U1.6+W1.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.6+W1.1 below=100
+inspect U1.6+W1.1
+present U1.2+W1.2 at=S1
+touch S1 at=U1.2+W1.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.2+W1.2 below=100
+inspect U1.2+W1.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=22 span=R3.2.9.65+D1.1.3.6 lap=3.2 path=24,-1.855,-22.55/23,-1.855,-22.55 enamel=no
+pick A W2 grasp=middle
+cut S5
+lift A mm=60
+lay A W2
+release A W2
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R3.2+W2.1 at=S1
+touch S1 at=R3.2+W2.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R3.2+W2.1 below=100
+inspect R3.2+W2.1
+present D1.1+W2.2 at=S1
+touch S1 at=D1.1+W2.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=D1.1+W2.2 below=100
+inspect D1.1+W2.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=22 span=U1.7.4.77+R1.2.9.65 lap=3.2 path=-8,-1.27,-22.55 enamel=no
+pick A W3 grasp=middle
+cut S5
+lift A mm=60
+lay A W3
+release A W3
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.7+W3.1 at=S1
+touch S1 at=U1.7+W3.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.7+W3.1 below=100
+inspect U1.7+W3.1
+present R1.2+W3.2 at=S1
+touch S1 at=R1.2+W3.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R1.2+W3.2 below=100
+inspect R1.2+W3.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=22 span=U1.6.4.77+R2.2.9.65 lap=3.2 path=-3.81,0.05,-22.55/-8,0.05,-22.55 enamel=no
+pick A W4 grasp=middle
+cut S5
+lift A mm=60
+lay A W4
+release A W4
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.6+W4.1 at=S1
+touch S1 at=U1.6+W4.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.6+W4.1 below=100
+inspect U1.6+W4.1
+present R2.2+W4.2 at=S1
+touch S1 at=R2.2+W4.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R2.2+W4.2 below=100
+inspect R2.2+W4.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=22 span=U1.8.4.77+U1.4.4.77 lap=3.2 path=-3.81,-6.935,-22.55/2.75,-6.935,-22.55/2.75,3.81,-22.55 enamel=no
+pick A W5 grasp=middle
+cut S5
+lift A mm=60
+lay A W5
+release A W5
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.8+W5.1 at=S1
+touch S1 at=U1.8+W5.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.8+W5.1 below=100
+inspect U1.8+W5.1
+present U1.4+W5.2 at=S1
+touch S1 at=U1.4+W5.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.4+W5.2 below=100
+inspect U1.4+W5.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=22 span=C2.2.5.85+D1.2.3.6 lap=3.2 path=14.54,3.27,-22.55 enamel=no
+pick A W6 grasp=middle
+cut S5
+lift A mm=60
+lay A W6
+release A W6
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present C2.2+W6.1 at=S1
+touch S1 at=C2.2+W6.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=C2.2+W6.1 below=100
+inspect C2.2+W6.1
+present D1.2+W6.2 at=S1
+touch S1 at=D1.2+W6.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=D1.2+W6.2 below=100
+inspect D1.2+W6.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=U1.5.4.77+C2.1.5.85 lap=3.2 via=2.825,7.405,-11.2 enamel=yes
+pick A W7 grasp=middle
+cut S5
+lift A mm=60
+lay A W7
+release A W7
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.5+W7.1 at=S1
+touch S1 at=U1.5+W7.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.5+W7.1 below=100
+inspect U1.5+W7.1
+present C2.1+W7.2 at=S1
+touch S1 at=C2.1+W7.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=C2.1+W7.2 below=100
+inspect C2.1+W7.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=U1.1.4.77+C2.2.5.85 lap=3.2 via=9.175,3.595,-11.2 enamel=yes
+pick A W8 grasp=middle
+cut S5
+lift A mm=60
+lay A W8
+release A W8
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.1+W8.1 at=S1
+touch S1 at=U1.1+W8.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.1+W8.1 below=100
+inspect U1.1+W8.1
+present C2.2+W8.2 at=S1
+touch S1 at=C2.2+W8.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=C2.2+W8.2 below=100
+inspect C2.2+W8.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=22 span=R2.2.9.65+C1.1.3.6 lap=3.2 path=-22.65,11,-22.55/-22.65,2.59,-22.55/-23,2.59,-22.55 enamel=no
+pick A W9 grasp=middle
+cut S5
+lift A mm=60
+lay A W9
+release A W9
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present R2.2+W9.1 at=S1
+touch S1 at=R2.2+W9.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R2.2+W9.1 below=100
+inspect R2.2+W9.1
+present C1.1+W9.2 at=S1
+touch S1 at=C1.1+W9.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=C1.1+W9.2 below=100
+inspect C1.1+W9.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=U1.3.4.77+R3.1.9.65 lap=3.2 via=5.905,-4.865,-11.2 enamel=yes
+pick A W10 grasp=middle
+cut S5
+lift A mm=60
+lay A W10
+release A W10
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.3+W10.1 at=S1
+touch S1 at=U1.3+W10.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.3+W10.1 below=100
+inspect U1.3+W10.1
+present R3.1+W10.2 at=S1
+touch S1 at=R3.1+W10.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R3.1+W10.2 below=100
+inspect R3.1+W10.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=U1.8.4.77+R1.1.9.65 lap=3.2 via=-13.905,-7.405,-11.2 enamel=yes
+pick A W11 grasp=middle
+cut S5
+lift A mm=60
+lay A W11
+release A W11
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.8+W11.1 at=S1
+touch S1 at=U1.8+W11.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.8+W11.1 below=100
+inspect U1.8+W11.1
+present R1.1+W11.2 at=S1
+touch S1 at=R1.1+W11.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R1.1+W11.2 below=100
+inspect R1.1+W11.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=U1.1.4.77+C1.2.3.6 lap=3.2 via=-8.595,-1.905,-11.2 enamel=yes
+pick A W12 grasp=middle
+cut S5
+lift A mm=60
+lay A W12
+release A W12
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.1+W12.1 at=S1
+touch S1 at=U1.1+W12.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.1+W12.1 below=100
+inspect U1.1+W12.1
+present C1.2+W12.2 at=S1
+touch S1 at=C1.2+W12.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=C1.2+W12.2 below=100
+inspect C1.2+W12.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=U1.7.4.77+R2.1.9.65 lap=3.2 via=-13.905,4.865,-11.2 enamel=yes
+pick A W13 grasp=middle
+cut S5
+lift A mm=60
+lay A W13
+release A W13
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present U1.7+W13.1 at=S1
+touch S1 at=U1.7+W13.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.7+W13.1 below=100
+inspect U1.7+W13.1
+present R2.1+W13.2 at=S1
+touch S1 at=R2.1+W13.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=R2.1+W13.2 below=100
+inspect R2.1+W13.2
+stage tilt=0 at=0,0,0
+stage to=0
+pick A BT1 grasp=body
+lift A mm=60
+move A to=0,-50,20
+place A BT1 at=0,-50,-56.4 rpy=0,0,180
+release A BT1
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+wire S5 awg=30 span=BT1.1.tip+U1.8.4.77 lap=3.2 path=4,-21.5,-3.2/-3.81,-6.81,-3.2/-3.81,-6.81,-21.55 enamel=yes
+pick A W14 grasp=middle
+cut S5
+lift A mm=60
+lay A W14
+release A W14
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present BT1.1+W14.1 at=S1
+touch S1 at=BT1.1+W14.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=BT1.1+W14.1 below=100
+inspect BT1.1+W14.1
+present U1.8+W14.2 at=S1
+touch S1 at=U1.8+W14.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=U1.8+W14.2 below=100
+inspect U1.8+W14.2
+stage tilt=0 at=0,0,0
+stage to=0
+wire S5 awg=30 span=BT1.2.tip+C1.2.3.6 lap=3.2 path=-4,-21.5,-3.2/-21,-3,-3.2/-21,-3,-21.55 enamel=yes
+pick A W15 grasp=middle
+cut S5
+lift A mm=60
+lay A W15
+release A W15
+lift A mm=60
+move A to=0,60,60
+joints A 0 0 0 0 90 0
+present BT1.2+W15.1 at=S1
+touch S1 at=BT1.2+W15.1 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=BT1.2+W15.1 below=100
+inspect BT1.2+W15.1
+present C1.2+W15.2 at=S1
+touch S1 at=C1.2+W15.2 dwell=1.5 temp=400
+feed S1 mm=2 rate=1
+back S1
+wait until=C1.2+W15.2 below=100
+inspect C1.2+W15.2
+stage tilt=0 at=0,0,0
+stage to=0
+inspect shorts
+check

@@ -68,6 +68,10 @@ preview name:
 plan name out="":
     {{root}}/scripts/cell-plan.sh "$1" $2
 
+# The 2D blinker built by the plane builder (src/plane.rs), in release: programs/blinker-2d.cell (a few minutes)
+plane:
+    cd rust && cargo test --release -p xetal-ext-cell --test plane_build -- --ignored --nocapture
+
 # A render bundle of programs/NAME.cell (decision C11): work/cell/bundles/NAME/ and NAME.zip, needing only Blender on a render node
 bundle name samples="64":
     {{root}}/scripts/cell-bundle.sh "$1" "$2"

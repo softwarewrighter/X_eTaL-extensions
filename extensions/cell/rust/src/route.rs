@@ -5,7 +5,8 @@
 //! angles, as a board's do -- through cells no other net has: a pin's
 //! spot is its net's; a trace laid, with a margin about it, is closed to
 //! the others (and to later links of its own net, but at their ends: two
-//! wires on one spot would not lie in the plane). A link with no way
+//! wires on one spot would not lie in the plane). A net's tree is a chain
+//! more than a star: a pin's links cost more the more it has. A link with no way
 //! through is said, to be made otherwise (a jumper over the plane).
 
 use std::collections::BinaryHeap;
@@ -48,12 +49,42 @@ pub struct Rules {
     pub margin: f64,
 }
 
+/// An area no trace may cross (under a chip's body, where nothing could
+/// lay one): a rectangle, its middle, the unit direction of its first
+/// side, and half its sides along that and across.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Keepout {
+    /// Its middle, x and y.
+    pub c: [f64; 2],
+    /// The unit direction of its first side.
+    pub u: [f64; 2],
+    /// Half its sides: along `u`, across.
+    pub half: [f64; 2],
+}
+
+impl Keepout {
+    /// Whether a point is inside.
+    #[must_use]
+    pub fn has(&self, p: [f64; 2]) -> bool {
+        let d = [p[0] - self.c[0], p[1] - self.c[1]];
+        let a = d[0] * self.u[0] + d[1] * self.u[1];
+        let b = -d[0] * self.u[1] + d[1] * self.u[0];
+        a.abs() <= self.half[0] && b.abs() <= self.half[1]
+    }
+}
+
 /// For bus wire of about AWG 22 (0.64 mm) on a 0.025 inch grid.
 pub const RULES: Rules = Rules {
     pitch: 0.635,
     pin: 1.0,
     margin: 1.0,
 };
+
+/// What a pin's link costs more for each link it has, mm.
+pub const CROWD: f64 = 12.0;
+
+/// How near a link's end a turn costs much more, mm.
+pub const NEAR: f64 = 2.0;
 
 const FREE: i32 = -1;
 const CLOSED: i32 = -2;
@@ -106,8 +137,9 @@ impl Grid {
 }
 
 /// The cheapest way from `a` to `b` through cells `net` may use (free,
-/// or its own pin spots): a step costs 2, a turn 3 more. The cells in
-/// order, or none.
+/// or its own pin spots): a step costs 2, a turn 3 more -- 60 more within
+/// `NEAR` mm of either end (a wire's end rises along its leg there and
+/// needs a straight run to bend from). The cells in order, or none.
 fn shortest(
     g: &Grid,
     net: i32,
@@ -155,7 +187,20 @@ fn shortest(
             if !(o == FREE || o == net) {
                 continue;
             }
-            let c = cost + 2 + if d != 4 && d != k { 3 } else { 0 };
+            let turn = if d != 4 && d != k {
+                #[allow(clippy::cast_precision_loss)]
+                let off = |e: (usize, usize)| {
+                    (e.0 as f64 - i as f64).hypot(e.1 as f64 - j as f64) * g.pitch
+                };
+                if off(a) < NEAR || off(b) < NEAR {
+                    63
+                } else {
+                    3
+                }
+            } else {
+                0
+            };
+            let c = cost + 2 + turn;
             if c < best[idx(n, k)] {
                 best[idx(n, k)] = c;
                 from[idx(n, k)] = idx((i, j), d);
@@ -185,6 +230,18 @@ fn corners(g: &Grid, cells: &[(usize, usize)]) -> Vec<[f64; 2]> {
 /// top, `bounds` (x0, y0, x1, y1).
 #[must_use]
 pub fn route(bounds: [f64; 4], nets: &[(String, Vec<PinAt>)], rules: Rules) -> Routed {
+    route_around(bounds, nets, &[], rules)
+}
+
+/// `route`, no trace crossing the keepouts (a pin's spot inside one is
+/// still its net's).
+#[must_use]
+pub fn route_around(
+    bounds: [f64; 4],
+    nets: &[(String, Vec<PinAt>)],
+    keepouts: &[Keepout],
+    rules: Rules,
+) -> Routed {
     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
     let w = ((bounds[2] - bounds[0]) / rules.pitch).floor() as usize + 1;
     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
@@ -197,15 +254,31 @@ pub fn route(bounds: [f64; 4], nets: &[(String, Vec<PinAt>)], rules: Rules) -> R
         h,
         owner: vec![FREE; w * h],
     };
+    for j in 0..h {
+        for i in 0..w {
+            let p = g.at(i, j);
+            if keepouts.iter().any(|k| k.has(p)) {
+                g.owner[j * w + i] = CLOSED;
+            }
+        }
+    }
     // every pin's spot, its net's (where two nets' spots meet, closed)
     for (n, (_, pins)) in nets.iter().enumerate() {
         for (_, p) in pins {
             if let Some(c) = g.cell(*p) {
                 for (a, b) in g.about(c, rules.pin) {
-                    let o = &mut g.owner[b * w + a];
                     #[allow(clippy::cast_possible_truncation, clippy::cast_possible_wrap)]
                     let me = n as i32;
-                    *o = if *o == FREE || *o == me { me } else { CLOSED };
+                    // a keepout yields to a pin's spot; two nets' spots
+                    // meeting close it
+                    let at = g.at(a, b);
+                    let theirs = nets.iter().enumerate().any(|(m, (_, ps))| {
+                        m != n
+                            && ps
+                                .iter()
+                                .any(|(_, q)| (q[0] - at[0]).hypot(q[1] - at[1]) <= rules.pin)
+                    });
+                    g.owner[b * w + a] = if theirs { CLOSED } else { me };
                 }
             }
         }
@@ -222,18 +295,24 @@ pub fn route(bounds: [f64; 4], nets: &[(String, Vec<PinAt>)], rules: Rules) -> R
             continue;
         }
         inside[0] = true;
+        // a pin that has a link already costs more (`CROWD` mm a link):
+        // its leg has room for a lap or two, not a star of them -- a chain
+        let mut degree = vec![0u8; pins.len()];
         for _ in 1..pins.len() {
             let mut pick = None;
             for a in (0..pins.len()).filter(|a| inside[*a]) {
                 for b in (0..pins.len()).filter(|b| !inside[*b]) {
-                    if pick.is_none_or(|(x, _, _)| d(a, b) < x) {
-                        pick = Some((d(a, b), a, b));
+                    let x = d(a, b) + CROWD * f64::from(degree[a]);
+                    if pick.is_none_or(|(y, _, _)| x < y) {
+                        pick = Some((x, a, b));
                     }
                 }
             }
-            if let Some((x, a, b)) = pick {
+            if let Some((_, a, b)) = pick {
                 inside[b] = true;
-                links.push((x, n, a, b));
+                degree[a] += 1;
+                degree[b] += 1;
+                links.push((d(a, b), n, a, b));
             }
         }
     }
@@ -273,11 +352,30 @@ pub fn route(bounds: [f64; 4], nets: &[(String, Vec<PinAt>)], rules: Rules) -> R
                 g.owner[j * w + i] = CLOSED;
             }
         }
+        // the first and last runs true to their pins (the grid is a
+        // little off them): the corner next to each end on its line
+        let mut cs = corners(&g, &path);
+        if let (Some(first), Some(last)) = (path.get(1), path.get(path.len().wrapping_sub(2))) {
+            let along_x = |p: (usize, usize), q: (usize, usize)| p.1 == q.1;
+            if !cs.is_empty() {
+                let n = cs.len();
+                if along_x(path[0], *first) {
+                    cs[0][1] = pins[a].1[1];
+                } else {
+                    cs[0][0] = pins[a].1[0];
+                }
+                if along_x(*last, path[path.len() - 1]) {
+                    cs[n - 1][1] = pins[b].1[1];
+                } else {
+                    cs[n - 1][0] = pins[b].1[0];
+                }
+            }
+        }
         out.links.push(Link {
             net: name.clone(),
             from: pins[a].0.clone(),
             to: pins[b].0.clone(),
-            corners: corners(&g, &path),
+            corners: cs,
         });
     }
     out

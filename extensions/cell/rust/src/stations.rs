@@ -1074,17 +1074,9 @@ impl World {
                     .take(2)
                     .collect::<Vec<_>>()
                     .join(".");
-                let (pid, pn) = pin
-                    .split_once('.')
-                    .ok_or_else(|| Halt::Refused(format!("{pin} is not a pin")))?;
-                let part = self
-                    .part(pid)
-                    .ok_or_else(|| Halt::Refused(format!("no part {pid}")))?;
-                let kind = part.kind_of().map_err(Halt::Refused)?;
-                let p = kind
-                    .pin(pn)
-                    .ok_or_else(|| Halt::Refused(format!("{pid} has no pin {pn}")))?;
-                let line = crate::solder::lead_in(&part.pose(), &p.lead);
+                // the lead as it is now: formed in the rig, trimmed
+                let (k, _, lead, lead_d) = self.bender_lead(&pin)?;
+                let line = crate::solder::lead_in(&self.parts[k].pose(), &lead);
                 let tip = self.frame(pin_frame).map_err(Halt::Refused)?.p;
                 // the straight run the frame is on: the last for its tip, or
                 // the one through a point along the lead (R4.1.3)
@@ -1105,7 +1097,7 @@ impl World {
                 let out = kin::sub(next, tip);
                 let side = kin::sub(out, kin::scale(t, kin::dot(out, t)));
                 let side = kin::scale(side, 1.0 / kin::norm(side).max(1e-12));
-                let corner = kin::add(tip, kin::scale(side, (wd + p.diameter) / 2.0));
+                let corner = kin::add(tip, kin::scale(side, (wd + lead_d) / 2.0));
                 // along that run toward the body (short of the bend before
                 // it), or toward the tip where the body side is too short
                 let back = kin::norm(kin::sub(tip, line[on]));

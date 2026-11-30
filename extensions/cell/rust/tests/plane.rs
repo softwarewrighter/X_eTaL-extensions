@@ -87,3 +87,53 @@ fn a_trace_under_the_chip_is_lapped_at_both_ends() {
     // let go, the trace rests on the board: the vise holds it
     assert_eq!(w.part("W1").unwrap().holder.as_deref(), Some("vise"));
 }
+
+#[test]
+fn the_plane_checks_find_a_crossing_and_a_trace_off_the_plane() {
+    use xetal_ext_cell::plane::{OVER, faults};
+    let mut w = World::default();
+    run(&mut w, BOARD_AND_CHIP);
+    let z = -23.2 + OVER;
+    // THR from pin 2 to 6 and VCC from 8 to 4: the chip's diagonals, both
+    // through its middle; the second's corner 2 mm up
+    let prog = format!(
+        "wire S5 awg=22 span=U1.2.tip+U1.6.tip lap=3.2 path=0,0,{z}\nwire S5 awg=22 span=U1.8.tip+U1.4.tip lap=3.2 path=0.1,0,{}",
+        z + 2.0
+    );
+    let f = faults(&w, &prog, "B1").unwrap();
+    assert!(
+        f.iter().any(|x| x.contains("W2 (VCC) is not flat")),
+        "{f:?}"
+    );
+    assert!(
+        f.iter()
+            .any(|x| x.contains("W1 (THR) and W2 (VCC) come 0 mm apart")),
+        "{f:?}"
+    );
+    // one alone is sound
+    let one = format!("wire S5 awg=22 span=U1.2.tip+U1.6.tip lap=3.2 path=0,0,{z}");
+    assert!(faults(&w, &one, "B1").unwrap().is_empty());
+}
+
+#[test]
+fn the_blinker_built_in_2d_is_flat_and_flashes() {
+    // programs/blinker-2d.cell, written by the plane builder
+    let prog = include_str!("../../programs/blinker-2d.cell");
+    let mut w = World::default();
+    let out = run(&mut w, prog);
+    assert_eq!(
+        out.last().unwrap().events,
+        ["check: 7 of 7 nets made, nothing damaged: the work matches its netlist"]
+    );
+    let f = xetal_ext_cell::plane::faults(&w, prog, "B1").unwrap();
+    assert!(f.is_empty(), "{f:?}");
+    // its traces on the plane (seven of its fifteen wires, on this placement)
+    let traces = prog
+        .lines()
+        .filter(|l| l.starts_with("wire ") && l.contains("enamel=no"))
+        .count();
+    assert!(traces >= 7, "{traces} traces");
+    let power = run(&mut w, "power on s=4");
+    let said = power[0].events.join("; ");
+    assert!(said.contains("D1 flashes at 1."), "{said}");
+}
