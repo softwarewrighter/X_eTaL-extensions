@@ -3,12 +3,13 @@
 # picture (width and height, pixels) and its sensor's noise (pixels, one
 # standard deviation). A stereo pair is two lenses side by side a
 # baseline apart, both looking the same way (from center toward at). The
-# cell's frame, mm, Z up; the vise's work is about 0,0,-20. The
+# cell's frame, mm, Z up; the vise's work is about 0,0,-20 (front and
+# side look across it, under the microscope's head). The
 # microscope is a camera too, where it points now. Illustrative values.
 
 [[camera]]
 name = "front"
-eye = [0.0, -420.0, 120.0]
+eye = [0.0, -300.0, 0.0]
 at = [0.0, 0.0, -20.0]
 fov = 40.0
 width = 1280
@@ -17,7 +18,7 @@ noise = 0.3
 
 [[camera]]
 name = "side"
-eye = [420.0, 0.0, 120.0]
+eye = [300.0, 0.0, 0.0]
 at = [0.0, 0.0, -20.0]
 fov = 40.0
 width = 1280

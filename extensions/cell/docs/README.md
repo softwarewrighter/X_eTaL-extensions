@@ -846,6 +846,34 @@ cores. `ce:f_rame`, `ce:k_ind`, `ce:n_extWire`, `ce:j_oined`,
 `ce:c_ommon` and `ce:s_tage` answer the planner's questions about the
 session cell.
 
+## Cameras and the stereo pair
+
+`cameras.toml` places the cell's cameras: front and side, looking across
+the work under the microscope's head, one from the top and one close on
+the vise, each a pinhole (its lens, what it looks at, its field, its
+picture and its sensor's noise); the microscope is a camera too, where
+it points. A camera says where a point falls in its picture and what
+hides it (a line of sight through the cell's solids). The stereo pair
+is two lenses 40 mm apart looking the same way:
+
+```
+measure U1.3.tip U1.5.tip mode=oracle
+# U1.3.tip to U1.5.tip by stereo: x 0.00 +- 0.21, y 5.08 +- 0.43, z ... mm (true: ...)
+```
+
+Each point is found in both pictures, its pixels rounded and a sensor's
+noise added, and triangulated back into the cell; the gap is given along
+x, y and z with what the geometry lets it be wrong by -- half a pixel and
+two standard deviations of noise, z/f of that across and z squared over
+f times the baseline in depth, so a point twice as far measures depth
+four times worse and a baseline twice as long twice as well. A point out
+of a lens's picture, or hidden from it, is refused, saying by what.
+Over MCP, `cell_cameras` lists the cameras and `cell_look CAMERA` gives
+the pins it sees, each one's pixel and what hides it. On the live page,
+the menu beside the playback looks through any camera, or shows the
+stereo pair's two pictures side by side (`lens=c:front` or
+`lens=s:stereo` in the address).
+
 ## The bench: powering and measuring the work
 
 The circuit as built can be powered and measured, in progress or done.

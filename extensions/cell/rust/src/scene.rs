@@ -24,6 +24,8 @@
 //! attach('U1', 'A', t0, t1)          (an arm's hold; 'stage': the vise's)
 //! place('U1', t, nums('x y z r p y', 6)[0])   (where a fall ended)
 //! heat('U1', nums('t body pin1 pin2 ...', k))  (C, while warm)
+//! camera('front', nums('x y z', 3)[0], nums('x y z', 3)[0], fov)  a camera: its lens, what it looks at
+//! stereo('stereo', left eye, right eye, at, fov)  a stereo pair's lenses (looking the same way)
 //! glow('D1', t0, dt, nums('b b ...', n)[0])  an LED's brightness, 0 to 1, over a run
 //! trace(1, 'T1.3', t0, dt, nums('v v ...', n)[0])  a scope channel's volts over a run
 //! joint('U1.3+R1.1', 'U1', nums('x y z', 3)[0], nums('t temp mm3 ...', 3), 'good', t_froze, lap)
@@ -193,6 +195,31 @@ pub fn calls(name: &str, w: &World) -> Result<String, String> {
     }
     for p in w.tools.iter().chain(&w.parts) {
         thing(&mut out, p);
+    }
+    // the cameras (decision C25), for a player to look through
+    if let Ok((cams, pairs)) = crate::cameras::data() {
+        for c in &cams {
+            let _ = writeln!(
+                out,
+                "camera({}, {}, {}, {})",
+                quote(&c.name),
+                row(&c.eye),
+                row(&c.at),
+                num(c.fov)
+            );
+        }
+        for p in &pairs {
+            let (l, r) = crate::cameras::lenses(p);
+            let _ = writeln!(
+                out,
+                "stereo({}, {}, {}, {}, {})",
+                quote(&p.name),
+                row(&l.eye),
+                row(&r.eye),
+                row(&p.at),
+                num(p.fov)
+            );
+        }
     }
     // a run of the circuit as built (decision C26): each LED's brightness
     // (every 5 ms) and each scope channel's trace (every 2 ms)

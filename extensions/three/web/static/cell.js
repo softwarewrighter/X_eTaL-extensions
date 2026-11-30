@@ -104,7 +104,7 @@ export function cellPlayer(host, calls, options = {}) {
   scene.add(root);
   const folder = options.models || './models/';
   const s = {
-    name: 'cell', w: 1280, h: 720, glows: [], traces: [], fixtures: [], rigs: [], tracks: {}, parts: [], stations: [], leads: [], scope: [], snaps: [], feeding: [], feeders: {}, marks: {}, sleeves: [], bender: [], benderShape: null, attaches: [], places: [], heats: [], joints: [], ghosts: [], steps: [], expects: [],
+    name: 'cell', w: 1280, h: 720, cams: [], stereos: [], glows: [], traces: [], fixtures: [], rigs: [], tracks: {}, parts: [], stations: [], leads: [], scope: [], snaps: [], feeding: [], feeders: {}, marks: {}, sleeves: [], bender: [], benderShape: null, attaches: [], places: [], heats: [], joints: [], ghosts: [], steps: [], expects: [],
   };
   const api = {
     nums,
@@ -117,6 +117,8 @@ export function cellPlayer(host, calls, options = {}) {
     place(id, t, pose) { s.places.push({ id, t, pose }); },
     heat(id, rows) { s.heats.push({ id, rows }); },
     glow(id, t0, dt, v) { s.glows.push({ id, t0, dt, v }); },
+    camera(name, eye, at, fov) { s.cams.push({ name, eye, at, fov }); },
+    stereo(name, left, right, at, fov) { s.stereos.push({ name, left, right, at, fov }); },
     trace(ch, pin, t0, dt, v) { s.traces.push({ ch, pin, t0, dt, v }); },
     joint(name, part, xyz, rows, result, t, lap) { s.joints.push({ name, part, xyz, rows, result, t, lap }); },
     ghost(id, kind, pose) { s.ghosts.push({ id, kind, pose }); },
@@ -891,7 +893,48 @@ export function cellPlayer(host, calls, options = {}) {
     ui.show();
     draw();
   };
+  // a camera of the cell's (decision C25) looked through: its lens and
+  // what it looks at, in the cell's frame, its field across (degrees)
+  let through = null;
+  const lensCam = new THREE.PerspectiveCamera(40, 16 / 9, 2, 10000);
+  const aim = (cam, eye, at, fov, aspect) => {
+    root.updateMatrixWorld(true);
+    cam.position.copy(root.localToWorld(new THREE.Vector3(...eye)));
+    cam.up.set(0, 1, 0);
+    cam.lookAt(root.localToWorld(new THREE.Vector3(...at)));
+    cam.aspect = aspect;
+    cam.fov = 2 * Math.atan(Math.tan((fov * D) / 2) / aspect) / D;
+    cam.updateProjectionMatrix();
+  };
+  const drawThrough = () => {
+    const W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight;
+    renderer.setScissorTest(true);
+    if (through.left) {
+      // a stereo pair: each lens's picture, side by side, both looking the
+      // same way (at the target shifted as its lens is)
+      const mid = through.left.map((v, k) => (v + through.right[k]) / 2);
+      for (const [eye, x] of [[through.left, 0], [through.right, W / 2]]) {
+        const at = through.at.map((v, k) => v + eye[k] - mid[k]);
+        aim(lensCam, eye, at, through.fov, W / 2 / H);
+        renderer.setViewport(x, 0, W / 2, H);
+        renderer.setScissor(x, 0, W / 2, H);
+        renderer.render(scene, lensCam);
+      }
+    } else {
+      aim(lensCam, through.eye, through.at, through.fov, W / H);
+      renderer.setViewport(0, 0, W, H);
+      renderer.setScissor(0, 0, W, H);
+      renderer.render(scene, lensCam);
+    }
+    renderer.setScissorTest(false);
+    renderer.setViewport(0, 0, W, H);
+  };
   const draw = () => {
+    if (through) {
+      scopeFrame.style.display = 'none';
+      drawThrough();
+      return;
+    }
     if (slow) {
       // one picture, the cell's; the microscope's needs WebGL's viewports
       scopeFrame.style.display = 'none';
@@ -1121,7 +1164,27 @@ export function cellPlayer(host, calls, options = {}) {
     const ghosts = document.createElement('label');
     ghosts.innerHTML = '<input type="checkbox" checked> ghosts';
     for (const b of [play, back, ahead, zoom]) b.style.cssText = 'font:inherit;padding:3px 12px;border-radius:6px;border:1px solid #56607a;background:#1a1f2e;color:#e8eaf0;cursor:pointer';
-    box.append(play, back, ahead, time, bar, rate, zoom, ghosts);
+    // the view: free (the mouse moves it), or through one of the cell's
+    // cameras, or the stereo pair's two pictures side by side
+    const lens = document.createElement('select');
+    lens.title = 'look through one of the cell\'s cameras';
+    lens.style.cssText = 'font:inherit;padding:2px 4px;border-radius:6px;border:1px solid #56607a;background:#1a1f2e;color:#e8eaf0';
+    lens.add(new Option('free view', ''));
+    for (const c of s.cams) lens.add(new Option(`camera: ${c.name}`, `c:${c.name}`));
+    for (const p of s.stereos) lens.add(new Option(`stereo: ${p.name}`, `s:${p.name}`));
+    lens.addEventListener('change', () => {
+      const v = lens.value;
+      through = v.startsWith('c:') ? s.cams.find((c) => c.name === v.slice(2))
+        : v.startsWith('s:') ? s.stereos.find((p) => p.name === v.slice(2)) : null;
+      draw();
+    });
+    box.append(play, back, ahead, time, bar, rate, zoom, lens, ghosts);
+    // ?lens=c:front or s:stereo: looking through it from the start
+    const asked = new URLSearchParams(location.search).get('lens');
+    if (asked && [...lens.options].some((o) => o.value === asked)) {
+      lens.value = asked;
+      lens.dispatchEvent(new Event('change'));
+    }
     const list = document.createElement('ol');
     list.id = 'cellsteps';
     // room on the left for the longest step number ("644.")
