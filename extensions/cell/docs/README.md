@@ -858,7 +858,8 @@ is two lenses 40 mm apart looking the same way:
 
 ```
 measure U1.3.tip U1.5.tip mode=oracle
-# U1.3.tip to U1.5.tip by stereo: x 0.00 +- 0.21, y 5.08 +- 0.43, z ... mm (true: ...)
+# U1.3.tip to U1.5.tip by stereo: x 7.62 +- 0.13, y 1.33 +- 0.67, z 2.16 +- 0.42 mm
+#   (true: x 7.62, y 1.27, z 2.20)   (programs/lap.cell's chip, legs up)
 ```
 
 Each point is found in both pictures, its pixels rounded and a sensor's
