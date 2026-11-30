@@ -25,6 +25,7 @@ pub mod parts;
 pub mod pincers;
 pub mod power;
 pub mod rig;
+pub mod route;
 pub mod scene;
 pub mod scope;
 pub mod search;

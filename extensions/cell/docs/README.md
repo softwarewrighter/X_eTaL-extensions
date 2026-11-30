@@ -1576,7 +1576,7 @@ Units are in the placeholders: `MM`, `DEG`, `S`, `C`, `J`;
 | `desolder ARM\|STATION at=JOINT` | iron | rework: braid wicks the solder off a joint a station's iron has molten; the joint is gone, its leads free |
 | `feed ARM\|STATION mm=MM [rate=MM/S]` | solder | feed solder wire into the joint the iron is on |
 | `weld ARM\|STATION at=JOINT energy=J [risky=refuse\|allow]` | welder | spot weld a lap of two leads by a capacitor discharge |
-| `wire STATION awg=N [mm=MM] [via=X,Y,Z] [via2=X,Y,Z] [wrap=TURNS] [lap=MM] [span=FRAME+FRAME] [enamel=no\|yes] [metal=copper\|steel] [support=no\|yes]` | wire | the wire feeder station feeds bare or enameled wire from its spool out of its nozzle |
+| `wire STATION awg=N [mm=MM] [via=X,Y,Z] [via2=X,Y,Z] [path=X,Y,Z/X,Y,Z/...] [wrap=TURNS] [lap=MM] [span=FRAME+FRAME] [enamel=no\|yes] [metal=copper\|steel] [support=no\|yes]` | wire | the wire feeder station feeds bare or enameled wire from its spool out of its nozzle |
 | `cut STATION` | wire | the wire feeder cuts its wire at the nozzle: what holds the free end keeps it |
 | `stage [turn=DEG] [to=DEG] [tilt=DEG] [at=X,Y,Z]` | stage | move the positioner: turn the stage by an angle, tilt it, move it |
 | `present FRAME\|JOINT at=STATION [and=STATION] [turn=DEG] [tilt=DEG]` | stage | move the positioner so a pin's frame or a joint is at a tool station's point |

@@ -289,13 +289,14 @@ pub fn nets(name: &str) -> Result<Vec<Net>, String> {
     Ok(f.net)
 }
 
-const CIRCUITS: [(&str, &str); 8] = [
+const CIRCUITS: [(&str, &str); 9] = [
     ("demo", include_str!("../../circuits/demo.toml")),
     ("weld", include_str!("../../circuits/weld.toml")),
     ("tester", include_str!("../../circuits/tester.toml")),
     ("tester-b", include_str!("../../circuits/tester-b.toml")),
     ("plan", include_str!("../../circuits/plan.toml")),
     ("blinker", include_str!("../../circuits/blinker.toml")),
+    ("blinker-2d", include_str!("../../circuits/blinker-2d.toml")),
     ("lap", include_str!("../../circuits/lap.toml")),
     (
         "multivibrator",

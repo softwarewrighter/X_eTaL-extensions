@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-30
 
+- 11:08 `ext` cell, the 2D mode's footing (C27): parts/plane-board.toml (a bare FR-4 board, no pins: `bare = true`) and its model; circuits/blinker-2d.toml; wire path= (corners, any number: a trace's run); parts let go onto the board rest on it and ride with it, a trace laid flat on it too; src/route.rs, a planar router (shortest trees, right-angle traces on a 0.025 inch grid, other nets' spots and traces closed); tests/plane.rs, tests/route.rs.
 - 10:43 `fix` cell, the scene golden rebased for its camera and stereo lines (the full gate's only real finding; blender-keys-leds-quick and scene's voxels-water timed out under load averages to 61 and pass on their own).
 - 09:35 `docs` cell, the measure example on the cell's page is a real reading (the last commit's numbers were written without running it).
 - 09:34 `ext` cell, the live page looks through the cell's cameras (a menu beside the playback; the stereo pair's two pictures side by side; lens= in the address), the scene's camera and stereo calls; the front and side cameras lowered to look across the work under the microscope; the cell's page on cameras and the stereo pair.

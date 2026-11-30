@@ -755,7 +755,11 @@ impl World {
                 // formed to its route as it comes out (the feeder bends as
                 // it feeds, as a CNC wire bender does)
                 if let Some(span) = c.word("span") {
-                    if c.get("via").is_some() || c.get("lap").is_some() || c.get("wrap").is_some() {
+                    if c.get("via").is_some()
+                        || c.get("path").is_some()
+                        || c.get("lap").is_some()
+                        || c.get("wrap").is_some()
+                    {
                         let (a, b) = span.split_once('+').unwrap_or(("", ""));
                         let path = self.route_path(a, b, c)?;
                         self.form_wire(&path, a, b, events)?;
@@ -1047,6 +1051,11 @@ impl World {
         for key in ["via", "via2"] {
             if let Some(crate::command::Value::Numbers(v)) = c.get(key) {
                 path.push([v[0], v[1], v[2]]);
+            }
+        }
+        if let Some(crate::command::Value::Numbers(v)) = c.get("path") {
+            for p in v.chunks(3) {
+                path.push([p[0], p[1], p[2]]);
             }
         }
         path.push(fb);

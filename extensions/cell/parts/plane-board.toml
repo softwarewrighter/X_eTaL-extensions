@@ -1,0 +1,31 @@
+# A plane board for the 2D mode (decision C27): a bare FR-4 sheet, no
+# copper, 60 by 40 mm and 1.6 mm thick, a 0.1 inch grid marked on its
+# top. Nothing on it conducts: the traces are rigid wires laid flat on
+# its top, the parts stand on it and their leads come down to the
+# traces. FR-4, not acrylic: an iron's heat at a joint on it does not
+# soften it. Units: mm, degrees, grams, J/K, C, s. The body's center is
+# the origin, Z up.
+kind = "plane-board"
+title = "2D plane board"
+example = "bare FR-4 sheet, 0.1 inch grid"
+heat_sensitive = false
+semiconductor = false
+bare = true
+
+[body]
+shape = "box"
+size = [60.0, 40.0, 1.6]
+material = "fr4"
+
+[[grasp]]
+name = "body"
+at = [0, 0, 0]
+rpy = [0, 0, 90]
+width = 40.0
+
+[thermal]
+mass_g = 7.0
+heat_capacity_j_per_k = 5.6
+body_limit_c = 300
+body_limit_s = 60
+illustrative = ["mass_g", "heat_capacity_j_per_k", "body_limit_c", "body_limit_s"]

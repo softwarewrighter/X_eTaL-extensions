@@ -56,6 +56,8 @@ pub enum Kind {
     Int(i64, i64),
     /// Three numbers in a unit: `x,y,z` in text, `[x, y, z]` in JSON.
     Vec3(&'static str),
+    /// Points, any number of them, `x,y,z/x,y,z/...` (a trace's corners).
+    Points(&'static str),
     /// Six joint angles, degrees: six numbers in text, an array in JSON.
     Angles,
 }
@@ -339,6 +341,11 @@ pub const COMMANDS: &[Spec] = &[
                 "with span=: a corner the jumper is bent round on its way (the cell's frame)",
             ),
             opt("via2", Kind::Vec3("mm"), "with via=: a second corner"),
+            opt(
+                "path",
+                Kind::Points("mm"),
+                "with span=: corners it is bent through, any number, after via= and via2= (a 2D trace's run)",
+            ),
             opt(
                 "wrap",
                 Kind::Number("turns", 0.5, 3.0),
@@ -963,8 +970,21 @@ impl Command {
                 Value::Word(w) => out.push_str(w),
                 Value::Number(x) => out.push_str(&num(*x)),
                 Value::Numbers(xs) => {
-                    let sep = if positional { " " } else { "," };
-                    out.push_str(&xs.iter().map(|x| num(*x)).collect::<Vec<_>>().join(sep));
+                    // points: each x,y,z, a / between them
+                    let points = s
+                        .named
+                        .iter()
+                        .any(|a| a.name == name && matches!(a.kind, Kind::Points(_)));
+                    if points {
+                        let each: Vec<String> = xs
+                            .chunks(3)
+                            .map(|c| c.iter().map(|x| num(*x)).collect::<Vec<_>>().join(","))
+                            .collect();
+                        out.push_str(&each.join("/"));
+                    } else {
+                        let sep = if positional { " " } else { "," };
+                        out.push_str(&xs.iter().map(|x| num(*x)).collect::<Vec<_>>().join(sep));
+                    }
                 }
             }
         }
@@ -1065,7 +1085,7 @@ fn check_word(kind: Kind, t: &str) -> Result<(), String> {
                     .all(|x| x.is_ascii_alphanumeric() || x == '_' || x == '-')
         }
         Kind::Choice(words) => words.contains(&t),
-        Kind::Number(..) | Kind::Int(..) | Kind::Vec3(_) | Kind::Angles => false,
+        Kind::Number(..) | Kind::Int(..) | Kind::Vec3(_) | Kind::Points(_) | Kind::Angles => false,
     };
     if ok {
         return Ok(());
@@ -1139,6 +1159,20 @@ fn from_text(a: &Arg, tokens: &[&str]) -> Result<Value, String> {
                 Ok(Value::Numbers(xs))
             }
         }
+        Kind::Points(_) => {
+            let mut xs = Vec::new();
+            for p in tokens[0].split('/') {
+                let v = p
+                    .split(',')
+                    .map(parse_number)
+                    .collect::<Result<Vec<_>, _>>()?;
+                if v.len() != 3 || v.iter().any(|x| !x.is_finite()) {
+                    return Err(format!("{}: {p} is not three numbers x,y,z", a.name));
+                }
+                xs.extend(v);
+            }
+            Ok(Value::Numbers(xs))
+        }
         Kind::Angles => tokens
             .iter()
             .map(|t| parse_number(t).and_then(|x| check_number(a.kind, x)))
@@ -1170,6 +1204,18 @@ fn from_json(a: &Arg, j: &Json) -> Result<Value, String> {
                 .map_err(|e| format!("{}: {e}", a.name))
         }
         Kind::Vec3(_) => numbers(3).map(Value::Numbers),
+        Kind::Points(_) => {
+            let xs: Option<Vec<f64>> = j
+                .as_array()
+                .and_then(|v| v.iter().map(Json::as_f64).collect());
+            match xs {
+                Some(xs) if !xs.is_empty() && xs.len() % 3 == 0 => Ok(Value::Numbers(xs)),
+                _ => Err(format!(
+                    "{}: expected x, y, z of each point, one array",
+                    a.name
+                )),
+            }
+        }
         Kind::Angles => numbers(6).map(Value::Numbers),
         _ => {
             let t = j
@@ -1366,6 +1412,7 @@ fn placeholder(a: &Arg) -> String {
         Kind::Int(..) => "N".into(),
         Kind::Vec3("deg") => "R,P,Y".into(),
         Kind::Vec3(_) => "X,Y,Z".into(),
+        Kind::Points(_) => "X,Y,Z/X,Y,Z/...".into(),
         Kind::Angles => "J1 J2 J3 J4 J5 J6".into(),
     }
 }
@@ -1451,12 +1498,15 @@ fn arg_schema(a: &Arg) -> Json {
         Kind::Vec3(_) => {
             json!({"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3})
         }
+        Kind::Points(_) => {
+            json!({"type": "array", "items": {"type": "number"}, "minItems": 3, "description": "x, y, z of each point in turn"})
+        }
         Kind::Angles => {
             json!({"type": "array", "items": {"type": "number"}, "minItems": 6, "maxItems": 6})
         }
     };
     let unit = match a.kind {
-        Kind::Number(u, ..) | Kind::Vec3(u) => format!(" ({u})"),
+        Kind::Number(u, ..) | Kind::Vec3(u) | Kind::Points(u) => format!(" ({u})"),
         Kind::Angles => " (deg)".into(),
         _ => String::new(),
     };

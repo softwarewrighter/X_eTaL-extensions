@@ -10,7 +10,7 @@ use std::collections::BTreeSet;
 pub type Vec3 = [f64; 3];
 
 /// The library's files, in the order `kinds` lists them.
-const FILES: [(&str, &str); 11] = [
+const FILES: [(&str, &str); 12] = [
     ("dip8", include_str!("../../parts/dip8.toml")),
     ("dip14", include_str!("../../parts/dip14.toml")),
     ("dip16", include_str!("../../parts/dip16.toml")),
@@ -33,6 +33,7 @@ const FILES: [(&str, &str); 11] = [
         "manhattan-tile",
         include_str!("../../parts/manhattan-tile.toml"),
     ),
+    ("plane-board", include_str!("../../parts/plane-board.toml")),
     (
         "battery-snap",
         include_str!("../../parts/battery-snap.toml"),
@@ -181,6 +182,9 @@ struct PartFile {
     pin_pattern: Option<PinPattern>,
     #[serde(default)]
     pin: Vec<Pin>,
+    /// A carrier with no pins at all (a 2D plane's board, decision C27).
+    #[serde(default)]
+    bare: bool,
     grasp: Vec<Grasp>,
     thermal: Thermal,
 }
@@ -225,6 +229,7 @@ impl PartKind {
             (Some(p), true) => p.pins()?,
             (None, false) => f.pin,
             (Some(_), false) => return Err("give pin_pattern or [[pin]], not both".into()),
+            (None, true) if f.bare => Vec::new(),
             (None, true) => return Err("no pins".into()),
         };
         let kind = Self {
