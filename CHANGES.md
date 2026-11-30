@@ -29,6 +29,7 @@ version.
 
 ## 2026-11-30
 
+- 13:26 `pages` the cell's live page with the 2D blinker (its program menu, the board's model).
 - 13:25 `fix` cell, two tests' list of circuits with blinker-2d (grip.rs, world.rs).
 - 12:47 `ext` cell, the 2D blinker (C27, step 39 done): src/plane.rs, the plane builder (legs trimmed at the cutter, parts let go onto the board, traces laid flat and lapped up the legs at their feet, jumpers where the plane cannot, the battery jumped in over the edge) and plane::faults; the router's chains, turns kept off the ends, true first and last runs, keepouts under chips; programs/blinker-2d.cell (just ext cell plane: 7 traces, 8 jumpers, 7 of 7 nets, LED at 1.3 Hz); on the live page; fix: a lap end on a formed lead follows the lead as formed.
 - 11:08 `ext` cell, the 2D mode's footing (C27): parts/plane-board.toml (a bare FR-4 board, no pins: `bare = true`) and its model; circuits/blinker-2d.toml; wire path= (corners, any number: a trace's run); parts let go onto the board rest on it and ride with it, a trace laid flat on it too; src/route.rs, a planar router (shortest trees, right-angle traces on a 0.025 inch grid, other nets' spots and traces closed); tests/plane.rs, tests/route.rs.
