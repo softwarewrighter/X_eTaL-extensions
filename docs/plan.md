@@ -641,6 +641,19 @@ Steps 12 to 19 were added with their numbers before the insertions of
 blender-pipeline and cosy-logo; their slugs, not the numbers in their
 prompts, match the rows above.
 
+### The Apple M3 Pro (planned 2026-12-02, not yet run)
+
+The user is adding an M3 Pro, the first Apple GPU with ray-tracing
+hardware. Here it is a farm machine like `max` and `super`: Cycles
+uses the hardware through its MetalRT option with no change to
+`lib/Cycles.xtl`; docs/farm.md ("An Apple M3 Pro") says how it joins
+the farm and what to measure (`just farm bench` with MetalRT on and
+off, beside the M1 Max's and the M1 Ultra's). If Cycles' report should
+say whether MetalRT was used, that is a step of its own here, made on
+the M3 Pro where it can be checked. The X_eTaL ray tracer that runs
+without Blender is X_eTaL-gpu's, and its M3 Pro plan is there
+(`docs/apple-m3-pro.md`, Saga 13).
+
 ### The snowflow study (step 26, 2026-11-14)
 
 Two repositories were read at fixed commits: the reference,

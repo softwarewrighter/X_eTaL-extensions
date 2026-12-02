@@ -160,6 +160,44 @@ named for the machine (CLAUDE.md, "Working a branch in parallel with
 another agent": `agentrail rename prefix large12`), and merged from
 there.
 
+## An Apple M3 Pro
+
+Planned 2026-12-02 (the user), not yet run. The M3 generation is the
+first Apple GPU with ray-tracing hardware; Cycles reaches it through
+its Metal device's MetalRT option (Preferences, System, Cycles Render
+Devices), which hands the scene's BVH and triangle tests to Metal's
+ray-tracing API. Nothing in this repository needs to change for that:
+`cy:s_tage` already asks Cycles for the GPU and Metal is in its list.
+
+On the M3 Pro, once:
+
+1. Clone, `just venv`, then `just farm check`: it must list the Metal
+   device. The machine's table goes in `farm/hosts.toml` under its
+   `hostname -s`, as `max` and `super` are (`card = "Apple M3 Pro"`,
+   `vram` about three quarters of its memory, `blender` if not found
+   by itself), `on = false` until it is benchmarked.
+2. Record what Blender 5.3 uses there by default: whether MetalRT is
+   on, from the preferences or Blender's console. Do not take a
+   default from release notes; read it on the machine.
+3. `just farm bench`, twice (keep the second, as on super), with
+   MetalRT on and with it off. Write both times here, and the
+   machine's `speed` from the one the farm will use.
+4. The same benchmark's times on `max` (M1 Max) and `super` (M1 Ultra)
+   are already in `farm/hosts.toml`; they have no ray-tracing
+   hardware (MetalRT there runs Metal's ray tracing in ordinary
+   shaders), so the M3 Pro's two times against theirs show what the
+   hardware gives on this picture, and the M3 Pro's smaller GPU
+   (14 or 18 cores against 32 and 64) what it costs.
+
+Apple's figures for the M3 (up to 2.5 times the M1's rendering speed
+with hardware ray tracing) are Apple's claims for its workloads, not
+a result here. Only the benchmark sets `speed`.
+
+The X_eTaL ray tracer that runs without Blender, on the CPU and on
+GPUs from the same source, is X_eTaL-gpu's; its M3 Pro plan (a Metal
+backend and the hardware for its nearest-hit query) is that
+repository's `docs/apple-m3-pro.md`.
+
 ## For Claude on a farm machine
 
 Your machine's name is `hostname -s`; your share of every job is what
