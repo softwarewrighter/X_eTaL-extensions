@@ -961,6 +961,13 @@ l:s_ha256 := { t -> t []N_PUT "ext:digest/sha256"; []N_GET "ext:digest/sha256" }
   never mid-step; its own commit; goldens and types re-run.
 - When an ask lands, remove its workaround in the step that refreshes
   X_eTaL, and mark the ask landed.
+- At the move past X_eTaL 27387883 (its step 248, QD10: a program's
+  arguments as `[]ARGS`): `xetal-x`'s `command()` builds `Command::Run`
+  itself, so it takes the new `args` field and the bare script's
+  `script_args` (X_eTaL's `Command::script(file, cli.script_args)`);
+  `xetal-x prog.xtl -n 5` then gives the program `-n 5`. Its `--ext`
+  options are read only before everything else, so a program's words
+  reach it untouched; a word that is not UTF-8 already stops the run.
 - A function that belongs in X_eTaL itself (a clock is a fair
   candidate for a quad) is proposed as an ask, not kept here silently.
 - Static linking of several extensions into one binary: each

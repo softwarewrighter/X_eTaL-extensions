@@ -27,6 +27,10 @@ version.
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
+## 2026-12-02
+
+- 17:17 `fix` xetal-x: a command-line word that is not UTF-8 stops the run before it starts (error[args], exit 2), as xetal does since X_eTaL QD10 (a program's arguments are text), instead of being replaced silently. docs/plan.md (Cross-cutting): at the move past X_eTaL 27387883, xetal-x's `command()` passes the bare script's words (`Command::script`), so `xetal-x prog.xtl -n 5` gives the program `-n 5` as `[]ARGS`.
+
 ## 2026-12-01
 
 - 23:28 `docs` The Apple M3 Pro (the user; planned, not yet run): docs/farm.md says how it joins the render farm and what to measure, `just farm bench` with Cycles' MetalRT on and off beside max and super, Apple's figures labeled as claims; docs/plan.md notes it and points to X_eTaL-gpu's docs/apple-m3-pro.md for the ray tracer that runs without Blender.

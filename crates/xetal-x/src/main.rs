@@ -61,7 +61,7 @@ fn main() -> ExitCode {
     }
     // From here on, the vendored CLI's main.
     xetal_tty::install(std::sync::Arc::new(xetal_line::Terminal));
-    let argv = argv.into_iter().map(|a| a.to_string_lossy().into_owned());
+    let argv = text(argv);
     let cli = xetal_command::parse(argv).unwrap_or_else(|e| e.exit());
     let draw = cli.draw.clone();
     let events = cli.events.clone();
@@ -162,6 +162,22 @@ fn placed(d: Diagnostic, command: &Command, host: &Host) -> Diagnostic {
 
 /// The command to run: a subcommand, or `run` for a bare script (the
 /// vendored CLI's `command`, repeated as its `main` is).
+/// The command line's words as text. One that is not UTF-8 stops the
+/// run before it starts, with its position, never silently replaced
+/// (X_eTaL QD10: a program's arguments are text), as `xetal` does.
+fn text(argv: Vec<std::ffi::OsString>) -> Vec<String> {
+    let word = |(at, word): (usize, std::ffi::OsString)| {
+        word.into_string().unwrap_or_else(|w| {
+            let shown = w.to_string_lossy();
+            eprintln!(
+                "error[args]: the command line's word {at} after xetal-x is not UTF-8: {shown}"
+            );
+            std::process::exit(2)
+        })
+    };
+    argv.into_iter().enumerate().map(word).collect()
+}
+
 fn command(command: Option<Command>, script: Option<String>) -> Command {
     match (command, script) {
         (Some(_), Some(script)) => {
