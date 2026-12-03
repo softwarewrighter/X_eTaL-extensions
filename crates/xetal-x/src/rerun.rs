@@ -19,7 +19,9 @@ pub fn with_library_path(path: OsString) -> ExitCode {
         }
     };
     let mut command = Command::new(exe);
-    command.args(std::env::args_os().skip(1)).env("XETAL_PATH", path);
+    command
+        .args(std::env::args_os().skip(1))
+        .env("XETAL_PATH", path);
     #[cfg(unix)]
     {
         use std::os::unix::process::CommandExt;
