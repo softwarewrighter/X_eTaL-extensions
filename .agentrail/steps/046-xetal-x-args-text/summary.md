@@ -1,0 +1,1 @@
+xetal-x stops on a non-UTF-8 word (error[args], exit 2); docs/plan.md Cross-cutting notes the command() change due at the pin move past X_eTaL 27387883.

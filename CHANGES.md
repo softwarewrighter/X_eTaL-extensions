@@ -29,6 +29,7 @@ version.
 
 ## 2026-12-02
 
+- 17:17 `chore` Step 046-xetal-x-args-text added and closed against its commit.
 - 17:17 `fix` xetal-x: a command-line word that is not UTF-8 stops the run before it starts (error[args], exit 2), as xetal does since X_eTaL QD10 (a program's arguments are text), instead of being replaced silently. docs/plan.md (Cross-cutting): at the move past X_eTaL 27387883, xetal-x's `command()` passes the bare script's words (`Command::script`), so `xetal-x prog.xtl -n 5` gives the program `-n 5` as `[]ARGS`.
 
 ## 2026-12-01
