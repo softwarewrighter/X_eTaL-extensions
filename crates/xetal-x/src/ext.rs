@@ -92,11 +92,14 @@ pub fn library_path(facades: &[PathBuf]) -> Option<OsString> {
     let mut dirs: Vec<PathBuf> = std::env::var_os("XETAL_PATH")
         .map(|p| std::env::split_paths(&p).collect())
         .unwrap_or_default();
-    dirs.extend(facades.iter().cloned());
     // this repository's own libraries (the binding macro, Ffi.xtlm)
     let shared = PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../lib"));
-    if shared.is_dir() {
-        dirs.push(shared);
+    let shared = shared.is_dir().then_some(shared);
+    // each once: run again with this path, xetal-x finds it complete
+    for dir in facades.iter().cloned().chain(shared) {
+        if !dirs.contains(&dir) {
+            dirs.push(dir);
+        }
     }
     std::env::join_paths(dirs).ok()
 }

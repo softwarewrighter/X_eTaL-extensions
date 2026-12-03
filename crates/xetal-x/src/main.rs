@@ -15,6 +15,7 @@
 //! Cargo builds the workspace's extensions).
 
 mod ext;
+mod rerun;
 
 use std::process::ExitCode;
 
@@ -32,12 +33,11 @@ fn main() -> ExitCode {
     };
     let registry = match ext::load(&ext_dirs) {
         Ok((registry, facades)) => {
+            // The vendored CLI reads XETAL_PATH from the environment: when
+            // the facades are not on it yet, run again with them added.
             if let Some(path) = ext::library_path(&facades) {
-                // SAFETY: no other thread exists yet; the vendored CLI
-                // reads XETAL_PATH when a program imports a library.
-                #[allow(unsafe_code)]
-                unsafe {
-                    std::env::set_var("XETAL_PATH", path);
+                if std::env::var_os("XETAL_PATH").as_ref() != Some(&path) {
+                    return rerun::with_library_path(path);
                 }
             }
             registry
