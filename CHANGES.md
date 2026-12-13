@@ -27,6 +27,10 @@ version.
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
+## 2026-12-13
+
+- 10:56 `plan` Saga 20 queued (`.agentrail-queue/tensors`, 4 steps): reasoning-from-scratch's RE3 (dense kernels) and RE4 (resident arrays behind Int handles) as a `tensors` extension (TN1-TN6); step 050-literate-normalize added, to make the literate pages' export identical across Emacs versions; RE2 left to the user
+
 ## 2026-12-12
 
 - 19:37 `chore` Step 043-winter-planet-render (typed-values-use) complete; the fork may pin 24e229c5 (the summary's 2b543521 is the same commit before a rebase onto step 049; `agentrail remap` moved the recorded one).

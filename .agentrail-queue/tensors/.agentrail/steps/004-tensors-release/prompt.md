@@ -1,0 +1,1 @@
+Saga 20 step 4: README catalog, the extension's page, pages rebuilt, just gate --full, a retrospective in docs/plan.md; list what landed (RE3, RE4, with commits) for reasoning-from-scratch. Complete with --done.

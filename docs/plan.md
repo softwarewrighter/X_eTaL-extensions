@@ -181,6 +181,7 @@ Extensions:
 | regex | `Regex`, `rx:` | match?, find, captures, replace, split (supporting: parsing text) | `regex` | later |
 | cell (planned) | `Cell`, `ce:` | a robot assembly cell simulated: arms, tools, heat, solder, wire, a microscope; one command at a time from X_eTaL or an agent over MCP (docs/cell-design.md) | `parry3d`, `rmcp` | 17 |
 | arrays (planned) | `Arrays`, `ar:` | binary array files: XTLARR01 and safetensors read into X_eTaL (a tensor, a slice, rows of it, its shape and names); later Byte arrays across the ABI (docs/plan.md, Saga 19) | none beyond `crates/xetal-arrayfile` (`serde_json` for the header) | 19 |
+| tensors (planned) | `Tensors`, `tn:` | dense matrix kernels (matrix product, matrix-vector product, f32 accumulation) over arrays passed in or kept resident in native memory behind Int handles, loaded from array files past ABI V1's 64 Mi elements (docs/plan.md, Saga 20) | `matrixmultiply` (safe API); `crates/xetal-arrayfile` | 20 |
 
 Held back: a native window for live animation (macOS wants windows on
 the main thread, which the bridge does not give) and a tokenizer
@@ -1008,17 +1009,49 @@ settles the split:
 | 3 | arrays-bytes | blocked until X_eTaL's steps 279 and 280 land: move `XETAL_COMMIT` first (its own commit, the full gate); then AR3 and AR4: ABI V1 Byte arrays (`docs/abi-v1.md`, the loader's validation, the SDK, refusals tested), `xetal-ext-values` both ways, Bytes over `xetal-x`'s text channel (in the form X_eTaL prints them), `ar:d_ecode`, digest's SHA-256 and CRC-32 over Bytes, the XTLARR01 header read in X_eTaL against `ar:s_hape`; E14 updated |
 | 4 | arrays-release | README catalog, pages, recordings if a demo shows something, `just gate --full`, a retrospective here; what landed, listed for X_eTaL-circuits, X_eTaL-gpu and reasoning-from-scratch |
 
-Not queued, waiting for the user: reasoning-from-scratch's RE3 (dense
-matrix kernels) is of no use without RE4 (native arrays kept between
-calls, handles in ABI V1: A15 left handles until a demo needs them,
-and X_eTaL's own native hook E1 may overlap it); a saga of its own if
-the user wants this repository to host a model's runtime. RE2 (a BPE
-tokenizer from `tokenizer.json`): the catalog held a tokenizer back as
-closer to the ML repositories, and the asking repository expects a
-decline; recommended to decline.
+RE3 and RE4 are Saga 20 (the user, 2026-12-13). RE2 (a BPE
+tokenizer from `tokenizer.json`) waits for the user's decision: the
+catalog held a tokenizer back as closer to the ML repositories
+(docs/parity.md), and the asking repository expects a decline.
 
 The queued saga: `.agentrail-queue/arrays/` (`agentrail --saga
 .agentrail-queue/arrays next`).
+
+## Saga 20 -- tensors: kernels and resident arrays
+
+Queued 2026-12-13 (the user: "RE3/4 own saga"). reasoning-from-scratch's
+RE3, generic dense kernels (a matrix product and a matrix-vector
+product, f32 accumulation, portable, chosen at run time), and RE4,
+resident arrays: weights and a KV cache loaded once into native memory
+and named by handles, so a kernel takes a handle instead of copying
+0.6 G values a token across the ABI
+(`../../sw-ml-study/reasoning-from-scratch/docs/xetal-extensions-asks.md`).
+RE3 is of little use without RE4: copying a 1024 by 3072 Float matrix
+across the bridge costs more than multiplying it. X_eTaL's own
+matrix product runs at 85 to 166 ns a multiply-add (its ask M16, its
+Saga 22), so a 0.6 G multiply-add token takes about a minute there; the
+asking repository's accelerated tier is this saga. A native forward
+pass of a model is not asked for and not built: every operation stays
+generic and is named by the program.
+
+| Decision | What | Why |
+| -------- | ---- | --- |
+| TN1 | One extension, `tensors` (`tn:`), holds both the kernels and the resident arrays | a kernel over a handle must run in the process and library that own the memory |
+| TN2 | Handles are Int ids the extension issues (docs/parity.md's plan, A15: no ABI change); `tn:f_ree` releases one; a freed or unknown id is a classified error naming it; `tn:l_ive` lists the live ones with shapes and bytes. ABI tag 7 (a handle the host drops for the program) waits for X_eTaL's native hook (E1), where a value's lifetime can be the language's | ids work over xetal-x today and in the browser later; an ABI change now would be redone when E1 lands |
+| TN3 | Resident data is f32, row-major, whatever the file held (bf16 and f16 widened on load); results cross as Float (f64) arrays | f32 is RE3's accumulation; 0.6 G parameters are 2.4 GB, within every farm machine; bf16 storage only if memory is measured to matter |
+| TN4 | Loading reads through `crates/xetal-arrayfile` (Saga 19 step 1) straight into native memory: a safetensors tensor or an XTLARR01 file of any size, never crossing the ABI; a cap on resident bytes (`XETAL_TENSORS_MAX_BYTES`, a default printed by `tn:l_ive`) refuses a load that would pass it | the 155.6 M-value embedding table loads whole; a runaway loop cannot take the machine's memory |
+| TN5 | The kernels are `matrixmultiply`'s (a safe API, pure Rust, SIMD on arm64 and x86_64) for the product, and a chunked f32 loop for the matrix-vector product (bound by memory bandwidth); Apple's Accelerate (`cblas_sgemm`, the M1's matrix units) only as a measured option at step 3, since calling it is `unsafe` foreign code outside the ABI's validation (rule 2, A4), the user's decision then | the rule that authors write no `unsafe` stands unless a measurement is worth an exception |
+| TN6 | Results are checked against X_eTaL's `'+ '* i_nner` within a stated f32 tolerance, on the reference tier's fixtures; speed is measured, not assumed, and recorded on the extension's page | the asking repository keeps its reference tier as the oracle |
+
+| # | Step slug | Delivers |
+| - | --------- | -------- |
+| 1 | tensors-kernels | needs Saga 19 step 1. `just new-ext tensors tn "..."` (RE3): `tn:m_atmul a b` and `tn:m_atvec a v` over Float arrays passed in, f32 accumulation (TN5); shapes checked, errors naming them; reg tests and Rust tests, parity with `'+ '* i_nner` (TN6) on random and edge shapes (1 by n, n by 1, empty); a bench recipe (`just ext tensors bench`) timing both against X_eTaL's product at 64, 256 and 1024 square and 1 by 1024 by 3072; the facade with its `##` blocks |
+| 2 | tensors-resident | RE4 (TN2-TN4): `tn:l_oad path` (`file.safetensors#tensor` or XTLARR01, rooted as arrays' paths) and `tn:p_ut a` give a handle; `tn:g_et h` and `tn:r_ows h from count` (an embedding lookup) give Floats within 64 Mi; `tn:s_hape h`, `tn:f_ree h`, `tn:l_ive`; `tn:z_eros shape` and `tn:s_etRow h i v` for a KV cache; the kernels over handles (`tn:m_atvecH h v`, `tn:m_atmulH h b`, names settled at the step); every refusal tested (freed id, unknown id, the cap, a shape mismatch); a demo and golden on a synthetic fixture |
+| 3 | tensors-bench | a synthetic set shaped as Qwen3-0.6B (generated into a temporary directory, never committed): load time, resident bytes, one token's 0.6 G multiply-adds as handle matrix-vector products, on max and on one Linux farm machine; the result recorded on the page and here; Accelerate measured beside matrixmultiply on max, and the rule 2 question put to the user with the numbers (TN5) |
+| 4 | tensors-release | README catalog, the extension's page, `just gate --full`, a retrospective here; what landed, listed for reasoning-from-scratch (RE3, RE4) |
+
+The queued saga: `.agentrail-queue/tensors/` (`agentrail --saga
+.agentrail-queue/tensors next`).
 
 ## Saga 12 -- native hook (blocked)
 
