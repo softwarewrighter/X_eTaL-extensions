@@ -636,6 +636,8 @@ extension runs the launcher and reports what happened. Renderer: EEVEE
 | 43 | winter-planet-render | (rescoped 2026-11-14 to typed-values-use) the proof in this repository and the hand-over: the three extension's live city builds its scene from typed arrays through that crate instead of call text, with the build time before and after; docs/abi-v1.md and docs/bridge.md say what is typed and what is still text until E1; the fork told which commit to pin |
 | 44 | gpu-run-m1 | (inserted 2026-11-05) fresh M1 Max event and transfer measurements on the same artifacts, then update the execution media. Requires its SSH hostname/user or local access; do not infer zero-copy or fabricate a timing comparison from the unified-memory architecture |
 | 45 | explain-release | the goal of steps 11, 14 to 16, 18 to 20 (the user, 2026-10-14): X_eTaL driving a GPU, an FPGA and Blender, shown for a blog post and possibly a narrated YouTube video later. A 60 s trailer (one X_eTaL program, three targets), the blog's media (stills, short loops), YouTube masters and Shorts with their cue sheets, the recordings on the site, the extension's page, the retrospective |
+| 46 | xetal-x-args-text | (done 2026-12-02, added and closed against its commit) xetal-x stops on a command-line word that is not UTF-8 (X_eTaL QD10) |
+| 47 | xetal-repin-c8b09e7 | (done 2026-12-11; added between steps, X_eTaL-graphics' request: it pins X_eTaL c8b09e7 and builds on this repository's SDK and loader) X_eTaL c8b09e7 (from bcdd353, 193 commits): xetal-ext-values converts `Value::View` (what `d_rop` and `t_ake` give) as the vector of its items; xetal-x gives a bare script its words as `[]ARGS` and passes `--events` to `Drawing::new`; M6 (locals in functions) swept with X_eTaL's lints; asks E11 landed, E14 open again |
 
 Steps 12 to 19 were added with their numbers before the insertions of
 blender-pipeline and cosy-logo; their slugs, not the numbers in their
@@ -961,13 +963,12 @@ l:s_ha256 := { t -> t []N_PUT "ext:digest/sha256"; []N_GET "ext:digest/sha256" }
   never mid-step; its own commit; goldens and types re-run.
 - When an ask lands, remove its workaround in the step that refreshes
   X_eTaL, and mark the ask landed.
-- At the move past X_eTaL 27387883 (its step 248, QD10: a program's
-  arguments as `[]ARGS`): `xetal-x`'s `command()` builds `Command::Run`
-  itself, so it takes the new `args` field and the bare script's
-  `script_args` (X_eTaL's `Command::script(file, cli.script_args)`);
-  `xetal-x prog.xtl -n 5` then gives the program `-n 5`. Its `--ext`
-  options are read only before everything else, so a program's words
-  reach it untouched; a word that is not UTF-8 already stops the run.
+- Since X_eTaL c8b09e7 (pinned 2026-12-11; its QD10, `[]ARGS`):
+  `xetal-x`'s `command()` gives a bare script the words after it
+  (`Command::script(file, cli.script_args)`), so `xetal-x prog.xtl -n 5`
+  gives the program `-n 5`. Its `--ext` options are read only before
+  everything else, so a program's words reach it untouched; a word that
+  is not UTF-8 stops the run.
 - A function that belongs in X_eTaL itself (a clock is a fair
   candidate for a quad) is proposed as an ask, not kept here silently.
 - Static linking of several extensions into one binary: each

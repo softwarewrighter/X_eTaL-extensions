@@ -13,7 +13,8 @@ use crate::Error;
 /// Int, Float and Bool scalars cross as they are; a Char vector is
 /// text; any other array is dense, its items all of one kind (Int,
 /// Float, Bool or Char), row-major, its shape kept; a lazy range is the
-/// Int vector it stands for. A Char scalar is a Char array of rank 0.
+/// Int vector it stands for, and a window on a vector (what `d_rop` and
+/// `t_ake` give) the vector of its items. A Char scalar is a Char array of rank 0.
 /// An empty array of numbers is a Float array: the evaluator does not
 /// say which number an empty array holds.
 ///
@@ -29,15 +30,10 @@ pub fn to_abi(caller: &str, value: &Value<'_>) -> Result<Abi, Error> {
         Value::Float(x) => Ok(Abi::Float(*x)),
         Value::Bool(b) => Ok(Abi::Bool(*b)),
         Value::Char(c) => array(caller, Vec::new(), ArrayData::Char(vec![*c])),
-        Value::Array(a) => {
-            let data = dense(caller, a.data(), a.kind())?;
-            match data {
-                ArrayData::Char(chars) if a.rank() == 1 => {
-                    Ok(Abi::Text(chars.into_iter().collect()))
-                }
-                data => array(caller, a.shape().to_vec(), data),
-            }
-        }
+        Value::Array(a) => stored(caller, a),
+        // A window on a stored vector (`d_rop`, `t_ake`): its items, as
+        // the vector it stands for (a Char window is text).
+        Value::View(v) => stored(caller, &v.items()),
         // A lazy range (`r_ange n`, `o_ffsets n`): its Ints, as the array
         // it stands for.
         Value::Range(p) => {
@@ -89,6 +85,14 @@ pub fn from_abi<'a>(caller: &str, value: &Abi) -> Result<Value<'a>, Error> {
             Value::Array(Rc::new(made.with_kind(kind)))
         }
     })
+}
+
+/// A stored array: a Char vector is text, any other array dense.
+fn stored(caller: &str, a: &xetal_array::Array<Value<'_>>) -> Result<Abi, Error> {
+    match dense(caller, a.data(), a.kind())? {
+        ArrayData::Char(chars) if a.rank() == 1 => Ok(Abi::Text(chars.into_iter().collect())),
+        data => array(caller, a.shape().to_vec(), data),
+    }
 }
 
 fn array(caller: &str, shape: Vec<usize>, data: ArrayData) -> Result<Abi, Error> {
@@ -175,6 +179,7 @@ fn name(value: &Value<'_>) -> &'static str {
         Value::Unit => "the unit value",
         Value::Array(_) => "an array",
         Value::Range(_) => "a range",
+        Value::View(_) => "an array",
         Value::Boxed(_) => "a box",
         Value::Closure(_) | Value::Prim(_) => "a function",
         Value::Error(_) => "an error",

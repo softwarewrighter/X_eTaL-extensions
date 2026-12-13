@@ -4,7 +4,7 @@
 //! The evaluator gives each top-level value to an output hook in place
 //! of printing it. A hook made here keeps the last such value, and,
 //! when that value is a function, the bindings it was made in, so the
-//! host can read a named variable (a mutable `frame!`, say) each time
+//! host can read a named variable (a mutable `h:frame!`, say: a function changes a global only by a prefixed name) each time
 //! the program waits. The idea is snowflow_demo-fork's.
 //!
 //! This is a workaround for the missing native hook (ask E1), not an

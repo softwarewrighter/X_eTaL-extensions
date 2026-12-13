@@ -68,7 +68,7 @@ fn main() -> ExitCode {
     xetal_grid::set_ascii(cli.ascii);
     xetal_grid::set_boxed(cli.boxed);
     xetal_system::set_flags(cli.cfg.clone());
-    let command = command(cli.command, cli.script);
+    let command = command(cli.command, cli.script, cli.script_args);
     install_store(draw, events, &command, registry);
     // The program runs on a thread of its own; this (the main) thread
     // serves windows for extensions like canvas (plan M1), and does
@@ -178,7 +178,7 @@ fn text(argv: Vec<std::ffi::OsString>) -> Vec<String> {
     argv.into_iter().enumerate().map(word).collect()
 }
 
-fn command(command: Option<Command>, script: Option<String>) -> Command {
+fn command(command: Option<Command>, script: Option<String>, words: Vec<String>) -> Command {
     match (command, script) {
         (Some(_), Some(script)) => {
             use clap::CommandFactory;
@@ -190,14 +190,8 @@ fn command(command: Option<Command>, script: Option<String>) -> Command {
                 .exit()
         }
         (Some(command), None) => command,
-        (None, Some(file)) => Command::Run {
-            file,
-            untyped: false,
-            seed: None,
-            echo: false,
-            delay: None,
-            context: None,
-        },
+        // a bare script: the words after it are the program's []ARGS
+        (None, Some(file)) => Command::script(file, words),
         (None, None) => {
             use clap::CommandFactory;
             Cli::command()
@@ -233,16 +227,16 @@ fn install_store(
             |s| s.to_string_lossy().into_owned(),
         );
     let notify = |path: &std::path::Path| eprintln!("drawn {}", path.display());
-    let inner = xetal_store::Drawing::new(dir, &stem, notify);
     // --events FILE: scripted events for the program (as the CLI does)
-    let inner = match events.map(std::fs::read_to_string) {
-        Some(Ok(lines)) => inner.scripted(&lines),
+    let script = match events.map(std::fs::read_to_string) {
+        Some(Ok(lines)) => Some(lines),
         Some(Err(e)) => {
             eprintln!("error[io]: --events: {e}");
             std::process::exit(2);
         }
-        None => inner,
+        None => None,
     };
+    let inner = xetal_store::Drawing::new(dir, &stem, notify, script.as_deref());
     xetal_store::install(std::sync::Arc::new(xetal_ext_bridge::ExtStore::new(
         inner, registry,
     )));

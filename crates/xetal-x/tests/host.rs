@@ -90,3 +90,29 @@ fn facades_are_on_the_library_path() {
     assert!(ok, "{err}");
     assert_eq!(out, "X_ETAL\n");
 }
+
+#[test]
+fn a_scripts_words_are_its_args() {
+    // The words after a bare script are its []ARGS, options included;
+    // --ext before the script is still xetal-x's own (X_eTaL QD10).
+    let dir = std::env::temp_dir().join(format!("xetal-x-args-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("args.xtl");
+    std::fs::write(&file, "t_ally []ARGS\n[]ARGS\n").unwrap();
+    let (out, err, ok) = run(xx()
+        .arg("--ext")
+        .arg(extensions())
+        .arg(&file)
+        .args(["out.png", "-n", "5", "--ext"]));
+    assert!(ok, "{err}");
+    assert!(out.starts_with("4\n"), "{out}");
+    for word in ["out.png", "-n", "5", "--ext"] {
+        assert!(
+            out.contains(&format!("\u{2502}{word}\u{2502}")),
+            "{word}: {out}"
+        );
+    }
+    let (out, err, ok) = run(xx().arg(&file));
+    assert!(ok, "{err}");
+    assert!(out.starts_with("0\n"), "{out}");
+}

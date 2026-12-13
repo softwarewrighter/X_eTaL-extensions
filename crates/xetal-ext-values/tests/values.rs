@@ -90,6 +90,35 @@ fn ranges_cross_as_their_ints() {
 }
 
 #[test]
+fn windows_cross_as_their_items() {
+    // `d_rop` and `t_ake` give a window on the stored vector
+    // (`Value::View`) inside the evaluator; it crosses as the vector of
+    // its items, a Char window as text, and comes back a plain array.
+    let vector = |items: Vec<Value<'static>>| std::rc::Rc::new(xetal_array::Array::vector(items));
+    let window = |base, start, len| {
+        Value::View(xetal_progression::View::of(&base, start, len).expect("a window"))
+    };
+    let ints_base = vector([10, 20, 30, 40].map(Value::Int).to_vec());
+    let v = window(ints_base, 1, 3);
+    assert_eq!(to_abi("t", &v).unwrap(), ints(&[3], &[20, 30, 40]));
+    let back: Value<'_> = from_abi("t", &to_abi("t", &v).unwrap()).unwrap();
+    assert!(matches!(back, Value::Array(_)));
+    let floats_base = vector([1.5, 2.5, 3.5, 4.5].map(Value::Float).to_vec());
+    assert_eq!(
+        to_abi("t", &window(floats_base, 0, 3)).unwrap(),
+        floats(&[3], &[1.5, 2.5, 3.5])
+    );
+    let chars = std::rc::Rc::new(
+        xetal_array::Array::vector("abcd".chars().map(Value::Char).collect())
+            .with_kind(xetal_array::Kind::Char),
+    );
+    assert_eq!(
+        to_abi("t", &window(chars, 0, 3)).unwrap(),
+        Abi::Text("abc".into())
+    );
+}
+
+#[test]
 fn scalars_text_bools_and_empties_cross() {
     run(
         "7\n2.5\n\"abc\"\n1 2 3 = 1 5 3\n0 3 r_eshape 0.0\n\"\"\n2 2 r_eshape \"abcd\"\n",
@@ -245,9 +274,10 @@ fn narrowing_is_asked_for_and_checked() {
 
 #[test]
 fn a_host_reads_what_a_program_published() {
-    let src = "frame! := 2 3 r_eshape 1.5\nu:s_tep := { k -> frame! := frame! * k }\nq := u:s_tep 2.0\nu:s_tep\n";
+    // A function changes a global only by a prefixed name (X_eTaL's M6).
+    let src = "h:frame! := 2 3 r_eshape 1.5\nu:s_tep := { k -> h:frame! := h:frame! * k }\nq := u:s_tep 2.0\nu:s_tep\n";
     run(src, |_, published| {
-        let frame = published.named("host", "frame!").unwrap();
+        let frame = published.named("host", "h:frame!").unwrap();
         assert_eq!(to_abi("host", &frame).unwrap(), floats(&[2, 3], &[3.0; 6]));
         assert!(matches!(published.last(), Some(Value::Closure(_))));
         assert_eq!(

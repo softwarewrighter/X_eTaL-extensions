@@ -22,10 +22,14 @@ version.
 
 | Version | Commit | Date | Built against X_eTaL | What |
 | ------- | ------ | ---- | -------------------- | ---- |
-| (untagged) | main | since 2026-11-25 | 8c49bd8 (XETAL_COMMIT) | everything above v0.3.0's entries |
+| (untagged) | main | since 2026-11-25 | c8b09e7 (XETAL_COMMIT; 8c49bd8 then bcdd353 before it) | everything above v0.3.0's entries |
 | v0.3.0 | ea977d1 | 2026-11-25 | 8c49bd8 | digest, http, image, linalg, blender, three and cell; the assembly cell through its microscope (Saga 17 step 20); two live pages; CHANGES.md timed |
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
+
+## 2026-12-12
+
+- 16:41 `vendor` X_eTaL c8b09e7 (from bcdd353, 193 commits; X_eTaL-graphics' request: it pins c8b09e7 and builds on this repository's SDK and loader). xetal-ext-values converts `Value::View`, the window on a stored vector that `d_rop` and `t_ake` now give (X_eTaL step 265), as the vector of its items, a Char view as text, as a range already is (tested). xetal-x gives a bare script the words after it as `[]ARGS` (`Command::script`, X_eTaL QD10; `--ext` before the script stays xetal-x's; tested) and passes `--events` to `Drawing::new`. M6 (a name bound in a function is its own; a global is changed from a function only as `h:n!`): the Published test's `frame!` is `h:frame!`; X_eTaL's lints find nothing else here. HEX1000 models reviewed under the new pair (blender-keys-build-quick and blender-keys-leds-quick pass unchanged with Blender; the user) and recorded in HEX1000_REVIEWED. Asks: E11 landed (0.27 s, was 11.4 s), E14 open again (`Value::View` came without the promised notice). Step 047 added and closed against this commit. Also: the 2026-11-30 13:26 entry's category `pages`, which check-changes refuses, is `chore`.
 
 ## 2026-12-02
 
@@ -41,7 +45,7 @@ version.
 
 ## 2026-11-30
 
-- 13:26 `pages` the cell's live page with the 2D blinker (its program menu, the board's model).
+- 13:26 `chore` the cell's live page with the 2D blinker (its program menu, the board's model).
 - 13:25 `fix` cell, two tests' list of circuits with blinker-2d (grip.rs, world.rs).
 - 12:47 `ext` cell, the 2D blinker (C27, step 39 done): src/plane.rs, the plane builder (legs trimmed at the cutter, parts let go onto the board, traces laid flat and lapped up the legs at their feet, jumpers where the plane cannot, the battery jumped in over the edge) and plane::faults; the router's chains, turns kept off the ends, true first and last runs, keepouts under chips; programs/blinker-2d.cell (just ext cell plane: 7 traces, 8 jumpers, 7 of 7 nets, LED at 1.3 Hz); on the live page; fix: a lap end on a formed lead follows the lead as formed.
 - 11:08 `ext` cell, the 2D mode's footing (C27): parts/plane-board.toml (a bare FR-4 board, no pins: `bare = true`) and its model; circuits/blinker-2d.toml; wire path= (corners, any number: a trace's run); parts let go onto the board rest on it and ride with it, a trace laid flat on it too; src/route.rs, a planar router (shortest trees, right-angle traces on a 0.025 inch grid, other nets' spots and traces closed); tests/plane.rs, tests/route.rs.
