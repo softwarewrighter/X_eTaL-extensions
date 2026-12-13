@@ -1,0 +1,1 @@
+After step 047's repin (the user: 'clean up and go'): the 17 ## blocks that document nothing (doc-unattached under the new xetal doc) become # comments; E11 landed, so keys-leds-replay.xtl drops its 64-row chunks (same result checked); pages rebuilt; gate.

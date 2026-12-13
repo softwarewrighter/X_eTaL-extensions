@@ -12,18 +12,18 @@
 
 ### The state
 
-## The state is a tuple of tuples, each part its own type:
-## (player, world, job, settings) --
-## the player (position x y z, velocity, yaw, pitch, on the ground 0 or
-## 1, flying 0 or 1); the world (the columns' keys, their numbers -- a
-## column's scene objects are 10 * number + block -- their solid masks
-## and their water masks, a box each, in the keys' order; the edits, n
-## by 4, x y z and block, the newest first; the keys of the columns to
-## make again, edited; the moving water, n by 6, x y z, amount and
-## direction; and the frames until its next tick); the job, the column being
-## made (its part 0 to 2, its column cx cz, its number, its data:
-## blocks, then faces); the settings (the window, the next number, the
-## start x y z, whether it runs). Made by en:n_ew or en:n_ewAt.
+# The state is a tuple of tuples, each part its own type:
+# (player, world, job, settings) --
+# the player (position x y z, velocity, yaw, pitch, on the ground 0 or
+# 1, flying 0 or 1); the world (the columns' keys, their numbers -- a
+# column's scene objects are 10 * number + block -- their solid masks
+# and their water masks, a box each, in the keys' order; the edits, n
+# by 4, x y z and block, the newest first; the keys of the columns to
+# make again, edited; the moving water, n by 6, x y z, amount and
+# direction; and the frames until its next tick); the job, the column being
+# made (its part 0 to 2, its column cx cz, its number, its data:
+# blocks, then faces); the settings (the window, the next number, the
+# start x y z, whether it runs). Made by en:n_ew or en:n_ewAt.
 
 ## the columns are kept this many (16-block steps) from the player's,
 ## each way, and made within it; beyond one more they are dropped
@@ -349,32 +349,32 @@ l:l_ook := { (ks, _, ms, wm, _, _, _, _) q ->
 
 ### Moving water
 
-## Water that moves is an amount in each cell it is in, 1 to 64 units
-## (en:full, a full block), and the direction it was last moving (dx dz), kept as
-## n by 6 Ints (en:w_ater) apart from the blocks; the sea is blocks, a
-## source that never empties. Water is conserved: a tick moves it from
-## cell to cell and never makes or loses any, except that a cell beside
-## the sea (at a side or above) is kept full by it and water falling
-## into the sea becomes the sea. Each tick, in order:
-##
-## - gravity: each cell's water falls into the room below it, as much
-##   as fits (into air, or moving water not yet full);
-## - then four passes, one a direction (west, east, north, south): a
-##   cell that cannot fall (something solid, or full water, below) sends
-##   part of the difference to a neighbor with less water, a share of
-##   4/16, more toward the way it was moving (momentum, 7/16) and toward
-##   an edge with a drop below it (gravity pulling it on, 8/16) -- never
-##   more than half, so neighbors even out instead of trading places --
-##   and at least 1 when the difference is 2 or more; a stream's front
-##   moves on into an empty cell the way it is going, or over an edge,
-##   even by 1. Water one unit (1/64 of a block) above its neighbor
-##   stays put.
-##
-## So a breach in a lake's rim drains the lake: a lake of area A loses
-## one level for each A blocks of water that leave it, and stops at the
-## breach's bottom until the breach is dug deeper; the water that left
-## runs on in the direction it took and pours over edges. After a tick
-## that moved nothing the water sleeps until something changes.
+# Water that moves is an amount in each cell it is in, 1 to 64 units
+# (en:full, a full block), and the direction it was last moving (dx dz), kept as
+# n by 6 Ints (en:w_ater) apart from the blocks; the sea is blocks, a
+# source that never empties. Water is conserved: a tick moves it from
+# cell to cell and never makes or loses any, except that a cell beside
+# the sea (at a side or above) is kept full by it and water falling
+# into the sea becomes the sea. Each tick, in order:
+#
+# - gravity: each cell's water falls into the room below it, as much
+#   as fits (into air, or moving water not yet full);
+# - then four passes, one a direction (west, east, north, south): a
+#   cell that cannot fall (something solid, or full water, below) sends
+#   part of the difference to a neighbor with less water, a share of
+#   4/16, more toward the way it was moving (momentum, 7/16) and toward
+#   an edge with a drop below it (gravity pulling it on, 8/16) -- never
+#   more than half, so neighbors even out instead of trading places --
+#   and at least 1 when the difference is 2 or more; a stream's front
+#   moves on into an empty cell the way it is going, or over an edge,
+#   even by 1. Water one unit (1/64 of a block) above its neighbor
+#   stays put.
+#
+# So a breach in a lake's rim drains the lake: a lake of area A loses
+# one level for each A blocks of water that leave it, and stops at the
+# breach's bottom until the breach is dug deeper; the water that left
+# runs on in the direction it took and pours over edges. After a tick
+# that moved nothing the water sleeps until something changes.
 
 ## the frames between ticks of moving water
 l:pace := 1
@@ -612,12 +612,12 @@ l:s_topped := { (_, _, _, (_, _, _, on, _)) -> on = 0 }
 
 ### Light
 
-## A world can be lit (en:l_ighting): each column is then made with its
-## light (a third stage after its faces: vx:c_olumnLight, about 20 ms)
-## and its faces sent with their sunlight and lamplight; scene shades
-## each by the larger of sunlight times its daylight and lamplight. Day
-## and night (en:n_ight) change only scene's daylight, so the switch is
-## instant.
+# A world can be lit (en:l_ighting): each column is then made with its
+# light (a third stage after its faces: vx:c_olumnLight, about 20 ms)
+# and its faces sent with their sunlight and lamplight; scene shades
+# each by the larger of sunlight times its daylight and lamplight. Day
+# and night (en:n_ight) change only scene's daylight, so the switch is
+# instant.
 
 ## en:l_it s: 0 when the world is not lit, 1 by day, 2 by night
 l:l_it := { (_, _, _, (_, _, _, _, lit)) -> lit }

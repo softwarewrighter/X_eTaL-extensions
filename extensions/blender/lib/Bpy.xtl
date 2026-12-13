@@ -99,11 +99,11 @@ l:g_round := { (at, size, rgb) z ->
 
 ### Pieces of parts
 
-## A piece is an empty at the middle of its base (the tile's middle, z
-## 0), and its parts hang from it, so it moves, turns and exports as one.
-## A part is placed (at, x y z), sized (size: what it means is the
-## part's own), turned (turn, x y z degrees), colored (rgb) and may glow
-## (emit, 0 for none). Low-poly throughout: what a game shows small.
+# A piece is an empty at the middle of its base (the tile's middle, z
+# 0), and its parts hang from it, so it moves, turns and exports as one.
+# A part is placed (at, x y z), sized (size: what it means is the
+# part's own), turned (turn, x y z degrees), colored (rgb) and may glow
+# (emit, 0 for none). Low-poly throughout: what a game shows small.
 
 ## bp:p_iece name: Python starting a piece: an empty named NAME; the
 ## parts after it hang from it (until the next piece)
@@ -218,15 +218,15 @@ l:l_athe := { (name, at, prof, seg, turn, rgb, emit) z ->
 
 ### Clips
 
-## A clip is a named animation of a piece -- idle, walk, fire, hit --
-## that a game plays by its name. Each part keyed in a clip gets an
-## action of its own; when the piece is exported each action becomes a
-## track named for its clip (NLA), and the glTF file has one animation
-## for each name, made of every part's keys under it. Keys are linear;
-## a loop ends where it starts. Part names must be unique in a script.
-## A key lands on a frame (the exporter samples frames): at 30 a second,
-## the head's, a tenth of a second is 3 frames, so give bp:s_etup a rate
-## that makes the times whole frames, before the keys.
+# A clip is a named animation of a piece -- idle, walk, fire, hit --
+# that a game plays by its name. Each part keyed in a clip gets an
+# action of its own; when the piece is exported each action becomes a
+# track named for its clip (NLA), and the glTF file has one animation
+# for each name, made of every part's keys under it. Keys are linear;
+# a loop ends where it starts. Part names must be unique in a script.
+# A key lands on a frame (the exporter samples frames): at 30 a second,
+# the head's, a tenth of a second is 3 frames, so give bp:s_etup a rate
+# that makes the times whole frames, before the keys.
 
 ## (part, clip, what, times, values) bp:k_eys 0: Python keying the part
 ## (or piece) PART in the clip CLIP: what is "location", "rotation" (x y
@@ -268,12 +268,12 @@ l:m_eshToml := { (name, most) z -> "mesh_toml(bpy.data.objects[" c_at (h:q_uote 
 
 ### The look: textures and bevels
 
-## A texture is a named material made once and shared by every part
-## painted with it: a procedural pattern of Blender's shader nodes that
-## repeats over a square METERS wide, baked into images PIXELS square
-## (base color; roughness and normal too, by maps) that the exported
-## .glb carries, each image once however many parts use it. A script
-## that uses these joins bp:look after bp:head.
+# A texture is a named material made once and shared by every part
+# painted with it: a procedural pattern of Blender's shader nodes that
+# repeats over a square METERS wide, baked into images PIXELS square
+# (base color; roughness and normal too, by maps) that the exported
+# .glb carries, each image once however many parts use it. A script
+# that uses these joins bp:look after bp:head.
 
 ## (name, kind, rgb, rgb2, meters, pixels, maps) bp:t_exture 0: Python
 ## making the texture NAME: kind is "stone" (4 courses of 2 blocks, the
@@ -313,11 +313,11 @@ l:p_aint := { (part, texture, turn) z -> "paint(" c_at (h:q_uote part) c_at ", "
 
 ### The look: figures
 
-## A figure is parts skinned to an armature: bones given as arrays, each
-## part bound to one bone (rigid) or shared between several (smooth),
-## and clips keyed on the bones. The exported .glb has a skin and each
-## clip as an animation of the bones' nodes, played by name. A script
-## that uses these joins bp:look after bp:head.
+# A figure is parts skinned to an armature: bones given as arrays, each
+# part bound to one bone (rigid) or shared between several (smooth),
+# and clips keyed on the bones. The exported .glb has a skin and each
+# clip as an animation of the bones' nodes, played by name. A script
+# that uses these joins bp:look after bp:head.
 
 ## (name, bones, heads, tails, parents) bp:a_rmature 0: Python making
 ## the armature NAME in the piece (or the group) being made: bones their
@@ -359,11 +359,11 @@ l:p_ose := { (rig, bone, clip, what, times, values) z ->
 
 ### The look: cloth
 
-## A cloth is a sheet of squares, some corners pinned, that Blender
-## simulates in a wind; the loop it finds is kept as shapes of the mesh
-## (glTF morph targets) and a clip that passes from each to the next,
-## so a game plays it by name as any clip. A script that uses these
-## joins bp:look after bp:head.
+# A cloth is a sheet of squares, some corners pinned, that Blender
+# simulates in a wind; the loop it finds is kept as shapes of the mesh
+# (glTF morph targets) and a clip that passes from each to the next,
+# so a game plays it by name as any clip. A script that uses these
+# joins bp:look after bp:head.
 
 ## (size, cuts) bp:g_ridMesh 0: an upright sheet, size wide and tall (x
 ## z), about its middle, cut into cuts squares (across, down): the

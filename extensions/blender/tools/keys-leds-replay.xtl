@@ -5,7 +5,6 @@
 
 raw := f_loor n_umbers []N_GET "work/keysrun/trace.txt"
 trace := (((t_ally raw) d_iv 38) c_at 38) r_eshape raw
-chunks := (1 + (o_ffsets t_ally trace) d_iv 64) p_artition trace
 rom := hx:CalcRom
 h:s_canRow := { (a,b,c,d,e,f) -> a c_at b c_at c c_at d c_at e c_at f }
 h:k_eyRow := { (a,b,c) -> a c_at b c_at c }
@@ -28,12 +27,6 @@ h:s_tep := { (core, scan, key, digits, previous, spi, had, i) row ->
   n_ot got m_atch want ? []P_ANIC "keys-leds model mismatch at clock " c_at (f_ormat i) c_at "\nmodel: " c_at (f_ormat got) c_at "\nRTL: " c_at f_ormat want
   (nextCore, nextScan, nextKey, nextDigits, r, nextSpi, nextHad, i + 1)
 }
-h:s_tate := { (state, _) -> state }
-h:c_hunk := { (state, j) ->
-  block := d_isclose j s_elect chunks
-  after := (t_ally block) '{ (st, k) -> (st h:s_tep k s_elect block, k + 1) } p_ower (state, 1)
-  (h:s_tate after, j + 1)
-}
-last := (t_ally chunks) 'h:c_hunk p_ower ((hx:Reset, fr:ScanReset, fr:KeyReset, 8 r_eshape 0, 0, fr:SpiReset, 0, 1), 1)
+last := (t_ally trace) '{ (st, k) -> (st h:s_tep k s_elect trace, k + 1) } p_ower ((hx:Reset, fr:ScanReset, fr:KeyReset, 8 r_eshape 0, 0, fr:SpiReset, 0, 1), 1)
 "PASS Hex1000 and Front replay: " c_at (f_ormat t_ally trace) c_at " active clocks; registers, R, scanner, debounce, handshake, digits, startup and SPI agree"
 hx:c_alc "C0DE+BEEF="
