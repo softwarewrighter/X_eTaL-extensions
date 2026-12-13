@@ -29,6 +29,7 @@ version.
 
 ## 2026-12-12
 
+- 16:58 `chore` Step 047-xetal-repin-c8b09e7 closed against its commit.
 - 16:41 `vendor` X_eTaL c8b09e7 (from bcdd353, 193 commits; X_eTaL-graphics' request: it pins c8b09e7 and builds on this repository's SDK and loader). xetal-ext-values converts `Value::View`, the window on a stored vector that `d_rop` and `t_ake` now give (X_eTaL step 265), as the vector of its items, a Char view as text, as a range already is (tested). xetal-x gives a bare script the words after it as `[]ARGS` (`Command::script`, X_eTaL QD10; `--ext` before the script stays xetal-x's; tested) and passes `--events` to `Drawing::new`. M6 (a name bound in a function is its own; a global is changed from a function only as `h:n!`): the Published test's `frame!` is `h:frame!`; X_eTaL's lints find nothing else here. HEX1000 models reviewed under the new pair (blender-keys-build-quick and blender-keys-leds-quick pass unchanged with Blender; the user) and recorded in HEX1000_REVIEWED. Asks: E11 landed (0.27 s, was 11.4 s), E14 open again (`Value::View` came without the promised notice). Step 047 added and closed against this commit. Also: the 2026-11-30 13:26 entry's category `pages`, which check-changes refuses, is `chore`.
 
 ## 2026-12-02
