@@ -112,6 +112,14 @@ evaluator's own `f_ormat` and `n_umbers`), the typed one what a Rust
 host pays for a value it already holds. X_eTaL code cannot make the
 typed call until E1.
 
+In use: the three extension's live page runs the city's program on the
+evaluator itself with an output hook (`run_keeping` in `web/shell`) and
+gives the player the city's 26 large tables as Float64Arrays; the
+calls refer to them by number. A city builds in about 106 ms in
+headless Chrome against 120 ms as text, and looks the same
+(`extensions/three/docs/README.md`, Its tables, typed). A call from
+X_eTaL code, `th:s_how!` included, is still text.
+
 ## In code
 
 The channel is `crates/xetal-ext-bridge`: `ExtStore` wraps a host's

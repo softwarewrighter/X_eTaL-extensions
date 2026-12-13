@@ -65,6 +65,10 @@ live:
 live-serve: live
     {{root}}/.venv/bin/python3 -m http.server {{port}} --bind 127.0.0.1 -d web/dist
 
+# How long the live page takes to build a city, in headless Chrome (port 8470 free): just build-time [--runs N] [SEED ...]
+build-time *args: live
+    {{root}}/scripts/three-build-time.py {{args}}
+
 # The ride as a video from the page itself, by headless Chrome (work/city/ride.mp4; needs `just city` first and port 8470 free)
 ride:
     {{root}}/scripts/three-ride.sh

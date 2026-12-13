@@ -286,21 +286,21 @@ h:s_kins := { where ->
     (("great", "matmul.webm", 1.8) cy:r_eel 0))
 }
 
-# what stands: towers, what is on them, the street's furniture
-h:b_uilt := { seed ->
-  lt := l:l_ots seed
-  (units, beacons) := (lt, seed) l:r_oofs 0
-  (((("ground", 1 7 r_eshape 0.0 0.0 -0.5 1400.0 1400.0 1.0 0.0, "street") cy:b_oxes 0) c_at (("walks", slabs, "walk") cy:b_oxes 0) c_at (("dashes", paint, "paint") cy:b_oxes 0)) c_at
-    ((("towers 0", (lt, 0) l:t_owers 0, "skin 0") cy:b_oxes 0) c_at (("towers 1", (lt, 1) l:t_owers 0, "skin 1") cy:b_oxes 0) c_at (("towers 2", (lt, 2) l:t_owers 0, "skin 2") cy:b_oxes 0)) c_at
-    ((("units", units, "dark") cy:b_oxes 0) c_at (("beacons", beacons, "beacon") cy:b_oxes 0)) c_at
-    ((("bands 0", (lt, seed, 0) l:b_ands 0, "neon 0") cy:b_oxes 0) c_at (("bands 1", (lt, seed, 1) l:b_ands 0, "neon 1") cy:b_oxes 0) c_at (("bands 2", (lt, seed, 2) l:b_ands 0, "neon 2") cy:b_oxes 0)) c_at
-    ((("screens 0", (lt, seed, 0) l:s_creens 0, "screen 0") cy:b_oxes 0) c_at (("screens 1", (lt, seed, 1) l:s_creens 0, "screen 1") cy:b_oxes 0)) c_at
-    ((("screens 2", (lt, seed, 2) l:s_creens 0, "screen 2") cy:b_oxes 0) c_at (("screens 3", (lt, seed, 3) l:s_creens 0, "screen 3") cy:b_oxes 0)) c_at
-    ((("screens 4", (lt, seed, 4) l:s_creens 0, "screen 4") cy:b_oxes 0) c_at (("screens 5", (lt, seed, 5) l:s_creens 0, "screen 5") cy:b_oxes 0)) c_at
-    ((("screens 6", (lt, seed, 6) l:s_creens 0, "screen 6") cy:b_oxes 0) c_at (("screens 7", (lt, seed, 7) l:s_creens 0, "screen 7") cy:b_oxes 0)) c_at
-    ((("screens 8", (lt, seed, 8) l:s_creens 0, "screen 8") cy:b_oxes 0) c_at (("screens 9", (lt, seed, 9) l:s_creens 0, "screen 9") cy:b_oxes 0)) c_at
-    ((("screens 10", (lt, seed, 10) l:s_creens 0, "screen 10") cy:b_oxes 0)) c_at
-    ((("posts", stems c_at_1 arms, "dark") cy:b_oxes 0) c_at (("bulbs", bulbs, "warm") cy:b_oxes 0) c_at (("lamps", glows) cy:l_amps 0)) c_at
+# what stands: towers, what is on them, the street's furniture; the
+# large tables (nc:t_ables) by their number, through r_ef
+h:b_uilt := { r_ef ->
+  p_ut := { (name, i, material) z -> (name, (i, 7) r_ef 0, material) cy:b_oxesBy 0 }
+  (((("ground", 1 7 r_eshape 0.0 0.0 -0.5 1400.0 1400.0 1.0 0.0, "street") cy:b_oxes 0) c_at (("walks", 1, "walk") p_ut 0) c_at (("dashes", 2, "paint") p_ut 0)) c_at
+    ((("towers 0", 3, "skin 0") p_ut 0) c_at (("towers 1", 4, "skin 1") p_ut 0) c_at (("towers 2", 5, "skin 2") p_ut 0)) c_at
+    ((("units", 6, "dark") p_ut 0) c_at (("beacons", 7, "beacon") p_ut 0)) c_at
+    ((("bands 0", 8, "neon 0") p_ut 0) c_at (("bands 1", 9, "neon 1") p_ut 0) c_at (("bands 2", 10, "neon 2") p_ut 0)) c_at
+    ((("screens 0", 11, "screen 0") p_ut 0) c_at (("screens 1", 12, "screen 1") p_ut 0)) c_at
+    ((("screens 2", 13, "screen 2") p_ut 0) c_at (("screens 3", 14, "screen 3") p_ut 0)) c_at
+    ((("screens 4", 15, "screen 4") p_ut 0) c_at (("screens 5", 16, "screen 5") p_ut 0)) c_at
+    ((("screens 6", 17, "screen 6") p_ut 0) c_at (("screens 7", 18, "screen 7") p_ut 0)) c_at
+    ((("screens 8", 19, "screen 8") p_ut 0) c_at (("screens 9", 20, "screen 9") p_ut 0)) c_at
+    ((("screens 10", 21, "screen 10") p_ut 0)) c_at
+    ((("posts", 22, "dark") p_ut 0) c_at (("bulbs", 23, "warm") p_ut 0) c_at (("lamps", (24, 8) r_ef 0) cy:l_ampsBy 0)) c_at
     ((("spans", spans, "skin 0") cy:b_oxes 0) c_at (("strips", strips, "neon 1") cy:b_oxes 0)) c_at
     (("pylons", pylons, "dark") cy:b_oxes 0) c_at (("great", great, "great") cy:b_oxes 0))
 }
@@ -313,15 +313,48 @@ h:s_igns := { z ->
     (("sign 7", "KERNEL", 0.0 94.2 19.0, 1.6, 0, 0, "neon 2") cy:s_ign 0) c_at (("sign 8", "HOTEL", 10.4 150.0 30.0, 2.6, 0, 1, "neon 2") cy:s_ign 0))
 }
 
-# what moves: a car and a flier, made once, and their fleets
-h:t_raffic := { seed ->
+# what moves: a car and a flier, made once, and their fleets (the
+# large tables by their number, through r_ef)
+h:t_raffic := { r_ef ->
   (((cy:m_odel "car") c_at (("car body", 2 7 r_eshape 0.0 0.0 0.55 4.4 1.9 0.6 0.0  -0.3 0.0 1.1 2.4 1.7 0.55 0.0, "shell", "car") cy:p_arts 0)) c_at
     ((("car head", 2 7 r_eshape 2.2 0.6 0.6 0.06 0.35 0.15 0.0  2.2 -0.6 0.6 0.06 0.35 0.15 0.0, "head", "car") cy:p_arts 0)) c_at
     ((("car tail", 1 7 r_eshape -2.2 0.0 0.72 0.06 1.6 0.1 0.0, "tail", "car") cy:p_arts 0)) c_at
     ((cy:m_odel "flier") c_at (("flier body", 3 7 r_eshape 0.0 0.0 0.0 5.2 2.2 0.7 0.0  -0.4 0.0 0.55 2.6 1.9 0.5 0.0  -2.3 0.0 0.7 0.9 2.8 0.08 0.0, "shell", "flier") cy:p_arts 0)) c_at
     ((("flier head", 1 7 r_eshape 2.6 0.0 0.0 0.06 1.5 0.12 0.0, "head", "flier") cy:p_arts 0) c_at (("flier tail", 1 7 r_eshape -2.6 0.0 0.1 0.06 1.9 0.12 0.0, "tail", "flier") cy:p_arts 0)) c_at
     ((("flier under", 1 7 r_eshape 0.0 0.0 -0.4 4.0 1.6 0.05 0.0, "neon 1", "flier") cy:p_arts 0)) c_at
-    (("cars", "car", l:c_ars seed) cy:f_leet 0) c_at (("fliers", "flier", l:f_liers seed) cy:f_leet 0))
+    (("cars", "car", (25, 6) r_ef 0) cy:f_leetBy 0) c_at (("fliers", "flier", (26, 6) r_ef 0) cy:f_leetBy 0))
+}
+
+## nc:t_ables seed: the city's large tables, each boxed, in the order
+## the calls refer to them (nc:c_ityTables): 1 walks, 2 dashes, 3 to 5
+## the towers of each skin, 6 roof units, 7 beacons, 8 to 10 bands of
+## each neon, 11 to 21 the screens of each kind, 22 lamp posts, 23
+## bulbs, 24 lamps (rows as cy:l_ampRows makes them), 25 cars, 26
+## fliers. Boxes are 7 numbers a row, lamps 8, fleets 6.
+## >> "nc:" u_se< "NeonCity"
+## >> t_ally nc:t_ables 7
+## 26
+l:t_ables := { seed ->
+  lt := l:l_ots seed
+  (units, beacons) := (lt, seed) l:r_oofs 0
+  (((e_nclose slabs) c_at (e_nclose paint) c_at (e_nclose (lt, 0) l:t_owers 0) c_at (e_nclose (lt, 1) l:t_owers 0) c_at (e_nclose (lt, 2) l:t_owers 0)) c_at
+    ((e_nclose units) c_at (e_nclose beacons)) c_at
+    ((e_nclose (lt, seed, 0) l:b_ands 0) c_at (e_nclose (lt, seed, 1) l:b_ands 0) c_at (e_nclose (lt, seed, 2) l:b_ands 0)) c_at
+    ((e_nclose (lt, seed, 0) l:s_creens 0) c_at (e_nclose (lt, seed, 1) l:s_creens 0) c_at (e_nclose (lt, seed, 2) l:s_creens 0) c_at (e_nclose (lt, seed, 3) l:s_creens 0)) c_at
+    ((e_nclose (lt, seed, 4) l:s_creens 0) c_at (e_nclose (lt, seed, 5) l:s_creens 0) c_at (e_nclose (lt, seed, 6) l:s_creens 0) c_at (e_nclose (lt, seed, 7) l:s_creens 0)) c_at
+    ((e_nclose (lt, seed, 8) l:s_creens 0) c_at (e_nclose (lt, seed, 9) l:s_creens 0) c_at (e_nclose (lt, seed, 10) l:s_creens 0)) c_at
+    ((e_nclose stems c_at_1 arms) c_at (e_nclose bulbs) c_at (e_nclose cy:l_ampRows glows)) c_at
+    ((e_nclose l:c_ars seed) c_at e_nclose l:f_liers seed))
+}
+
+# (r_ef, media, width, height, fps, samples, device) h:c_alls 0: the
+# city's calls, its large tables referred to through r_ef: (i, k) r_ef 0
+# is how the player reads table i of nc:t_ables, k numbers to a row
+h:c_alls := { (r_ef, where, w, h, fps, samples, device) z ->
+  ((((w, h, fps, l:seconds, samples, device) cy:s_tage 0) c_at (("AgX - Punchy", 0.0, 0.5) cy:l_ook 0) c_at ((30 14 40, 2 3 8, 1.0) cy:s_ky 0)) c_at
+    ((h:s_kins where) c_at (h:b_uilt 'r_ef) c_at (h:s_igns 0) c_at h:t_raffic 'r_ef) c_at
+    ((("haze", 1 6 r_eshape 0.0 0.0 110.0 1300.0 1300.0 220.0, 150 165 255, 0.0012, 0.5) cy:f_og 0) c_at (("vent", plumes, 255 255 255, 1.2, 1.5) cy:s_team 0)) c_at
+    ((l:times, l:eyes, l:aims, 24, 2.0) cy:f_ly 0) c_at ((1.0, 0.6, 0.6) cy:b_loom 0) c_at cy:report)
 }
 
 ## (seed, media, width, height, fps, samples, device) nc:c_ity 0: the
@@ -333,12 +366,25 @@ h:t_raffic := { seed ->
 ## signs and traffic, haze over it all, steam, the camera's flight and
 ## the report. Blender's player is cy:head (nc:s_cene); a player in
 ## another renderer that defines the same functions draws the same
-## city from the same text (Three.xtl's, in a browser).
+## city from the same text (Three.xtl's, in a browser). Every table is
+## in the text (cy:r_ows).
 l:c_ity := { (seed, where, w, h, fps, samples, device) z ->
-  ((((w, h, fps, l:seconds, samples, device) cy:s_tage 0) c_at (("AgX - Punchy", 0.0, 0.5) cy:l_ook 0) c_at ((30 14 40, 2 3 8, 1.0) cy:s_ky 0)) c_at
-    ((h:s_kins where) c_at (h:b_uilt seed) c_at (h:s_igns 0) c_at h:t_raffic seed) c_at
-    ((("haze", 1 6 r_eshape 0.0 0.0 110.0 1300.0 1300.0 220.0, 150 165 255, 0.0012, 0.5) cy:f_og 0) c_at (("vent", plumes, 255 255 255, 1.2, 1.5) cy:s_team 0)) c_at
-    ((l:times, l:eyes, l:aims, 24, 2.0) cy:f_ly 0) c_at ((1.0, 0.6, 0.6) cy:b_loom 0) c_at cy:report)
+  tables := l:t_ables seed
+  r_ows := { (i, k) z -> (d_isclose i s_elect tables, k) cy:r_ows 0 }
+  ('r_ows, where, w, h, fps, samples, device) h:c_alls 0
+}
+
+## (media, width, height, fps, samples, device) nc:c_ityTables 0: the
+## calls of nc:c_ity without its large tables: each is referred to by
+## its number, table(i, k), for a player that is given nc:t_ables of the
+## seed as typed arrays (the three extension's live page); the rest is
+## the same text, whatever the seed
+## >> "nc:" u_se< "NeonCity"
+## >> t_ally ("media", 1280, 720, 30, 24, "GPU") nc:c_ityTables 0
+## 6464
+l:c_ityTables := { (where, w, h, fps, samples, device) z ->
+  r_ef := { (i, k) z -> "table(" c_at (f_ormat i) c_at ", " c_at (f_ormat k) c_at ")" }
+  ('r_ef, where, w, h, fps, samples, device) h:c_alls 0
 }
 
 ## (width, height, fps, samples, device) nc:s_cene 0: the whole script

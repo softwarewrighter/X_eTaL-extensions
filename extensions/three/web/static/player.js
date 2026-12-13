@@ -293,6 +293,16 @@ export function play(host, calls, options = {}) {
       for (let i = 0; i < v.length; i += k) rows.push(v.slice(i, i + k));
       return rows;
     },
+    // table i (from 1) of those the page was given typed (options.tables:
+    // { cols, data }, data a Float64Array), as the rows nums makes
+    table(i, k) {
+      const t = (options.tables || [])[i - 1];
+      if (!t) throw new Error(`table(${i}, ${k}): the page was given no table ${i}`);
+      if (t.cols !== k) throw new Error(`table(${i}, ${k}): its rows are ${t.cols} numbers, not ${k}`);
+      const rows = [];
+      for (let r = 0; r < t.data.length; r += k) rows.push(Array.from(t.data.subarray(r, r + k)));
+      return rows;
+    },
     stage(w, h, fps, seconds) { film.seconds = seconds; },
     look(name, exposure) { film.exposure = exposure; },
     sky(horizon, zenith, strength) {

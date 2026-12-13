@@ -30,7 +30,7 @@ export function start(setup = {}) {
   if (opener) opener.addEventListener('click', () => about.showModal());
   if (q.has('about')) { if (about.showModal) about.showModal(); else about.open = true; }
   const mark = (mode) => buttons.forEach((b) => b.classList.toggle('on', b.id === mode));
-  let city = null, mode = q.get('mode') || 'ride', built = '', high = 0;
+  let city = null, mode = q.get('mode') || 'ride', built = '', high = 0, tables = [];
   const live = {
     show(calls) {
       if (isBoard(calls)) { live.board(calls); return; }
@@ -48,6 +48,9 @@ export function start(setup = {}) {
         },
       };
       if (q.has('t')) options.time = Number(q.get('t'));
+      // the tables the calls read by number, given just before them
+      options.tables = tables;
+      tables = [];
       city = play(view, calls, options);
       mark(mode);
       document.title = document.title.replace(/: (ready|error)$/, '') + ': ready';
@@ -96,6 +99,8 @@ export function start(setup = {}) {
         number.value = seed;
         try {
           built = '  ' + build(seed);
+          // the figure kept where a measurement reads it without a frame drawn (scripts/three-build-time.py)
+          form.dataset.built = built.trim();
         } catch (e) {
           live.fail(e);
         }
@@ -106,6 +111,7 @@ export function start(setup = {}) {
     },
   };
   buttons.forEach((b) => b.addEventListener('click', () => { if (city && city.mode) city.mode(b.id); }));
-  globalThis.xetalThree = { show: live.show };
+  // tables(list): a program's large tables, typed, for the next show
+  globalThis.xetalThree = { show: live.show, tables: (list) => { tables = list; } };
   return live;
 }

@@ -634,7 +634,7 @@ extension runs the launcher and reports what happened. Renderer: EEVEE
 | 40 | board-unknown-calls | (done 2026-11-17; inserted, a bug in evolving-game's asks) a scene's call the board player does not know is skipped and counted (`count().unknown`, on the page's status line) and every other line drawn, so a scene written for a newer player is drawn by an older one; before, the unknown name threw and nothing of the scene was shown |
 | 41 | winter-planet | (done 2026-11-17: `crates/xetal-ext-values`, seven tests against the real evaluator, built for wasm32; a 65536 by 3 Float array out and back in about 1.5 ms typed against 120 to 150 ms as text; rescoped 2026-11-14 to typed-values; the slug is kept, a saga step is not renamed mid-saga) a shared crate the fork can pin: checked conversion between the evaluator's values and ABI V1 values in both directions with no text in between, for native and wasm32; the fork's workload as the test (an N by 3 Float and a T by 3 Int array as one mesh, malformed shapes and non-finite numbers refused with the caller named, an explicit f64 to f32 policy); measured against the text bridge (`work/bridge-bench.xtl` is the start). No snow demo and no Blender film here |
 | 42 | cell-plan | (done 2026-11-24; inserted, meta, the user: a programmable robot cell assembling circuits in 3D, driven by an agent over MCP) docs/cell-design.md and Saga 17, queued at `.agentrail-queue/assembly-cell/` (14 steps); no code |
-| 43 | winter-planet-render | (rescoped 2026-11-14 to typed-values-use) the proof in this repository and the hand-over: the three extension's live city builds its scene from typed arrays through that crate instead of call text, with the build time before and after; docs/abi-v1.md and docs/bridge.md say what is typed and what is still text until E1; the fork told which commit to pin |
+| 43 | winter-planet-render | (rescoped 2026-11-14 to typed-values-use; done 2026-12-12) the proof in this repository and the hand-over: the three extension's live city gives its 26 large tables (boxes, lamps, fleets) to the player typed through the crate (`boxed`, the page's `run_keeping` with the evaluator's output hook) and its calls refer to them by number (`nc:t_ables`, `nc:c_ityTables`; Cycles.xtl's `b_oxesBy`, `l_ampsBy`, `f_leetBy`, `r_ows`, `l_ampRows`); the text city unchanged byte for byte. Build time in headless Chrome 120 ms to 106 ms (`just ext three build-time`); shots identical; the page test checks the tables against the text city's numbers. docs/abi-v1.md and docs/bridge.md say what is typed and what is still text until E1; the fork's acceptance list below |
 | 44 | gpu-run-m1 | (inserted 2026-11-05) fresh M1 Max event and transfer measurements on the same artifacts, then update the execution media. Requires its SSH hostname/user or local access; do not infer zero-copy or fabricate a timing comparison from the unified-memory architecture |
 | 45 | explain-release | the goal of steps 11, 14 to 16, 18 to 20 (the user, 2026-10-14): X_eTaL driving a GPU, an FPGA and Blender, shown for a blog post and possibly a narrated YouTube video later. A 60 s trailer (one X_eTaL program, three targets), the blog's media (stills, short loops), YouTube masters and Shorts with their cue sheets, the recordings on the site, the extension's page, the retrospective |
 | 46 | xetal-x-args-text | (done 2026-12-02, added and closed against its commit) xetal-x stops on a command-line word that is not UTF-8 (X_eTaL QD10) |
@@ -703,11 +703,23 @@ Decided with the user (2026-11-14, "Support the fork"):
   on the pinned runtime's representation, because the bridge here is
   text only (A6) and E1 has not landed. ABI V1 already carries dense
   Int and Float arrays (A3); what is missing is a shared, checked path
-  from the evaluator's values to ABI values. Steps 28 and 29 (winter-planet, winter-planet-render) build
+  from the evaluator's values to ABI values. Steps 41 and 43 (winter-planet, winter-planet-render) build
   that and prove it on the live city.
 - Not taken: the reference's shaders as hand-written WGSL behind an
   extension (that is hand coding again), and the web extension as a
   route (it serves pages; it draws nothing).
+
+The hand-over (step 43, 2026-12-12). The fork may pin this repository
+at the commit that closes step 43 (agentrail records it), with X_eTaL
+c8b09e7. Against its Integration acceptance (its docs/xetal-asks.md):
+
+| Item | Here |
+| ---- | ---- |
+| 1. typed arguments and results registered with the host and the type checker | waits for E1: a facade's call is text, and the type checker sees only its X_eTaL type |
+| 2. dense values through the ABI, IDs not encoded as Floats | met on the host's path: `to_abi` and `boxed` keep Int as Int and Float as Float (a mixed array is refused, never converted); the city's tables are all Float |
+| 3. f64 to f32 explicitly, under the application's policy | in the crate since step 41 (`f32s`, `Narrow::Exact` or `Rounded`); the city keeps `f64` so its numbers are the text's |
+| 4. transport shared, geometry policy in the application; typed against `ext:` for the same program | met: `boxed` (the crate) and `run_keeping` (the page shell) are shared, the city's layout stays in NeonCity.xtl; the same city typed and as text, compared number for number (the page test) and timed (120 against 106 ms) |
+| 5. caller spans and resource errors; native and browser runs, reset, bounded transfers | partly: errors name the caller (`nc:t_ables: box 3: ...`), run natively (tests) and in headless Chrome, the page's tables cleared after each scene, transfers within ABI V1's bound; an X_eTaL caller's span waits for E1 |
 
 ### Retrospective, steps 1 to 4 (2026-10-11)
 

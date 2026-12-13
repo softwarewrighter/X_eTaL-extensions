@@ -49,6 +49,39 @@ pub fn to_abi(caller: &str, value: &Value<'_>) -> Result<Abi, Error> {
     }
 }
 
+/// Each item of a vector of boxes as an ABI value: how a program gives
+/// a host several arrays in one value (`(e_nclose a) c_at e_nclose b`),
+/// each its own shape and kind. A vector of plain items is refused.
+///
+/// # Errors
+///
+/// When the value is not a vector of boxes, or a box holds a value
+/// [`to_abi`] refuses (its error, naming the box by its number from 1).
+pub fn boxed(caller: &str, value: &Value<'_>) -> Result<Vec<Abi>, Error> {
+    let items = match value {
+        Value::Array(a) if a.rank() == 1 => a.data().to_vec(),
+        Value::View(v) => v.items().data().to_vec(),
+        other => {
+            return Err(Error::new(
+                caller,
+                format!("{} is not a vector of boxes", name(other)),
+            ));
+        }
+    };
+    items
+        .iter()
+        .enumerate()
+        .map(|(i, item)| match item {
+            Value::Boxed(inner) => to_abi(caller, inner)
+                .map_err(|e| Error::new(caller, format!("box {}: {}", i + 1, e.message()))),
+            other => Err(Error::new(
+                caller,
+                format!("item {} is {}, not a box", i + 1, name(other)),
+            )),
+        })
+        .collect()
+}
+
 /// An ABI value as the evaluator's value: text is a Char vector, an
 /// array of rank 0 its one item (the evaluator's scalars are never
 /// arrays).

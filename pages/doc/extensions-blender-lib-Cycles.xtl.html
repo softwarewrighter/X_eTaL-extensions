@@ -238,6 +238,7 @@
 <li class="item"><a href="#l.head">ˡhead</a></li>
 <li><a href="#section-2">Numbers and text into Python</a></li>
 <li class="item"><a href="#h.n_ums"><span class="c-libfunc">ʰn̲ums</span></a></li>
+<li class="item"><a href="#l.r_ows"><span class="c-libfunc">ˡr̲ows</span></a></li>
 <li class="item"><a href="#h.q_uoteIn"><span class="c-libfunc">ʰq̲uoteIn</span></a></li>
 <li class="item"><a href="#h.q_uote"><span class="c-libfunc">ʰq̲uote</span></a></li>
 <li class="item"><a href="#h.r_gb"><span class="c-libfunc">ʰr̲gb</span></a></li>
@@ -259,12 +260,16 @@
 <li class="item"><a href="#l.s_lides"><span class="c-libfunc">ˡs̲lides</span></a></li>
 <li><a href="#section-5">Things</a></li>
 <li class="item"><a href="#l.b_oxes"><span class="c-libfunc">ˡb̲oxes</span></a></li>
+<li class="item"><a href="#l.b_oxesBy"><span class="c-libfunc">ˡb̲oxesBy</span></a></li>
 <li class="item"><a href="#l.s_ign"><span class="c-libfunc">ˡs̲ign</span></a></li>
 <li class="item"><a href="#l.m_odel"><span class="c-libfunc">ˡm̲odel</span></a></li>
 <li class="item"><a href="#l.p_arts"><span class="c-libfunc">ˡp̲arts</span></a></li>
 <li class="item"><a href="#l.f_leet"><span class="c-libfunc">ˡf̲leet</span></a></li>
+<li class="item"><a href="#l.f_leetBy"><span class="c-libfunc">ˡf̲leetBy</span></a></li>
 <li><a href="#section-6">Light and air</a></li>
 <li class="item"><a href="#l.l_amps"><span class="c-libfunc">ˡl̲amps</span></a></li>
+<li class="item"><a href="#l.l_ampRows"><span class="c-libfunc">ˡl̲ampRows</span></a></li>
+<li class="item"><a href="#l.l_ampsBy"><span class="c-libfunc">ˡl̲ampsBy</span></a></li>
 <li class="item"><a href="#l.s_pots"><span class="c-libfunc">ˡs̲pots</span></a></li>
 <li class="item"><a href="#l.f_og"><span class="c-libfunc">ˡf̲og</span></a></li>
 <li class="item"><a href="#l.s_team"><span class="c-libfunc">ˡs̲team</span></a></li>
@@ -859,11 +864,25 @@ Black when work/fonts has it (<code>just font</code>), else Blender's own.</p>
 <h3><a href="#h.n_ums"><span class="c-libfunc">ʰn̲ums</span></a> <span class="type">: Any c =&gt; (a, b) -&gt; c -&gt; Char</span></h3>
 <div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L542">line 542</a></div>
 <pre class="code"><span class="c-libfunc">ʰn̲ums</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>v, k<span class="c-depth1">)</span> z → <span class="c-string">&quot;nums('&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> v<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;', &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> k<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span> <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#h.r_gb"><span class="c-libfunc">ʰr̲gb</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#h.t_uple"><span class="c-libfunc">ʰt̲uple</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.b_oxes"><span class="c-libfunc">ˡb̲oxes</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.p_arts"><span class="c-libfunc">ˡp̲arts</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_leet"><span class="c-libfunc">ˡf̲leet</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.l_amps"><span class="c-libfunc">ˡl̲amps</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_pots"><span class="c-libfunc">ˡs̲pots</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_og"><span class="c-libfunc">ˡf̲og</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_team"><span class="c-libfunc">ˡs̲team</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_ly"><span class="c-libfunc">ˡf̲ly</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.r_ows"><span class="c-libfunc">ˡr̲ows</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#h.r_gb"><span class="c-libfunc">ʰr̲gb</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#h.t_uple"><span class="c-libfunc">ʰt̲uple</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.p_arts"><span class="c-libfunc">ˡp̲arts</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_pots"><span class="c-libfunc">ˡs̲pots</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_og"><span class="c-libfunc">ˡf̲og</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_team"><span class="c-libfunc">ˡs̲team</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_ly"><span class="c-libfunc">ˡf̲ly</span></a></div>
+</div>
+<div class="item" id="l.r_ows">
+<h3><a href="#l.r_ows"><span class="c-libfunc">ˡr̲ows</span></a> <span class="type">: (Num a, Any c) =&gt; (a, b) -&gt; c -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L550">line 550</a></div>
+<div class="doc">
+<p>(table, k) cy:r_ows 0: a table as a player reads it, k numbers to a
+row: the reference cy:b_oxesBy, cy:l_ampsBy and cy:f_leetBy take
+when the numbers go in the calls' text (any player, Blender's too)</p>
+<pre class="example"><span class="prompt">      </span><span class="c-string">&quot;cy:&quot;</span> <a href="std-System.xtlm.html#s.u_se-3c" class="c-macro">u̲se&lt;</a> <a href="extensions-blender-lib-Cycles.xtl.html" class="c-string">&quot;Cycles&quot;</a></pre>
+<pre class="example"><span class="prompt">      </span><span class="c-depth0">(</span><span class="c-number">2</span> <span class="c-number">2</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1</span> <span class="c-number">2</span> <span class="c-number">3</span> <span class="c-number">4</span>, <span class="c-number">2</span><span class="c-depth0">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.r_ows" class="c-libfunc">ᶜʸr̲ows</a> <span class="c-number">0</span>
+nums('1.0 2.0 3.0 4.0', 2)</pre>
+</div>
+<pre class="code"><span class="c-libfunc">ˡr̲ows</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>t, k<span class="c-depth1">)</span> z → <span class="c-depth1">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> t, k<span class="c-depth1">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.b_oxes"><span class="c-libfunc">ˡb̲oxes</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_leet"><span class="c-libfunc">ˡf̲leet</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.l_amps"><span class="c-libfunc">ˡl̲amps</span></a>, <a href="extensions-blender-demos-NeonCity.xtl.html#l.c_ity"><span class="c-libfunc">ˡc̲ity</span></a></div>
 </div>
 <div class="item" id="h.q_uoteIn">
 <h3><a href="#h.q_uoteIn"><span class="c-libfunc">ʰq̲uoteIn</span></a> <span class="type">: Int -&gt; Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L547">line 547</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L555">line 555</a></div>
 <pre class="code"><span class="c-libfunc">ʰq̲uoteIn</span> ← <span class="c-depth0">{</span> q t →
   <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> t ? <a href="builtins.html#-5b-5dU_CHAR" class="c-builtin">⎕U̲CHAR</a> q <a href="builtins.html#c_at" class="c-builtin">c̲at</a> q
   c ← <a href="builtins.html#-5b-5dU_CS" class="c-builtin">⎕U̲CS</a> t
@@ -876,25 +895,25 @@ Black when work/fonts has it (<code>just font</code>), else Blender's own.</p>
 </div>
 <div class="item" id="h.q_uote">
 <h3><a href="#h.q_uote"><span class="c-libfunc">ʰq̲uote</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L557">line 557</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L565">line 565</a></div>
 <pre class="code"><span class="c-libfunc">ʰq̲uote</span> ← <span class="c-depth0">{</span> t → <span class="c-number">39</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.q_uoteIn" class="c-libfunc">ʰq̲uoteIn</a> t <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.s_tage"><span class="c-libfunc">ˡs̲tage</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.l_ook"><span class="c-libfunc">ˡl̲ook</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_urface"><span class="c-libfunc">ˡs̲urface</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.n_eon"><span class="c-libfunc">ˡn̲eon</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_acade"><span class="c-libfunc">ˡf̲acade</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.w_et"><span class="c-libfunc">ˡw̲et</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_creen"><span class="c-libfunc">ˡs̲creen</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.m_edia"><span class="c-libfunc">ˡm̲edia</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.r_eel"><span class="c-libfunc">ˡr̲eel</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_lides"><span class="c-libfunc">ˡs̲lides</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.b_oxes"><span class="c-libfunc">ˡb̲oxes</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_ign"><span class="c-libfunc">ˡs̲ign</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.m_odel"><span class="c-libfunc">ˡm̲odel</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.p_arts"><span class="c-libfunc">ˡp̲arts</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_leet"><span class="c-libfunc">ˡf̲leet</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.l_amps"><span class="c-libfunc">ˡl̲amps</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_pots"><span class="c-libfunc">ˡs̲pots</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_og"><span class="c-libfunc">ˡf̲og</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_team"><span class="c-libfunc">ˡs̲team</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_till"><span class="c-libfunc">ˡs̲till</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_rames"><span class="c-libfunc">ˡf̲rames</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.e_ncode"><span class="c-libfunc">ˡe̲ncode</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.s_tage"><span class="c-libfunc">ˡs̲tage</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.l_ook"><span class="c-libfunc">ˡl̲ook</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_urface"><span class="c-libfunc">ˡs̲urface</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.n_eon"><span class="c-libfunc">ˡn̲eon</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_acade"><span class="c-libfunc">ˡf̲acade</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.w_et"><span class="c-libfunc">ˡw̲et</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_creen"><span class="c-libfunc">ˡs̲creen</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.m_edia"><span class="c-libfunc">ˡm̲edia</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.r_eel"><span class="c-libfunc">ˡr̲eel</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_lides"><span class="c-libfunc">ˡs̲lides</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.b_oxesBy"><span class="c-libfunc">ˡb̲oxesBy</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_ign"><span class="c-libfunc">ˡs̲ign</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.m_odel"><span class="c-libfunc">ˡm̲odel</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.p_arts"><span class="c-libfunc">ˡp̲arts</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_leetBy"><span class="c-libfunc">ˡf̲leetBy</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.l_ampsBy"><span class="c-libfunc">ˡl̲ampsBy</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_pots"><span class="c-libfunc">ˡs̲pots</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_og"><span class="c-libfunc">ˡf̲og</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_team"><span class="c-libfunc">ˡs̲team</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_till"><span class="c-libfunc">ˡs̲till</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_rames"><span class="c-libfunc">ˡf̲rames</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.e_ncode"><span class="c-libfunc">ˡe̲ncode</span></a></div>
 </div>
 <div class="item" id="h.r_gb">
 <h3><a href="#h.r_gb"><span class="c-libfunc">ʰr̲gb</span></a> <span class="type">: Num a =&gt; a -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L560">line 560</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L568">line 568</a></div>
 <pre class="code"><span class="c-libfunc">ʰr̲gb</span> ← <span class="c-depth0">{</span> c → <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="extensions-blender-lib-Cycles.xtl.html#l.l_inear" class="c-libfunc">ˡl̲inear</a> c, <span class="c-number">3</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;[0]&quot;</span> <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.s_ky"><span class="c-libfunc">ˡs̲ky</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_urface"><span class="c-libfunc">ˡs̲urface</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.n_eon"><span class="c-libfunc">ˡn̲eon</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_acade"><span class="c-libfunc">ˡf̲acade</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.w_et"><span class="c-libfunc">ˡw̲et</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_creen"><span class="c-libfunc">ˡs̲creen</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.f_og"><span class="c-libfunc">ˡf̲og</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_team"><span class="c-libfunc">ˡs̲team</span></a></div>
 </div>
 <div class="item" id="h.t_uple">
 <h3><a href="#h.t_uple"><span class="c-libfunc">ʰt̲uple</span></a> <span class="type">: Num a =&gt; a -&gt; Char</span></h3>
-<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L563">line 563</a></div>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L571">line 571</a></div>
 <pre class="code"><span class="c-libfunc">ʰt̲uple</span> ← <span class="c-depth0">{</span> v → <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> v, <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> v<span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;[0]&quot;</span> <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.f_acade"><span class="c-libfunc">ˡf̲acade</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_ign"><span class="c-libfunc">ˡs̲ign</span></a></div>
 </div>
 <div class="item" id="l.l_inear">
 <h3><a href="#l.l_inear"><span class="c-libfunc">ˡl̲inear</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L570">line 570</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L578">line 578</a></div>
 <div class="doc">
 <p>cy:l_inear color: a color's channels, 0 to 255 (sRGB), as the linear
 values, 0 to 1, that Blender's materials and lights take</p>
@@ -903,12 +922,12 @@ values, 0 to 1, that Blender's materials and lights take</p>
 0.0 1.0</pre>
 </div>
 <pre class="code"><span class="c-libfunc">ˡl̲inear</span> ← <span class="c-depth0">{</span> c → <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> c<span class="c-depth2">)</span> <a href="builtins.html#-2f" class="c-symbol">÷</a> <span class="c-number">255.0</span><span class="c-depth1">)</span> <a href="builtins.html#-5e" class="c-symbol">^</a> <span class="c-number">2.2</span> <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#h.r_gb"><span class="c-libfunc">ʰr̲gb</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.l_amps"><span class="c-libfunc">ˡl̲amps</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_pots"><span class="c-libfunc">ˡs̲pots</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#h.r_gb"><span class="c-libfunc">ʰr̲gb</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.l_ampRows"><span class="c-libfunc">ˡl̲ampRows</span></a>, <a href="extensions-blender-lib-Cycles.xtl.html#l.s_pots"><span class="c-libfunc">ˡs̲pots</span></a></div>
 </div>
 <h2 class="section" id="section-3">The picture</h2>
 <div class="item" id="l.s_tage">
 <h3><a href="#l.s_tage"><span class="c-libfunc">ˡs̲tage</span></a> <span class="type">: Any f =&gt; (a, b, c, d, e, Char) -&gt; f -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L585">line 585</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L593">line 593</a></div>
 <div class="doc">
 <p>(width, height, fps, seconds, samples, device) cy:s_tage 0: Python
 setting Cycles, the picture's size, the frame rate, the film's
@@ -925,11 +944,11 @@ stage(640, 360, 30, 6.0, 24, 'GPU')</pre>
 <pre class="code"><span class="c-libfunc">ˡs̲tage</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>w, h, fps, secs, samples, device<span class="c-depth1">)</span> z →
   <span class="c-string">&quot;stage(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> w<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> h<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> fps<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> secs<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> samples<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> device<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#l.c_ity"><span class="c-libfunc">ˡc̲ity</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.c_alls"><span class="c-libfunc">ʰc̲alls</span></a></div>
 </div>
 <div class="item" id="l.l_ook">
 <h3><a href="#l.l_ook"><span class="c-libfunc">ˡl̲ook</span></a> <span class="type">: Any c =&gt; (Char, a, b) -&gt; c -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L594">line 594</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L602">line 602</a></div>
 <div class="doc">
 <p>(look, exposure, shutter) cy:l_ook 0: Python setting the look (one of
 Blender's AgX looks by name, &quot;AgX - Punchy&quot; for more contrast and
@@ -940,11 +959,11 @@ camera; 0 for no blur)</p>
 <pre class="code"><span class="c-libfunc">ˡl̲ook</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, exposure, shutter<span class="c-depth1">)</span> z →
   <span class="c-string">&quot;look(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> name<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> exposure<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> shutter<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#l.c_ity"><span class="c-libfunc">ˡc̲ity</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.c_alls"><span class="c-libfunc">ʰc̲alls</span></a></div>
 </div>
 <div class="item" id="l.s_ky">
 <h3><a href="#l.s_ky"><span class="c-libfunc">ˡs̲ky</span></a> <span class="type">: (Num a, Num b, Any d) =&gt; (a, b, c) -&gt; d -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L601">line 601</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L609">line 609</a></div>
 <div class="doc">
 <p>(horizon, zenith, strength) cy:s_ky 0: Python making the sky: one
 color at the horizon blending into another overhead, that bright (1
@@ -953,11 +972,11 @@ as given; a night sky's colors are near black)</p>
 <pre class="code"><span class="c-libfunc">ˡs̲ky</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>horizon, zenith, strength<span class="c-depth1">)</span> z →
   <span class="c-string">&quot;sky(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.r_gb" class="c-libfunc">ʰr̲gb</a> horizon<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.r_gb" class="c-libfunc">ʰr̲gb</a> zenith<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> strength<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#l.c_ity"><span class="c-libfunc">ˡc̲ity</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.c_alls"><span class="c-libfunc">ʰc̲alls</span></a></div>
 </div>
 <div class="item" id="l.b_loom">
 <h3><a href="#l.b_loom"><span class="c-libfunc">ˡb̲loom</span></a> <span class="type">: Any d =&gt; (a, b, c) -&gt; d -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L609">line 609</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L617">line 617</a></div>
 <div class="doc">
 <p>(threshold, strength, size) cy:b_loom 0: Python making bright things
 bleed light into the picture round them, as a lens does: what is
@@ -967,12 +986,12 @@ brighter than the threshold (1 is white) glows, that strongly (0 to
 <pre class="code"><span class="c-libfunc">ˡb̲loom</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>threshold, strength, size<span class="c-depth1">)</span> z →
   <span class="c-string">&quot;bloom(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> threshold<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> strength<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> size<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#l.c_ity"><span class="c-libfunc">ˡc̲ity</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.c_alls"><span class="c-libfunc">ʰc̲alls</span></a></div>
 </div>
 <h2 class="section" id="section-4">Materials</h2>
 <div class="item" id="l.s_urface">
 <h3><a href="#l.s_urface"><span class="c-libfunc">ˡs̲urface</span></a> <span class="type">: (Num a, Any d) =&gt; (Char, a, b, c) -&gt; d -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L623">line 623</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L631">line 631</a></div>
 <div class="doc">
 <p>(name, color, roughness, metallic) cy:s_urface 0: Python making a
 plain material: its color, how rough (0 a mirror, 1 chalk) and how
@@ -988,7 +1007,7 @@ surface('steel', nums('1.0 1.0 1.0', 3)[0], 0.3, 1.0)</pre>
 </div>
 <div class="item" id="l.n_eon">
 <h3><a href="#l.n_eon"><span class="c-libfunc">ˡn̲eon</span></a> <span class="type">: (Num a, Any c) =&gt; (Char, a, b) -&gt; c -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L630">line 630</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L638">line 638</a></div>
 <div class="doc">
 <p>(name, color, strength) cy:n_eon 0: Python making a material that
 only gives off light, that strongly (1 its color as given; 5 to 10 a
@@ -1001,7 +1020,7 @@ sign that lights the street)</p>
 </div>
 <div class="item" id="l.f_acade">
 <h3><a href="#l.f_acade"><span class="c-libfunc">ˡf̲acade</span></a> <span class="type">: (Num a, Num b, Num c, Num d, Any g) =&gt; (Char, a, b, c, d, e, f) -&gt; g -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L642">line 642</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L650">line 650</a></div>
 <div class="doc">
 <p>(name, wall, lit a, lit b, cell, lit, glow) cy:f_acade 0: Python
 making a building's skin, worked out from where each point of a wall
@@ -1019,7 +1038,7 @@ windows. For boxes that stand upright and do not move.</p>
 </div>
 <div class="item" id="l.w_et">
 <h3><a href="#l.w_et"><span class="c-libfunc">ˡw̲et</span></a> <span class="type">: (Num a, Any e) =&gt; (Char, a, b, c, d) -&gt; e -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L650">line 650</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L658">line 658</a></div>
 <div class="doc">
 <p>(name, color, puddles, size, ripple) cy:w_et 0: Python making wet
 ground: rough where it is only damp, a mirror where water stands --
@@ -1033,7 +1052,7 @@ puddles is the share under water (0 to 1), size how wide a puddle is
 </div>
 <div class="item" id="l.s_creen">
 <h3><a href="#l.s_creen"><span class="c-libfunc">ˡs̲creen</span></a> <span class="type">: (Num a, Num b, Any e) =&gt; (Char, Char, a, b, c, d) -&gt; e -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L660">line 660</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L668">line 668</a></div>
 <div class="doc">
 <p>(name, kind, a, b, speed, strength) cy:s_creen 0: Python making a
 screen that plays a moving picture in two colors, worked out from
@@ -1049,7 +1068,7 @@ a second; it glows that strongly</p>
 </div>
 <div class="item" id="l.m_edia">
 <h3><a href="#l.m_edia"><span class="c-libfunc">ˡm̲edia</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L670">line 670</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L678">line 678</a></div>
 <div class="doc">
 <p>cy:m_edia folder: Python saying where the files that cy:r_eel and
 cy:s_lides name are: a folder, from where the player runs. Before
@@ -1063,7 +1082,7 @@ media('media')</pre>
 </div>
 <div class="item" id="l.r_eel">
 <h3><a href="#l.r_eel"><span class="c-libfunc">ˡr̲eel</span></a> <span class="type">: Any b =&gt; (Char, Char, a) -&gt; b -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L677">line 677</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L685">line 685</a></div>
 <div class="doc">
 <p>(name, file, strength) cy:r_eel 0: Python making a screen that plays
 a video file (or shows a picture) from the media folder, looping, on
@@ -1078,7 +1097,7 @@ the report counts it missing.</p>
 </div>
 <div class="item" id="l.s_lides">
 <h3><a href="#l.s_lides"><span class="c-libfunc">ˡs̲lides</span></a> <span class="type">: Any d =&gt; (Char, Char, a, b, c) -&gt; d -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L689">line 689</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L697">line 697</a></div>
 <div class="doc">
 <p>(name, stem, count, hold, strength) cy:s_lides 0: Python making a
 screen that shows still pictures in turn, each hold seconds, fading
@@ -1097,7 +1116,7 @@ slides('ads', 'art', 16, 4.0, 1.5)</pre>
 <h2 class="section" id="section-5">Things</h2>
 <div class="item" id="l.b_oxes">
 <h3><a href="#l.b_oxes"><span class="c-libfunc">ˡb̲oxes</span></a> <span class="type">: (Num a, Any b) =&gt; (Char, a, Char) -&gt; b -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L702">line 702</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L710">line 710</a></div>
 <div class="doc">
 <p>(name, table, material) cy:b_oxes 0: Python making a group of boxes
 as one object NAME wearing the material: a row a box -- x y z (its
@@ -1107,14 +1126,29 @@ tower h tall standing on the ground has its middle at h / 2.</p>
 <pre class="example"><span class="prompt">      </span><span class="c-depth0">(</span><span class="c-string">&quot;tower&quot;</span>, <span class="c-number">1</span> <span class="c-number">7</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">50</span> <span class="c-number">20</span> <span class="c-number">20</span> <span class="c-number">100</span> <span class="c-number">0</span>, <span class="c-string">&quot;glass&quot;</span><span class="c-depth0">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.b_oxes" class="c-libfunc">ᶜʸb̲oxes</a> <span class="c-number">0</span>
 boxes('tower', nums('0.0 0.0 50.0 20.0 20.0 100.0 0.0', 7), 'glass')</pre>
 </div>
-<pre class="code"><span class="c-libfunc">ˡb̲oxes</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, t, material<span class="c-depth1">)</span> z →
-  <span class="c-string">&quot;boxes(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> name<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> t, <span class="c-number">7</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> material<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
-<span class="c-depth0">}</span></pre>
+<pre class="code"><span class="c-libfunc">ˡb̲oxes</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, t, material<span class="c-depth1">)</span> z → <span class="c-depth1">(</span>name, <span class="c-depth2">(</span>t, <span class="c-number">7</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.r_ows" class="c-libfunc">ˡr̲ows</a> <span class="c-number">0</span>, material<span class="c-depth1">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.b_oxesBy" class="c-libfunc">ˡb̲oxesBy</a> <span class="c-number">0</span> <span class="c-depth0">}</span></pre>
 <div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.b_uilt"><span class="c-libfunc">ʰb̲uilt</span></a></div>
+</div>
+<div class="item" id="l.b_oxesBy">
+<h3><a href="#l.b_oxesBy"><span class="c-libfunc">ˡb̲oxesBy</span></a> <span class="type">: Num a =&gt; (Char, Char, Char) -&gt; a -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L719">line 719</a></div>
+<div class="doc">
+<p>(name, rows, material) cy:b_oxesBy 0: as cy:b_oxes, with the table
+given as a reference the player reads (rows: text, cy:r_ows of the
+table, or a player's own, such as the three extension's table(i, 7)
+for a table it holds typed)</p>
+<pre class="example"><span class="prompt">      </span><span class="c-string">&quot;cy:&quot;</span> <a href="std-System.xtlm.html#s.u_se-3c" class="c-macro">u̲se&lt;</a> <a href="extensions-blender-lib-Cycles.xtl.html" class="c-string">&quot;Cycles&quot;</a></pre>
+<pre class="example"><span class="prompt">      </span><span class="c-depth0">(</span><span class="c-string">&quot;tower&quot;</span>, <span class="c-string">&quot;table(1, 7)&quot;</span>, <span class="c-string">&quot;glass&quot;</span><span class="c-depth0">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.b_oxesBy" class="c-libfunc">ᶜʸb̲oxesBy</a> <span class="c-number">0</span>
+boxes('tower', table(1, 7), 'glass')</pre>
+</div>
+<pre class="code"><span class="c-libfunc">ˡb̲oxesBy</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, rows, material<span class="c-depth1">)</span> z →
+  <span class="c-string">&quot;boxes(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> name<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> rows <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> material<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.b_oxes"><span class="c-libfunc">ˡb̲oxes</span></a>, <a href="extensions-blender-demos-NeonCity.xtl.html#h.b_uilt"><span class="c-libfunc">ʰb̲uilt</span></a></div>
 </div>
 <div class="item" id="l.s_ign">
 <h3><a href="#l.s_ign"><span class="c-libfunc">ˡs̲ign</span></a> <span class="type">: (Num a, Any e) =&gt; (Char, Char, a, b, c, d, Char) -&gt; e -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L711">line 711</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L728">line 728</a></div>
 <div class="doc">
 <p>(name, text, place, size, turn, stack, material) cy:s_ign 0: Python
 making a sign of solid letters that tall, standing upright, its
@@ -1129,7 +1163,7 @@ below another, hanging from place</p>
 </div>
 <div class="item" id="l.m_odel">
 <h3><a href="#l.m_odel"><span class="c-libfunc">ˡm̲odel</span></a> <span class="type">: Char -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L718">line 718</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L735">line 735</a></div>
 <div class="doc">
 <p>cy:m_odel name: Python starting a model: a thing made once and shown
 many times (a vehicle); its parts are cy:p_arts, about its own
@@ -1140,7 +1174,7 @@ middle, its front along x</p>
 </div>
 <div class="item" id="l.p_arts">
 <h3><a href="#l.p_arts"><span class="c-libfunc">ˡp̲arts</span></a> <span class="type">: (Num a, Any b) =&gt; (Char, a, Char, Char) -&gt; b -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L722">line 722</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L739">line 739</a></div>
 <div class="doc">
 <p>(name, table, material, model) cy:p_arts 0: Python making boxes, as
 cy:b_oxes, as a part of the model</p>
@@ -1152,36 +1186,74 @@ cy:b_oxes, as a part of the model</p>
 </div>
 <div class="item" id="l.f_leet">
 <h3><a href="#l.f_leet"><span class="c-libfunc">ˡf̲leet</span></a> <span class="type">: (Num a, Any b) =&gt; (Char, Char, a) -&gt; b -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L730">line 730</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L747">line 747</a></div>
 <div class="doc">
 <p>(name, model, table) cy:f_leet 0: Python showing the model once a row
 of the table, each moving at an even speed through the whole film:
 from x y z (at the start) to x y z (at the end), facing the way it
 goes</p>
 </div>
-<pre class="code"><span class="c-libfunc">ˡf̲leet</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, model, t<span class="c-depth1">)</span> z →
-  <span class="c-string">&quot;fleet(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> name<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> model<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> t, <span class="c-number">6</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
+<pre class="code"><span class="c-libfunc">ˡf̲leet</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, model, t<span class="c-depth1">)</span> z → <span class="c-depth1">(</span>name, model, <span class="c-depth2">(</span>t, <span class="c-number">6</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.r_ows" class="c-libfunc">ˡr̲ows</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.f_leetBy" class="c-libfunc">ˡf̲leetBy</a> <span class="c-number">0</span> <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.f_leetBy">
+<h3><a href="#l.f_leetBy"><span class="c-libfunc">ˡf̲leetBy</span></a> <span class="type">: Num a =&gt; (Char, Char, Char) -&gt; a -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L754">line 754</a></div>
+<div class="doc">
+<p>(name, model, rows) cy:f_leetBy 0: as cy:f_leet, with the table given
+as a reference the player reads (cy:b_oxesBy)</p>
+<pre class="example"><span class="prompt">      </span><span class="c-string">&quot;cy:&quot;</span> <a href="std-System.xtlm.html#s.u_se-3c" class="c-macro">u̲se&lt;</a> <a href="extensions-blender-lib-Cycles.xtl.html" class="c-string">&quot;Cycles&quot;</a></pre>
+<pre class="example"><span class="prompt">      </span><span class="c-depth0">(</span><span class="c-string">&quot;cars&quot;</span>, <span class="c-string">&quot;car&quot;</span>, <span class="c-string">&quot;table(2, 6)&quot;</span><span class="c-depth0">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.f_leetBy" class="c-libfunc">ᶜʸf̲leetBy</a> <span class="c-number">0</span>
+fleet('cars', 'car', table(2, 6))</pre>
+</div>
+<pre class="code"><span class="c-libfunc">ˡf̲leetBy</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, model, rows<span class="c-depth1">)</span> z →
+  <span class="c-string">&quot;fleet(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> name<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> model<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> rows <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.t_raffic"><span class="c-libfunc">ʰt̲raffic</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.f_leet"><span class="c-libfunc">ˡf̲leet</span></a>, <a href="extensions-blender-demos-NeonCity.xtl.html#h.t_raffic"><span class="c-libfunc">ʰt̲raffic</span></a></div>
 </div>
 <h2 class="section" id="section-6">Light and air</h2>
 <div class="item" id="l.l_amps">
 <h3><a href="#l.l_amps"><span class="c-libfunc">ˡl̲amps</span></a> <span class="type">: (Num a, Any b) =&gt; (Char, a) -&gt; b -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L739">line 739</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L763">line 763</a></div>
 <div class="doc">
 <p>(name, table) cy:l_amps 0: Python making lamps that shine all round,
 a row each: x y z, r g b, its strength (watts) and its radius
 (meters: a larger lamp casts softer shadows)</p>
 </div>
-<pre class="code"><span class="c-libfunc">ˡl̲amps</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, t<span class="c-depth1">)</span> z →
-  p ← <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> t<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at₂</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#l.l_inear" class="c-libfunc">ˡl̲inear</a> <span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> <span class="c-number">3</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop₂</a> t<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at₂</a> <span class="c-number">6</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop₂</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> t
-  <span class="c-string">&quot;lamps(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> name<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span>p, <span class="c-number">8</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
+<pre class="code"><span class="c-libfunc">ˡl̲amps</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, t<span class="c-depth1">)</span> z → <span class="c-depth1">(</span>name, <span class="c-depth2">(</span><a href="extensions-blender-lib-Cycles.xtl.html#l.l_ampRows" class="c-libfunc">ˡl̲ampRows</a> t, <span class="c-number">8</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.r_ows" class="c-libfunc">ˡr̲ows</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.l_ampsBy" class="c-libfunc">ˡl̲ampsBy</a> <span class="c-number">0</span> <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.l_ampRows">
+<h3><a href="#l.l_ampRows"><span class="c-libfunc">ˡl̲ampRows</span></a> <span class="type">: Num a =&gt; a -&gt; Float</span></h3>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L771">line 771</a></div>
+<div class="doc">
+<p>cy:l_ampRows table: the lamps' table as the player takes it: each
+row's color (r g b, 0 to 255) made linear (cy:l_inear), the rest as
+it is</p>
+<pre class="example"><span class="prompt">      </span><span class="c-string">&quot;cy:&quot;</span> <a href="std-System.xtlm.html#s.u_se-3c" class="c-macro">u̲se&lt;</a> <a href="extensions-blender-lib-Cycles.xtl.html" class="c-string">&quot;Cycles&quot;</a></pre>
+<pre class="example"><span class="prompt">      </span><a href="extensions-blender-lib-Cycles.xtl.html#l.l_ampRows" class="c-libfunc">ᶜʸl̲ampRows</a> <span class="c-number">1</span> <span class="c-number">8</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-number">5</span> <span class="c-number">255</span> <span class="c-number">0</span> <span class="c-number">255</span> <span class="c-number">100</span> <span class="c-number">0.2</span>
+0.0 0.0 5.0 1.0 0.0 1.0 100.0 0.2</pre>
+</div>
+<pre class="code"><span class="c-libfunc">ˡl̲ampRows</span> ← <span class="c-depth0">{</span> t → <span class="c-depth1">(</span><span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> t<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at₂</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#l.l_inear" class="c-libfunc">ˡl̲inear</a> <span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake₂</a> <span class="c-number">3</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop₂</a> t<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at₂</a> <span class="c-number">6</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop₂</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> t <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.l_amps"><span class="c-libfunc">ˡl̲amps</span></a>, <a href="extensions-blender-demos-NeonCity.xtl.html#l.t_ables"><span class="c-libfunc">ˡt̲ables</span></a></div>
+</div>
+<div class="item" id="l.l_ampsBy">
+<h3><a href="#l.l_ampsBy"><span class="c-libfunc">ˡl̲ampsBy</span></a> <span class="type">: Num a =&gt; (Char, Char) -&gt; a -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L779">line 779</a></div>
+<div class="doc">
+<p>(name, rows) cy:l_ampsBy 0: as cy:l_amps, with the table given as a
+reference the player reads (cy:b_oxesBy) to rows as cy:l_ampRows
+makes them</p>
+<pre class="example"><span class="prompt">      </span><span class="c-string">&quot;cy:&quot;</span> <a href="std-System.xtlm.html#s.u_se-3c" class="c-macro">u̲se&lt;</a> <a href="extensions-blender-lib-Cycles.xtl.html" class="c-string">&quot;Cycles&quot;</a></pre>
+<pre class="example"><span class="prompt">      </span><span class="c-depth0">(</span><span class="c-string">&quot;lamps&quot;</span>, <span class="c-string">&quot;table(3, 8)&quot;</span><span class="c-depth0">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#l.l_ampsBy" class="c-libfunc">ᶜʸl̲ampsBy</a> <span class="c-number">0</span>
+lamps('lamps', table(3, 8))</pre>
+</div>
+<pre class="code"><span class="c-libfunc">ˡl̲ampsBy</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, rows<span class="c-depth1">)</span> z →
+  <span class="c-string">&quot;lamps(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> name<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> rows <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.b_uilt"><span class="c-libfunc">ʰb̲uilt</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-lib-Cycles.xtl.html#l.l_amps"><span class="c-libfunc">ˡl̲amps</span></a>, <a href="extensions-blender-demos-NeonCity.xtl.html#h.b_uilt"><span class="c-libfunc">ʰb̲uilt</span></a></div>
 </div>
 <div class="item" id="l.s_pots">
 <h3><a href="#l.s_pots"><span class="c-libfunc">ˡs̲pots</span></a> <span class="type">: (Num a, Any b) =&gt; (Char, a) -&gt; b -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L747">line 747</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L786">line 786</a></div>
 <div class="doc">
 <p>(name, table) cy:s_pots 0: Python making spotlights, a row each: at
 x y z, aimed at x y z, r g b, its strength (watts) and the cone's
@@ -1194,7 +1266,7 @@ angle</p>
 </div>
 <div class="item" id="l.f_og">
 <h3><a href="#l.f_og"><span class="c-libfunc">ˡf̲og</span></a> <span class="type">: (Num a, Num b, Any e) =&gt; (Char, a, b, c, d) -&gt; e -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L757">line 757</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L796">line 796</a></div>
 <div class="doc">
 <p>(name, table, color, density, forward) cy:f_og 0: Python filling
 boxes with even haze that scatters light, so lamps and signs glow in
@@ -1205,11 +1277,11 @@ thick); forward (0 to 1) is how much goes on the way it was going</p>
 <pre class="code"><span class="c-libfunc">ˡf̲og</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, t, rgb, density, forward<span class="c-depth1">)</span> z →
   <span class="c-string">&quot;fog(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> name<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> t, <span class="c-number">6</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.r_gb" class="c-libfunc">ʰr̲gb</a> rgb<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> density<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> forward<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#l.c_ity"><span class="c-libfunc">ˡc̲ity</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.c_alls"><span class="c-libfunc">ʰc̲alls</span></a></div>
 </div>
 <div class="item" id="l.s_team">
 <h3><a href="#l.s_team"><span class="c-libfunc">ˡs̲team</span></a> <span class="type">: (Num a, Num b, Any e) =&gt; (Char, a, b, c, d) -&gt; e -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L765">line 765</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L804">line 804</a></div>
 <div class="doc">
 <p>(name, table, color, density, speed) cy:s_team 0: Python making
 plumes of steam, a row each: x y z (its middle) and w d h, the box
@@ -1219,12 +1291,12 @@ it rises, billowing, climbing speed meters a second</p>
 <pre class="code"><span class="c-libfunc">ˡs̲team</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, t, rgb, density, speed<span class="c-depth1">)</span> z →
   <span class="c-string">&quot;steam(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.q_uote" class="c-libfunc">ʰq̲uote</a> name<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> t, <span class="c-number">6</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="extensions-blender-lib-Cycles.xtl.html#h.r_gb" class="c-libfunc">ʰr̲gb</a> rgb<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> density<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> speed<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#l.c_ity"><span class="c-libfunc">ˡc̲ity</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.c_alls"><span class="c-libfunc">ʰc̲alls</span></a></div>
 </div>
 <h2 class="section" id="section-7">The camera</h2>
 <div class="item" id="l.f_ly">
 <h3><a href="#l.f_ly"><span class="c-libfunc">ˡf̲ly</span></a> <span class="type">: (Num a, Num b, Num c, Any f) =&gt; (a, b, c, d, e) -&gt; f -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L778">line 778</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L817">line 817</a></div>
 <div class="doc">
 <p>(times, eyes, aims, lens, fstop) cy:f_ly 0: Python flying the camera:
 at each time (k seconds) it is at an eye (k by 3) looking at an aim
@@ -1237,12 +1309,12 @@ little; 0 keeps everything sharp)</p>
 <pre class="code"><span class="c-libfunc">ˡf̲ly</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>ts, e, a, lens, fstop<span class="c-depth1">)</span> z →
   <span class="c-string">&quot;fly(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> ts, <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> ts<span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;[0], &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> e, <span class="c-number">3</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> a, <span class="c-number">3</span><span class="c-depth2">)</span> <a href="extensions-blender-lib-Cycles.xtl.html#h.n_ums" class="c-libfunc">ʰn̲ums</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> lens<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;, &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> fstop<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)\n&quot;</span>
 <span class="c-depth0">}</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#l.c_ity"><span class="c-libfunc">ˡc̲ity</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.c_alls"><span class="c-libfunc">ʰc̲alls</span></a></div>
 </div>
 <h2 class="section" id="section-8">Rendering</h2>
 <div class="item" id="l.s_till">
 <h3><a href="#l.s_till"><span class="c-libfunc">ˡs̲till</span></a> <span class="type">: Any b =&gt; (Char, a) -&gt; b -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L789">line 789</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L828">line 828</a></div>
 <div class="doc">
 <p>(file, seconds) cy:s_till 0: Python rendering the frame at that time
 to out/FILE (PNG)</p>
@@ -1255,7 +1327,7 @@ still('street.png', 5.5)</pre>
 </div>
 <div class="item" id="l.f_rames">
 <h3><a href="#l.f_rames"><span class="c-libfunc">ˡf̲rames</span></a> <span class="type">: Any c =&gt; (Char, a, b) -&gt; c -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L795">line 795</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L834">line 834</a></div>
 <div class="doc">
 <p>(folder, first, last) cy:f_rames 0: Python rendering the frames from
 first to last (0 0 for the whole film) to out/FOLDER, a PNG each
@@ -1269,7 +1341,7 @@ long render may be stopped and run again, or run a part at a time.</p>
 </div>
 <div class="item" id="l.e_ncode">
 <h3><a href="#l.e_ncode"><span class="c-libfunc">ˡe̲ncode</span></a> <span class="type">: Any a =&gt; (Char, Char) -&gt; a -&gt; Char</span></h3>
-<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L801">line 801</a></div>
+<div class="meta">function &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L840">line 840</a></div>
 <div class="doc">
 <p>(folder, file) cy:e_ncode 0: Python making the video out/FILE (MP4,
 H.264) of the frames in out/FOLDER, in order, at the film's rate</p>
@@ -1279,7 +1351,7 @@ H.264) of the frames in out/FOLDER, in order, at the film's rate</p>
 </div>
 <div class="item" id="l.report">
 <h3><a href="#l.report">ˡreport</a> <span class="type">: Char</span></h3>
-<div class="meta">value &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L807">line 807</a></div>
+<div class="meta">value &middot; <a href="extensions-blender-lib-Cycles.xtl.src.html#L846">line 846</a></div>
 <div class="doc">
 <p>cy:report: Python writing out/report.txt -- the renderer, the
 picture's size, frames, rate and samples; how many objects of each
@@ -1287,7 +1359,7 @@ kind; the faces; the materials and the models, by name -- what a
 test checks</p>
 </div>
 <pre class="code">ˡreport ← <span class="c-string">&quot;report()\n&quot;</span></pre>
-<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#l.c_ity"><span class="c-libfunc">ˡc̲ity</span></a></div>
+<div class="uses">Used in: <a href="extensions-blender-demos-NeonCity.xtl.html#h.c_alls"><span class="c-libfunc">ʰc̲alls</span></a></div>
 </div>
 </main>
 </body>

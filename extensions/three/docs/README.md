@@ -69,6 +69,49 @@ nothing about the scene.
 | a video on a screen (`cy:r_eel`), a slide show as a video (`cy:s_lides`) | the video (one decoder, however many screens show it); the slides as stills faded one into the next, no decoder |
 | depth of field, motion blur | neither |
 
+### Its tables, typed, in the live page
+
+Nearly all of the city's text is numbers: 96 of its 103 KB are the
+tables of `boxes`, `lamps` and `fleet`. Written as text, X_eTaL formats
+each number and the player reads it back. The live page skips both:
+its program gives the 26 large tables first, as one value, and then
+calls that refer to them by number.
+
+```
+nc:t_ables 7                                       # the large tables, to the page as arrays
+th:s_how! ("media", 1280, 720, 30, 24, "GPU") nc:c_ityTables 0
+```
+
+```
+boxes('towers 0', table(3, 7), 'skin 0')
+lamps('lamps', table(24, 8))
+fleet('cars', 'car', table(25, 6))
+```
+
+The page runs the program on the evaluator itself and reads each
+top-level value as it is given (`run_keeping` in `web/shell`): the
+tables, a vector of boxes, become ABI arrays through
+`crates/xetal-ext-values` (`boxed`) and reach the player as Float64Arrays
+(`xetalThree.tables`), before the calls that read them with
+`table(i, k)`. The rest of the city stays text, 6.5 KB of it. Floats
+stay `f64`, so the player is given the same numbers the text gives: the
+page test checks, for two seeds, that every table holds exactly the
+numbers of the text city's `nums(...)` in its place, and every other
+line is the text city's.
+
+- Built in headless Chrome on an M1 Max (`just build-time`, seeds 7, 8
+  and 42, five loads each, alternating the two pages, 2026-12-12): about
+  120 ms a city as text, 106 ms with the tables typed. The rest is
+  mostly X_eTaL loading and checking NeonCity.xtl and Cycles.xtl, and
+  the player making the scene.
+- Shots of the two pages at the same moments are the same, byte for
+  byte (the page itself varies a little from load to load: its screens
+  play videos).
+- This is the page's own way, not a call from X_eTaL: until X_eTaL has
+  a native hook (the repository's docs/xetal-asks.md, E1), `th:s_how!`
+  takes text, and a program run from the command line (Blender's film,
+  `th:p_age!`) writes the tables as text, `nc:c_ity`, as before.
+
 ## A game's board
 
 A second player, `web/static/board.js`, draws a board: a scene whose
@@ -410,7 +453,9 @@ decode, and a video is decoded once however many screens show it.
   frees the mouse. Towers, bridges and pylons stop you, flying or
   walking.
 - **Seed**: Build makes the city of that number, Another a random one.
-  X_eTaL runs in the page and takes a fraction of a second.
+  X_eTaL runs in the page and takes about a tenth of a second; the
+  status line says how long, and how many tables reached the player
+  typed.
 - **About** opens what a footer would say -- copyright, license, the
   repository, the X_eTaL commit, and the build's host, commit and time -- with
   the program that ran for the seed and, in sections that open, the

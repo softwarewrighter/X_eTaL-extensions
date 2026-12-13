@@ -9,6 +9,16 @@ publish = false
 [dependencies]
 xetal-play = { path = "../../work/xetal/components/web/crates/xetal-play" }
 xetal-store = { path = "../../work/xetal/components/base/crates/xetal-store" }
+# run_keeping: the run xetal-play makes, with an output hook (the
+# evaluator's top-level values, typed, to the page)
+xetal-program = { path = "../../work/xetal/components/macro/crates/xetal-program" }
+xetal-macro = { path = "../../work/xetal/components/macro/crates/xetal-macro" }
+xetal-types = { path = "../../work/xetal/components/types/crates/xetal-types" }
+xetal-step = { path = "../../work/xetal/components/step/crates/xetal-step" }
+xetal-arith = { path = "../../work/xetal/components/eval/crates/xetal-arith" }
+xetal-value = { path = "../../work/xetal/components/eval/crates/xetal-value" }
+xetal-lint = { path = "../../work/xetal/components/core/crates/xetal-lint" }
+xetal-linter = { path = "../../work/xetal/components/lint/crates/xetal-linter" }
 xetal-ext-bridge = { path = "../../crates/xetal-ext-bridge" }
 xetal-ext-loader = { path = "../../crates/xetal-ext-loader", default-features = false }
 yew = { version = "0.21", features = ["csr"] }

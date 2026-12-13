@@ -94,6 +94,78 @@ pub fn run(src: &str) -> Outcome {
     }
 }
 
+/// Runs `src` (seed 1) as [`run`] does, but gives each top-level value
+/// to `keep` instead of printing it: the evaluator's own values, typed,
+/// for a page that takes them without text (`xetal-ext-values` turns
+/// them into ABI values). Warnings and the error are as `run` gives
+/// them; `out` holds only what the program printed itself.
+///
+/// This repeats `xetal-play`'s run (its `ready` and `finish` are its
+/// own) with the machine's output hook, which `xetal-play` does not
+/// offer: a workaround for the native hook, ask E1.
+pub fn run_keeping(src: &str, keep: &mut (dyn FnMut(&xetal_value::Value<'_>) + Send)) -> Outcome {
+    let start = now();
+    let mut out: Vec<u8> = Vec::new();
+    let err = match keeping(src, &mut out, keep) {
+        Ok(lines) | Err(lines) => lines,
+    };
+    Outcome {
+        out: String::from_utf8_lossy(&out).into_owned(),
+        err,
+        millis: now() - start,
+    }
+}
+
+/// The program loaded, type-checked and run with the hook: its
+/// warnings and error as text (empty when there are none).
+fn keeping(
+    src: &str,
+    out: &mut (dyn std::io::Write + Send),
+    keep: &mut (dyn FnMut(&xetal_value::Value<'_>) + Send),
+) -> Result<String, String> {
+    let name = xetal_program::name_for(src);
+    let mut loaded = xetal_program::load_with(name, src, &xetal_macro::StoreLibraries)
+        .map_err(|d| format!("{d}\n"))?;
+    xetal_types::check_program(&mut loaded.program)
+        .map_err(|d| format!("{}\n", xetal_program::in_program(&loaded.sources, d)))?;
+    let program = &loaded.program;
+    let warnings = xetal_lint::warnings(program);
+    xetal_store::take_shown();
+    let result = big_stack(move || {
+        let mut machine = xetal_step::Machine::new(program, out, xetal_arith::Rng::seeded(1))
+            .hooks(Some(keep), None);
+        machine.finish().map_err(|d| program.annotate(d))
+    });
+    // those a `# lint:` comment allows are not shown, as in xetal-play
+    let warnings = xetal_linter::honored(&loaded.sources, program, warnings);
+    let mut lines: String = warnings.into_iter().map(|w| format!("{w}\n")).collect();
+    if let Err(e) = result {
+        lines.push_str(&format!("{}\n", xetal_program::in_program(&loaded.sources, e)));
+    }
+    Ok(lines)
+}
+
+/// The evaluator's work on a large stack: natively a thread of its own,
+/// as `xetal-eval` runs it; in a browser here, on the stack the page
+/// links with.
+fn big_stack<T: Send>(work: impl FnOnce() -> T + Send) -> T {
+    #[cfg(target_arch = "wasm32")]
+    {
+        work()
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::thread::scope(|scope| {
+            std::thread::Builder::new()
+                .stack_size(1 << 30)
+                .spawn_scoped(scope, work)
+                .expect("a thread for the evaluator")
+                .join()
+                .expect("the evaluator does not panic")
+        })
+    }
+}
+
 /// Milliseconds from the browser's clock (0 when not in a browser).
 pub fn now() -> f64 {
     #[cfg(target_arch = "wasm32")]

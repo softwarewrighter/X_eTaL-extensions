@@ -4,7 +4,8 @@
 //! A host that holds an evaluator value (`xetal_value::Value`, of the
 //! X_eTaL this repository is pinned to) turns it into an ABI value
 //! ([`to_abi`]) to give to an extension, and an extension's reply back
-//! ([`from_abi`]). [`mesh`] checks the workload this was built for: an
+//! ([`from_abi`]); several arrays a program gives in one value, a
+//! vector of boxes, each in turn ([`boxed`]). [`mesh`] checks the workload this was built for: an
 //! N by 3 Float array of corners and a T by 3 Int array of triangles as
 //! one mesh. [`f32s`] narrows Floats to `f32` only when asked, under a
 //! named policy. [`Published`] reads values a running program left for
@@ -24,7 +25,7 @@ mod mesh;
 mod narrow;
 mod published;
 
-pub use convert::{from_abi, to_abi};
+pub use convert::{boxed, from_abi, to_abi};
 pub use error::Error;
 pub use mesh::{Base, Mesh, mesh, mesh_of};
 pub use narrow::{Narrow, f32s};

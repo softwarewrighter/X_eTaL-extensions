@@ -103,7 +103,8 @@ with no text in between:
 
 | Function | What it does |
 | -------- | ------------ |
-| `to_abi(caller, &value)` | the evaluator's value as an ABI value: Int, Float and Bool scalars as they are, a Char vector as text, any other array dense (all Int, all Float, all Bool or all Char), row-major, its shape kept |
+| `to_abi(caller, &value)` | the evaluator's value as an ABI value: Int, Float and Bool scalars as they are, a Char vector as text, any other array dense (all Int, all Float, all Bool or all Char), row-major, its shape kept; a range or a window (what `d_rop` and `t_ake` give) as the array it stands for |
+| `boxed(caller, &value)` | a vector of boxes as one ABI value a box: several arrays a program gives in one value (`(e_nclose a) c_at e_nclose b`), each its own shape |
 | `from_abi(caller, &value)` | the other way: text is a Char vector, an array of rank 0 its one item |
 | `mesh(caller, &positions, &triangles, base)` | an N by 3 Float array and a T by 3 Int array as one `Mesh` (corners as `f64`, triangles as `u32` from 0); `Base::One` when the triangles count corners from 1, as X_eTaL does. `mesh_of` takes the evaluator's values |
 | `f32s(caller, &numbers, policy)` | Floats as `f32`, only when asked: `Narrow::Rounded` (nearest; refused when not finite, beyond `f32`, or not zero and rounding to zero) or `Narrow::Exact` (only numbers an `f32` holds). `Mesh::positions_f32` is the same for a mesh |
@@ -130,5 +131,14 @@ Limits, said plainly:
   repository and X_eTaL together (this repository's `XETAL_COMMIT`), and
   expect `Published` to go when E1 lands.
 - Values are copied, once each way; nothing here is zero-copy.
-- It builds for `wasm32-unknown-unknown`; it has been run natively
-  only.
+- It builds for `wasm32-unknown-unknown` and runs there: the three
+  extension's live page reads the city's tables with it
+  (`extensions/three/docs/README.md`, Its tables, typed).
+
+What is typed today and what is still text:
+
+| Path | Typed | Text until E1 |
+| ---- | ----- | ------------- |
+| A host running the evaluator (a page, an application) to its own code | the values a program gives at its top level (`Machine::hooks`; `run_keeping` in `web/shell`), through this crate | -- |
+| X_eTaL code calling an extension (`[]N_PUT` and `[]N_GET` on `ext:` paths, every facade) | -- | every argument and reply |
+| The three extension's live city | its 26 large tables (boxes, lamps, fleets) | the rest of its calls (6.5 KB) and `th:s_how!` itself |

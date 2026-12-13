@@ -3,7 +3,7 @@
 
 use xetal_arith::Rng;
 use xetal_ext_abi::{Array, ArrayData, Value as Abi};
-use xetal_ext_values::{Base, Narrow, Published, f32s, from_abi, mesh, mesh_of, to_abi};
+use xetal_ext_values::{Base, Narrow, Published, boxed, f32s, from_abi, mesh, mesh_of, to_abi};
 use xetal_value::Value;
 
 /// Run `src` and give its top-level values to `then`.
@@ -115,6 +115,31 @@ fn windows_cross_as_their_items() {
     assert_eq!(
         to_abi("t", &window(chars, 0, 3)).unwrap(),
         Abi::Text("abc".into())
+    );
+}
+
+#[test]
+fn boxes_cross_one_by_one() {
+    // several tables in one value, each its own shape, an empty one too
+    run(
+        "(e_nclose 2 3 r_eshape 1.5) c_at (e_nclose 0 7 r_eshape 0.0) c_at e_nclose 1 2 r_eshape 4 5\n1 2 3\n(e_nclose 1 2) c_at e_nclose \"ab\"\n",
+        |v, _| {
+            let t = boxed("city", &v[0]).unwrap();
+            assert_eq!(t.len(), 3);
+            assert_eq!(t[0], floats(&[2, 3], &[1.5; 6]));
+            assert_eq!(t[1], floats(&[0, 7], &[]));
+            assert_eq!(t[2], ints(&[1, 2], &[4, 5]));
+            assert_eq!(
+                boxed("city", &v[1]).unwrap_err().to_string(),
+                "city: item 1 is an Int, not a box"
+            );
+            assert_eq!(
+                boxed("city", &Value::Int(3)).unwrap_err().to_string(),
+                "city: an Int is not a vector of boxes"
+            );
+            let mixed = boxed("city", &v[2]).unwrap();
+            assert_eq!(mixed[1], Abi::Text("ab".into()));
+        },
     );
 }
 

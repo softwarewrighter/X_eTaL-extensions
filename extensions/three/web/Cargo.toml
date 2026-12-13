@@ -10,6 +10,11 @@ publish = false
 xetal-ext-shell = { path = "../../../web/shell" }
 xetal-ext-three = { path = "../rust", features = ["static"] }
 wasm-bindgen = "0.2"
+# the city's large tables, typed, from the evaluator to the player
+xetal-ext-values = { path = "../../../crates/xetal-ext-values" }
+xetal-ext-abi = { path = "../../../crates/xetal-ext-abi" }
+xetal-value = { path = "../../../work/xetal/components/eval/crates/xetal-value" }
+js-sys = "0.3"
 
 # Its own workspace: three is linked with its `static` feature.
 [workspace]
