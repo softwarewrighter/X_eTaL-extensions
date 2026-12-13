@@ -1,0 +1,1 @@
+The user, 2026-12-12: survey the sibling repositories' asks of this one, then queue the evolving-game board-player fixes and the arrays extension, considering X_eTaL's new Byte type (T12). Done: Sagas 18 and 19 in docs/plan.md, queued at .agentrail-queue/board-asks and .agentrail-queue/arrays; literate pages rebuilt (Org export differs between max and super).
