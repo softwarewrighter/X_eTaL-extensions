@@ -180,6 +180,7 @@ Extensions:
 | digest | `Digest`, `dg:` | SHA-256 and CRC-32 (supporting: content checks of fetched data) | `sha2`, `crc32fast` | 6 |
 | regex | `Regex`, `rx:` | match?, find, captures, replace, split (supporting: parsing text) | `regex` | later |
 | cell (planned) | `Cell`, `ce:` | a robot assembly cell simulated: arms, tools, heat, solder, wire, a microscope; one command at a time from X_eTaL or an agent over MCP (docs/cell-design.md) | `parry3d`, `rmcp` | 17 |
+| arrays (planned) | `Arrays`, `ar:` | binary array files: XTLARR01 and safetensors read into X_eTaL (a tensor, a slice, rows of it, its shape and names); later Byte arrays across the ABI (docs/plan.md, Saga 19) | none beyond `crates/xetal-arrayfile` (`serde_json` for the header) | 19 |
 
 Held back: a native window for live animation (macOS wants windows on
 the main thread, which the bridge does not give) and a tokenizer
@@ -927,6 +928,85 @@ agentrail --saga .agentrail-queue/assembly-cell next
 
 Use that `--saga` argument for begin, complete and the other state
 commands; commit both saga records in this repository.
+
+## Saga 18 -- evolving-game's open asks of the board player
+
+Queued 2026-12-12 (the user: "queue the evolving-game player fixes"),
+from `../../sw-fun/evolving-game/docs/xetal-extensions-asks.md` as of
+its commit of 2026-11-23. Four rows there are open; one is already
+done here:
+
+| Ask | Here |
+| --- | ---- |
+| a scene with an unknown call is not drawn | landed 2026-11-17 (d27c0cf, Saga 15 step 40): skipped and counted (`count().unknown`). Their row is stale; their repository marks it, not this one |
+| a piece's own name | step 1 |
+| weather that falls (snow, rain; later a flash) | step 2 |
+| music in the browser | step 3 |
+
+| # | Step slug | Delivers |
+| - | --------- | -------- |
+| 1 | board-piece-names | `piece(model, from, clip, t, to, dt, name)`: an optional last argument; a named piece is the piece of that name in the scene before, whatever the order; a new name appears where it is (no slide from another's place); a name gone is dropped; unnamed pieces keep today's matching by model and order, so scenes written before are drawn as before. Golden `three-board` gains named pieces; a headless check that one of three named pieces leaving moves no other |
+| 2 | board-weather | `particles('snow' or 'rain', place, rate, wind, seed)`: falling over a 20 by 20 tile field kept round the picture (round the eye under `eye`, over the view under the board's camera), from well above the ground down to it, drifting with the wind; rate is flakes or drops a second over that field; deterministic from the clock as the other kinds (`?t=` stills the same every time); `flash(strength, seconds)` for lightning. evolving-game's winter stage line as the test |
+| 3 | board-music | `web/static/music.js` beside `board.js`: the calls `music('set', 'PHRASE ...')`, `seconds(PHRASE, s)` and `volume(v)` as text naming no player; files `music/VERSION-PHRASE.ogg`; each phrase scheduled on the audio clock and trimmed to its seconds, a new plan starting at the end of the phrase playing, the volume a short ramp, started by the first key or click; `game.js` passes a picture's music lines to it. evolving-game's own `web/static/music.js` (about 90 lines, same author) may be the start, its source noted. The scheduling tested in Node with a fake audio clock; no sound played on the user's machine |
+| 4 | board-asks-release | the three extension's page, recordings of the named pieces and the snow (headless), `just gate --full`, the site checked; the landed commits listed here for evolving-game to mark its rows (this repository does not edit that one) |
+
+The queued saga: `.agentrail-queue/board-asks/` (`agentrail --saga
+.agentrail-queue/board-asks next`).
+
+## Saga 19 -- arrays: binary array files
+
+Queued 2026-12-12 (the user: "queue ... the arrays extension but
+consider recent ../X_eTaL support for Bytes and what that changes").
+Three asks, one piece of work:
+
+- X_eTaL-circuits X1, an extension reading array files (XTLARR01 and
+  safetensors) into X_eTaL, and X2, the reading and writing as a
+  shared crate here, with no ABI dependency, that X_eTaL-gpu can
+  switch to (`../X_eTaL-circuits/docs/xetal-extensions-asks.md`; the
+  same file in X_eTaL-circuits-icl and -completion).
+- reasoning-from-scratch RE1, a safetensors reader: the header, the
+  tensor directory, a named tensor or a row range of it, bf16, f16 and
+  f32 to Float, within ABI V1's 64 Mi elements
+  (`../../sw-ml-study/reasoning-from-scratch/docs/xetal-extensions-asks.md`).
+  Qwen3-0.6B's embedding table (151936 by 1024, 155.6 M values) is
+  larger than that limit, so a row range is required, not a nicety.
+
+**What X_eTaL's Bytes change.** X_eTaL decided T12 on 2026-12-12: a
+`Byte` element kind (0 to 255; Eq, Ord and Bits, not Num; `i_nt`,
+a checked `b_yte`, `b_yteWrap`; no Char conversion, encodings are
+libraries), with bitwise operations (B34, landed in its step 278,
+after this repository's pin c8b09e7), the type itself (its step 279)
+and ranged byte files (its step 280, `[]B_GET` and `[]B_PUT`
+proposed: a path, an offset and a length) still to come. With them X_eTaL
+can read any file's bytes and pick a header apart itself. That
+settles the split:
+
+| Decision | What | Why |
+| -------- | ---- | --- |
+| AR1 | The bulk stays native and path-based: the extension reads a tensor (or rows of it) from the file and returns Floats or Ints; no payload crosses the ABI as bytes | 155 M values read once natively against copying them as bytes into X_eTaL and back out to decode; decoding IEEE floats from bytes in X_eTaL is possible with B34 but at interpreter speed |
+| AR2 | `crates/xetal-arrayfile` (X2) holds both formats with no ABI dependency; its XTLARR01 behavior matches X_eTaL-gpu's `components/xir/src/binary.rs` (semantics and refusals) | X_eTaL-gpu switches without a change in behavior |
+| AR3 | Once T12 is at this repository's pin, ABI V1 carries Byte arrays: a Byte element kind for array views (a new tag, or tag 5, reserved for demo-extensions' bytes, given that meaning: decided at that step), checked by the loader, made by the SDK, and converted both ways by `xetal-ext-values` (an arm for `Value::Byte`, as for `Value::Range`) | a program that read bytes with `[]B_GET` can hand them to native code; extensions that take data (digest) can take bytes, not text |
+| AR4 | Then `ar:d_ecode` decodes a Byte vector as little-endian f32, f64, f16, bf16 or i64 for formats X_eTaL reads itself; and the facade's tests read an XTLARR01 header in X_eTaL (`[]B_GET` and B34) and compare it with `ar:s_hape` (A9: a pure version tested, not exported) | the native reader and the language agree on the format; headers need no native code where a program wants its own reader |
+| AR5 | Steps 1 and 2 do not wait for T12; step 3 does, and moves the pin first (rule 4: its own commit, the gate run) | the asking repositories get X1, X2 and RE1 now |
+
+| # | Step slug | Delivers |
+| - | --------- | -------- |
+| 1 | arrayfile-crate | `crates/xetal-arrayfile` (X2): an array of a shape and its data (f32, f64 or i64); XTLARR01 `encode`, `decode`, `read`, `write` (refusing an existing file), `shape` from the header alone, a first-axis slice read without the rest of the payload; safetensors: tensor names, a tensor whole or a first-axis row range, F32 and F64 as Float, F16 and BF16 widened, I64 as Int; every refusal of X1's spec named and tested (version, tag, rank, reserved bytes, overflow, payload length; header length, JSON, offsets, overlap, dtype, missing name); X_eTaL-gpu's `binary.rs` read for its semantics; byte-level cases from X_eTaL-circuits' `adapter/tests/test_xta.py`, their source noted. Builds and tests on macOS arm64 and Linux x86_64 |
+| 2 | arrays-ext | `just new-ext arrays ar "..."` over the crate (X1 and RE1): `r_ead` (any rank, as Float), `a_t` (a slice along the first axis, from 1), `r_ows` (rows `from` and `count` of the first axis: RE1's range), `s_hape`, `i_nts`, `n_ames`, `h_eader` (a safetensors file's header JSON as text); a path names an XTLARR01 file or `file.safetensors#tensor`, relative under the working directory or `XETAL_ARRAYS_ROOT`, no `..`; errors name the file and tensor; results over 64 Mi elements refused with the row range to use. The facade with its `##` blocks; reg tests; a demo and golden reading X_eTaL-circuits' `fixtures/gpt2-induction` (1.4 MB, copied with a provenance note): `attn.xta` and `capture.safetensors#attn` equal, shape `2 12 17 17`. The extension's page; the landed commit noted here for the asking repositories |
+| 3 | arrays-bytes | blocked until X_eTaL's steps 279 and 280 land: move `XETAL_COMMIT` first (its own commit, the full gate); then AR3 and AR4: ABI V1 Byte arrays (`docs/abi-v1.md`, the loader's validation, the SDK, refusals tested), `xetal-ext-values` both ways, Bytes over `xetal-x`'s text channel (in the form X_eTaL prints them), `ar:d_ecode`, digest's SHA-256 and CRC-32 over Bytes, the XTLARR01 header read in X_eTaL against `ar:s_hape`; E14 updated |
+| 4 | arrays-release | README catalog, pages, recordings if a demo shows something, `just gate --full`, a retrospective here; what landed, listed for X_eTaL-circuits, X_eTaL-gpu and reasoning-from-scratch |
+
+Not queued, waiting for the user: reasoning-from-scratch's RE3 (dense
+matrix kernels) is of no use without RE4 (native arrays kept between
+calls, handles in ABI V1: A15 left handles until a demo needs them,
+and X_eTaL's own native hook E1 may overlap it); a saga of its own if
+the user wants this repository to host a model's runtime. RE2 (a BPE
+tokenizer from `tokenizer.json`): the catalog held a tokenizer back as
+closer to the ML repositories, and the asking repository expects a
+decline; recommended to decline.
+
+The queued saga: `.agentrail-queue/arrays/` (`agentrail --saga
+.agentrail-queue/arrays next`).
 
 ## Saga 12 -- native hook (blocked)
 

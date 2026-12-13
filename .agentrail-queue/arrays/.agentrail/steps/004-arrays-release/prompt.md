@@ -1,0 +1,1 @@
+Saga 19 step 4: README catalog, the arrays extension's page, pages, a recording if a demo shows something, just gate --full, a retrospective in docs/plan.md; list what landed (commits) for X_eTaL-circuits (X1, X2), X_eTaL-gpu (the shared crate) and reasoning-from-scratch (RE1); do not edit those repositories. Complete with --done and archive this queued saga.

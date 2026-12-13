@@ -1,0 +1,3 @@
+# arrays
+
+Binary array files into X_eTaL (the user, 2026-12-12): X_eTaL-circuits' X1 (an extension) and X2 (a shared crate), reasoning-from-scratch's RE1 (safetensors with row ranges), and what X_eTaL's Byte type (T12) changes: the bulk stays native and path-based; Byte arrays cross ABI V1 once T12 is at the pin. docs/plan.md, Saga 19 (AR1-AR5). Every step: just gate, docs, CHANGES.md (timed), commit including both saga records, complete with --saga .agentrail-queue/arrays, push.
