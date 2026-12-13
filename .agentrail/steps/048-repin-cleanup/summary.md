@@ -1,0 +1,1 @@
+17 unattached ## blocks made # comments; keys-leds-replay.xtl without E11's 64-row chunks (same replay result, 28 s); asks updated; pages rebuilt; gate passes.
