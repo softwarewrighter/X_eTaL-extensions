@@ -29,6 +29,7 @@ version.
 
 ## 2026-12-13
 
+- 11:04 `plan` Step 050-literate-normalize widened: identical export on macOS and Linux (Arch machines, the web's Linux VM), and a defined skip where Emacs is missing
 - 10:56 `plan` Saga 20 queued (`.agentrail-queue/tensors`, 4 steps): reasoning-from-scratch's RE3 (dense kernels) and RE4 (resident arrays behind Int handles) as a `tensors` extension (TN1-TN6); step 050-literate-normalize added, to make the literate pages' export identical across Emacs versions; RE2 left to the user
 
 ## 2026-12-12
