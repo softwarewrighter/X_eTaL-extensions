@@ -1,0 +1,1 @@
+X_eTaL c8b09e7a to 23c71ea3: Value::Byte crosses ABI V1 as Int (tested), Machine::hooks' new watch argument passed as None, lock files gain xetal-bits, HEX1000 pair d284a8cb/23c71ea3 reviewed (keys goldens pass with Blender, the user's yes); just warnings clean, gate --full: all Rust tests and 141 goldens pass; check-pages stale only on the three literate pages (step 050)

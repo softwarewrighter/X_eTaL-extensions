@@ -29,6 +29,7 @@ version.
 
 ## 2026-12-28
 
+- 14:11 `chore` Step 051-xetal-repin-23c71ea closed against 657c83f3 (agentrail close); X_eTaL-graphics may move to X_eTaL 23c71ea3 and EXTENSIONS_COMMIT 657c83f3
 - 14:10 `vendor` X_eTaL 23c71ea (from c8b09e7, 113 commits; step 051): xetal-ext-values crosses a Byte (T12), scalar or array, as the Int it holds (tested; ABI V1 has no byte type); `Machine::hooks` takes the watch (D247) as a third argument, `None` in web/shell, the test and the example; lock files gain xetal-bits; every .xtl types and lints as before and every golden passes unchanged; HEX1000_REVIEWED gains the pair d284a8cb and 23c71ea3 (both keys goldens pass with Blender, the user's yes); E14 missed twice more; the doc site lists the new built-ins
 - 13:42 `plan` Step 051-xetal-repin-23c71ea added (the user: move to the newest X_eTaL): X_eTaL c8b09e7a to 23c71ea3, surveyed first -- every .xtl here types and lints the same under both; the Rust side needs `Value::Byte` and `Kind::Byte` (a Byte crosses ABI V1 as Int), new Cargo.lock entries, D251's quoted tuple text in any golden that prints one, and a HEX1000 review pair
 
