@@ -27,6 +27,10 @@ version.
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
+## 2026-12-28
+
+- 13:42 `plan` Step 051-xetal-repin-23c71ea added (the user: move to the newest X_eTaL): X_eTaL c8b09e7a to 23c71ea3, surveyed first -- every .xtl here types and lints the same under both; the Rust side needs `Value::Byte` and `Kind::Byte` (a Byte crosses ABI V1 as Int), new Cargo.lock entries, D251's quoted tuple text in any golden that prints one, and a HEX1000 review pair
+
 ## 2026-12-13
 
 - 11:04 `plan` Step 050-literate-normalize widened: identical export on macOS and Linux (Arch machines, the web's Linux VM), and a defined skip where Emacs is missing
