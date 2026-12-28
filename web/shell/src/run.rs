@@ -133,7 +133,7 @@ fn keeping(
     xetal_store::take_shown();
     let result = big_stack(move || {
         let mut machine = xetal_step::Machine::new(program, out, xetal_arith::Rng::seeded(1))
-            .hooks(Some(keep), None);
+            .hooks(Some(keep), None, None);
         machine.finish().map_err(|d| program.annotate(d))
     });
     // those a `# lint:` comment allows are not shown, as in xetal-play

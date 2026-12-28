@@ -15,6 +15,8 @@ use crate::Error;
 /// Float, Bool or Char), row-major, its shape kept; a lazy range is the
 /// Int vector it stands for, and a window on a vector (what `d_rop` and
 /// `t_ake` give) the vector of its items. A Char scalar is a Char array of rank 0.
+/// A Byte (0 to 255), scalar or array, crosses as an Int: ABI V1 has no
+/// byte type, and the widening is exact.
 /// An empty array of numbers is a Float array: the evaluator does not
 /// say which number an empty array holds.
 ///
@@ -29,6 +31,7 @@ pub fn to_abi(caller: &str, value: &Value<'_>) -> Result<Abi, Error> {
         Value::Int(n) => Ok(Abi::Int(*n)),
         Value::Float(x) => Ok(Abi::Float(*x)),
         Value::Bool(b) => Ok(Abi::Bool(*b)),
+        Value::Byte(b) => Ok(Abi::Int(i64::from(*b))),
         Value::Char(c) => array(caller, Vec::new(), ArrayData::Char(vec![*c])),
         Value::Array(a) => stored(caller, a),
         // A window on a stored vector (`d_rop`, `t_ake`): its items, as
@@ -150,6 +153,7 @@ fn dense(caller: &str, items: &[Value<'_>], kind: Kind) -> Result<ArrayData, Err
         None => match kind {
             Kind::Char => Ok(ArrayData::Char(Vec::new())),
             Kind::Number => Ok(ArrayData::Float(Vec::new())),
+            Kind::Byte => Ok(ArrayData::Int(Vec::new())),
             Kind::Box => Err(Error::new(
                 caller,
                 "an array of boxes does not cross the extension boundary",
@@ -161,6 +165,15 @@ fn dense(caller: &str, items: &[Value<'_>], kind: Kind) -> Result<ArrayData, Err
             .map(|(i, v)| match v {
                 Value::Int(n) => Ok(*n),
                 _ => Err(mixed(i, "Int")),
+            })
+            .collect::<Result<_, _>>()
+            .map(ArrayData::Int),
+        Some(Value::Byte(_)) => items
+            .iter()
+            .enumerate()
+            .map(|(i, v)| match v {
+                Value::Byte(b) => Ok(i64::from(*b)),
+                _ => Err(mixed(i, "Byte")),
             })
             .collect::<Result<_, _>>()
             .map(ArrayData::Int),
@@ -208,6 +221,7 @@ fn name(value: &Value<'_>) -> &'static str {
         Value::Float(_) => "a Float",
         Value::Bool(_) => "a Bool",
         Value::Char(_) => "a Char",
+        Value::Byte(_) => "a Byte",
         Value::Tag(..) => "a tag",
         Value::Unit => "the unit value",
         Value::Array(_) => "an array",

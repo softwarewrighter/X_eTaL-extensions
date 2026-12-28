@@ -25,8 +25,11 @@ fn go<'a, R>(
             seen.push(v.clone());
         };
         let mut out = Vec::new();
-        let mut machine = xetal_step::Machine::new(program, &mut out, Rng::seeded(1))
-            .hooks(Some(&mut keep), None);
+        let mut machine = xetal_step::Machine::new(program, &mut out, Rng::seeded(1)).hooks(
+            Some(&mut keep),
+            None,
+            None,
+        );
         machine.finish().expect("the program runs");
     }
     then(&seen, &published)
@@ -115,6 +118,42 @@ fn windows_cross_as_their_items() {
     assert_eq!(
         to_abi("t", &window(chars, 0, 3)).unwrap(),
         Abi::Text("abc".into())
+    );
+}
+
+#[test]
+fn bytes_cross_as_ints() {
+    // ABI V1 has no byte type: a Byte, scalar or array, is the Int it
+    // holds, an empty Byte array an empty Int one; coming back it stays
+    // an Int (from_abi never makes a Byte).
+    assert_eq!(to_abi("t", &Value::Byte(200)).unwrap(), Abi::Int(200));
+    let bytes = |items: Vec<u8>| {
+        Value::Array(std::rc::Rc::new(
+            xetal_array::Array::new(
+                vec![2, items.len() / 2],
+                items.into_iter().map(Value::Byte).collect(),
+            )
+            .expect("a matrix")
+            .with_kind(xetal_array::Kind::Byte),
+        ))
+    };
+    assert_eq!(
+        to_abi("t", &bytes(vec![0, 1, 254, 255])).unwrap(),
+        ints(&[2, 2], &[0, 1, 254, 255])
+    );
+    assert_eq!(to_abi("t", &bytes(Vec::new())).unwrap(), ints(&[2, 0], &[]));
+    let back: Value<'_> = from_abi("t", &Abi::Int(200)).unwrap();
+    assert!(matches!(back, Value::Int(200)));
+    let mixed = Value::Array(std::rc::Rc::new(xetal_array::Array::vector(vec![
+        Value::Byte(1),
+        Value::Int(2),
+    ])));
+    let err = to_abi("t", &mixed).unwrap_err();
+    assert!(
+        err.message()
+            .contains("item 2 is an Int in an array of Byte"),
+        "{}",
+        err.message()
     );
 }
 

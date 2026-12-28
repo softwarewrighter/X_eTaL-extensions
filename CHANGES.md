@@ -22,13 +22,14 @@ version.
 
 | Version | Commit | Date | Built against X_eTaL | What |
 | ------- | ------ | ---- | -------------------- | ---- |
-| (untagged) | main | since 2026-11-25 | c8b09e7 (XETAL_COMMIT; 8c49bd8 then bcdd353 before it) | everything above v0.3.0's entries |
+| (untagged) | main | since 2026-11-25 | 23c71ea (XETAL_COMMIT; 8c49bd8, bcdd353 then c8b09e7 before it) | everything above v0.3.0's entries |
 | v0.3.0 | ea977d1 | 2026-11-25 | 8c49bd8 | digest, http, image, linalg, blender, three and cell; the assembly cell through its microscope (Saga 17 step 20); two live pages; CHANGES.md timed |
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
 ## 2026-12-28
 
+- 14:10 `vendor` X_eTaL 23c71ea (from c8b09e7, 113 commits; step 051): xetal-ext-values crosses a Byte (T12), scalar or array, as the Int it holds (tested; ABI V1 has no byte type); `Machine::hooks` takes the watch (D247) as a third argument, `None` in web/shell, the test and the example; lock files gain xetal-bits; every .xtl types and lints as before and every golden passes unchanged; HEX1000_REVIEWED gains the pair d284a8cb and 23c71ea3 (both keys goldens pass with Blender, the user's yes); E14 missed twice more; the doc site lists the new built-ins
 - 13:42 `plan` Step 051-xetal-repin-23c71ea added (the user: move to the newest X_eTaL): X_eTaL c8b09e7a to 23c71ea3, surveyed first -- every .xtl here types and lints the same under both; the Rust side needs `Value::Byte` and `Kind::Byte` (a Byte crosses ABI V1 as Int), new Cargo.lock entries, D251's quoted tuple text in any golden that prints one, and a HEX1000 review pair
 
 ## 2026-12-13

@@ -32,8 +32,11 @@ fn timed<'a>(
     {
         let mut keep = |v: &Value<'a>| kept = Some(v.clone());
         let mut out = Vec::new();
-        let mut machine = xetal_step::Machine::new(program, &mut out, Rng::seeded(1))
-            .hooks(Some(&mut keep), None);
+        let mut machine = xetal_step::Machine::new(program, &mut out, Rng::seeded(1)).hooks(
+            Some(&mut keep),
+            None,
+            None,
+        );
         machine.finish().map_err(|d| format!("{d:?}"))?;
     }
     let x = kept.ok_or("the program gave no value")?;

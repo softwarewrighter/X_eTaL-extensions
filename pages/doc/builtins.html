@@ -255,11 +255,33 @@
 </td></tr>
 <tr id="c_eiling"><td><code><span class="c-builtin">c̲eiling</span></code></td><td><code>Num a =&gt; a -&gt; Int</code></td><td><p>Round up to an Int.</p>
 </td></tr>
+<tr id="r_ound"><td><code><span class="c-builtin">r̲ound</span></code></td><td><code>Num a =&gt; a -&gt; Int</code></td><td><p>Round to the nearest Int; a number exactly halfway between two goes to the even one (IEEE round-half-to-even), so rounding many halves does not drift upward on average.</p>
+</td></tr>
 <tr id="e_xp"><td><code><span class="c-builtin">e̲xp</span></code></td><td><code>Num a =&gt; a -&gt; Float</code></td><td><p>e to a power.</p>
 </td></tr>
 <tr id="l_og"><td><code><span class="c-builtin">l̲og</span></code></td><td><code>Num a =&gt; a -&gt; Float</code></td><td><p>Natural logarithm.</p>
 </td></tr>
 <tr id="f_loat"><td><code><span class="c-builtin">f̲loat</span></code></td><td><code>Num a =&gt; a -&gt; Float</code></td><td><p>An Int as a Float. A Float prints in the shortest form that reads back exactly, always with a <code><span class="c-error">.</span></code>, so a whole Float shows <code><span class="c-error">.</span><span class="c-number">0</span></code> and a sum shows every digit it holds.</p>
+</td></tr>
+<tr id="b_itAnd"><td><code><span class="c-builtin">b̲itAnd</span></code></td><td><code>Bits a =&gt; a -&gt; a -&gt; a</code></td><td><p>The bits set in both.</p>
+</td></tr>
+<tr id="b_itOr"><td><code><span class="c-builtin">b̲itOr</span></code></td><td><code>Bits a =&gt; a -&gt; a -&gt; a</code></td><td><p>The bits set in either.</p>
+</td></tr>
+<tr id="b_itXor"><td><code><span class="c-builtin">b̲itXor</span></code></td><td><code>Bits a =&gt; a -&gt; a -&gt; a</code></td><td><p>The bits set in one but not the other.</p>
+</td></tr>
+<tr id="b_itNot"><td><code><span class="c-builtin">b̲itNot</span></code></td><td><code>Bits a =&gt; a -&gt; a</code></td><td><p>Every bit flipped: <code><span class="c-number">-1</span> <span class="c-symbol">−</span> x</code> on the two's-complement Int, <code><span class="c-number">255</span> <span class="c-symbol">−</span> x</code> on a Byte.</p>
+</td></tr>
+<tr id="s_hiftLeft"><td><code><span class="c-builtin">s̲hiftLeft</span></code></td><td><code>Bits a =&gt; Int -&gt; a -&gt; a</code></td><td><p><code>n <span class="c-builtin">s̲hiftLeft</span> x</code> is x shifted left n places (n from 0 to 64 on an Int, 0 to 8 on a Byte), doubling it n times; an error when a 1 bit, or the sign, would be lost.</p>
+</td></tr>
+<tr id="s_hiftLeftWrap"><td><code><span class="c-builtin">s̲hiftLeftWrap</span></code></td><td><code>Bits a =&gt; Int -&gt; a -&gt; a</code></td><td><p><code>n <span class="c-builtin">s̲hiftLeftWrap</span> x</code> shifts left and drops the bits past the top on purpose (hashes, random number generators).</p>
+</td></tr>
+<tr id="s_hiftRight"><td><code><span class="c-builtin">s̲hiftRight</span></code></td><td><code>Bits a =&gt; Int -&gt; a -&gt; a</code></td><td><p><code>n <span class="c-builtin">s̲hiftRight</span> x</code> shifts right n places. On an Int the sign is copied in from the top, so a negative number stays negative; a Byte has no sign, so zeros come in.</p>
+</td></tr>
+<tr id="i_nt"><td><code><span class="c-builtin">i̲nt</span></code></td><td><code>Byte -&gt; Int</code></td><td><p><code><span class="c-builtin">i̲nt</span> b</code> is the Byte b as an Int, from 0 to 255; it never fails.</p>
+</td></tr>
+<tr id="b_yte"><td><code><span class="c-builtin">b̲yte</span></code></td><td><code>Int -&gt; Byte</code></td><td><p><code><span class="c-builtin">b̲yte</span> n</code> is the Int n as a Byte, item by item; an error outside 0 to 255, never truncated.</p>
+</td></tr>
+<tr id="b_yteWrap"><td><code><span class="c-builtin">b̲yteWrap</span></code></td><td><code>Int -&gt; Byte</code></td><td><p><code><span class="c-builtin">b̲yteWrap</span> n</code> is <code>n <span class="c-builtin">m̲od</span> <span class="c-number">256</span></code> as a Byte: it wraps on purpose, the name saying so (hashes, checksums).</p>
 </td></tr>
 <tr id="s_in"><td><code><span class="c-builtin">s̲in</span></code></td><td><code>Num a =&gt; a -&gt; Float</code></td><td><p>Sine.</p>
 </td></tr>
@@ -337,6 +359,14 @@
 </td></tr>
 <tr id="-5b-5dN_GETE"><td><code><span class="c-builtin">⎕N̲GETE</span></code></td><td><code>(Char, Char) -&gt; Char</code></td><td><p><code><span class="c-builtin">⎕N̲GET</span></code> in a named encoding: the text of the file in the encoding the tuple names, <code>utf<span class="c-error">-</span><span class="c-number">8</span></code> or <code>latin<span class="c-error">-</span><span class="c-number">1</span></code>.</p>
 </td></tr>
+<tr id="-5b-5dB_GET"><td><code><span class="c-builtin">⎕B̲GET</span></code></td><td><code>Char -&gt; Byte</code></td><td><p>The bytes of a file, all of them, as a Byte vector: any file, text or not, since nothing is decoded.</p>
+</td></tr>
+<tr id="-5b-5dB_GETR"><td><code><span class="c-builtin">⎕B̲GETR</span></code></td><td><code>(Char, Int, Int) -&gt; Byte</code></td><td><p><code><span class="c-builtin">⎕B̲GETR</span> <span class="c-depth0">(</span>path, offset, length<span class="c-depth0">)</span></code> reads <code>length</code> bytes from <code>offset</code>, counted from 0, without reading the rest of the file (a header, a span of a large file). A range that goes past the end is an error, <code>past<span class="c-symbol">−</span>end</code>, naming the file's length; a negative offset or length is a <code>domain</code> error.</p>
+</td></tr>
+<tr id="-5b-5dB_SIZE"><td><code><span class="c-builtin">⎕B̲SIZE</span></code></td><td><code>Char -&gt; Int</code></td><td><p>The length of a file in bytes, to plan the ranges to read.</p>
+</td></tr>
+<tr id="-5b-5dB_PUT"><td><code><span class="c-builtin">⎕B̲PUT</span></code></td><td><code>Byte -&gt; Char -&gt; Int</code></td><td><p><code>bytes <span class="c-builtin">⎕B̲PUT</span> path</code> writes a Byte array, in row order, as the file's bytes (the file and its directories made if missing, replaced if there), never encoding anything; it gives how many bytes it wrote.</p>
+</td></tr>
 <tr id="-5b-5dR_EAD"><td><code><span class="c-builtin">⎕R̲EAD</span></code></td><td><code>Unit -&gt; Char</code></td><td><p>A line typed at the keyboard (here, the line &quot;a typed line&quot;). At the end of input it is an error, <code>io</code>; to read until the input ends, trap it: <code><span class="c-quote">'</span><span class="c-depth0">{</span> @ → <span class="c-builtin">⎕R̲EAD</span> @ <span class="c-depth0">}</span> <span class="c-builtin">⎕T̲RAP</span> <span class="c-quote">'</span><span class="c-depth0">{</span> e → <span class="c-builtin">⎕R̲ECOVER</span> <span class="c-string">&quot;&lt;end&gt;&quot;</span> <span class="c-depth0">}</span></code> gives each line in turn, then <code><span class="c-symbol">&lt;</span>end<span class="c-symbol">&gt;</span></code>.</p>
 </td></tr>
 <tr id="-5b-5dE_RR"><td><code><span class="c-builtin">⎕E̲RR</span></code></td><td><code>Char -&gt; Char</code></td><td><p>Write a line to standard error (red in the live demo), and give the text back.</p>
@@ -387,6 +417,10 @@
 </td></tr>
 <tr id="-5b-5dX_TEXT"><td><code><span class="c-builtin">⎕X̲TEXT</span></code></td><td><code>(Char, Char) -&gt; Char</code></td><td><p>An entry of a <code><span class="c-error">.</span>xtln</code> file as text, written as <code><span class="c-error">.</span>xtln</code> writes it, whatever its type: what to read further (<code><span class="c-builtin">n̲umbers</span></code>) where a program has no type to give.</p>
 </td></tr>
+<tr id="-5b-5dX_READ"><td><code><span class="c-builtin">⎕X̲READ</span></code></td><td><code>Any a =&gt; Char -&gt; a -&gt; a</code></td><td><p>A value written as <code><span class="c-error">.</span>xtln</code> writes it, read from a text, not a file: <code>text <span class="c-builtin">⎕X̲READ</span> example</code>, by the rules of <code><span class="c-builtin">⎕X̲GET</span></code> (the type fixed where the program is compiled, the example's shape and field names). The text holds one value and no entry name; anything else is refused, naming the line.</p>
+</td></tr>
+<tr id="-5b-5dX_SHOW"><td><code><span class="c-builtin">⎕X̲SHOW</span></code></td><td><code>Any a =&gt; a -&gt; Char</code></td><td><p>A value as the text <code><span class="c-builtin">⎕X̲PUT</span></code> writes for it, so that <code><span class="c-builtin">⎕X̲READ</span></code> reads it back: <code><span class="c-depth0">(</span><span class="c-builtin">⎕X̲SHOW</span> v<span class="c-depth0">)</span> <span class="c-builtin">⎕X̲READ</span> v</code> is <code>v</code>. The value's type, fixed where the program is compiled, says how an empty array is written.</p>
+</td></tr>
 <tr id="-5b-5dE_VENT"><td><code><span class="c-builtin">⎕E̲VENT</span></code></td><td><code>Unit -&gt; Event</code></td><td><p>The next event from the host, as an Event: a tick of the clock, a pointer down, move, up or click, a key, or <code>end</code> when there are no more. The command line reads them one per line from standard input or <code><span class="c-symbol">−</span><span class="c-symbol">−</span>events FILE</code> (<code>tick <span class="c-number">0.016</span></code>, <code>down <span class="c-number">120</span> <span class="c-number">80</span></code>, <code>key Up</code>); in the live demo the page gives ticks on each frame and the keys pressed. A program that draws loops on them: <code>e ← <span class="c-builtin">⎕E̲VENT</span> @</code>, update, <code><span class="c-builtin">⎕S̲HOW</span></code>, again, until <code><span class="c-builtin">⎕E̲KIND</span> e</code> is <code>end</code>. Here the next event is <code>down <span class="c-number">120</span> <span class="c-number">80</span></code>.</p>
 </td></tr>
 <tr id="-5b-5dE_KIND"><td><code><span class="c-builtin">⎕E̲KIND</span></code></td><td><code>Event -&gt; Char</code></td><td><p>What kind an event is, as text: <code>tick</code>, <code>down</code>, <code>move</code>, <code>up</code>, <code>click</code>, <code>key</code>, <code>choose</code> (a choice in the host's controls, <code><span class="c-builtin">⎕E̲AT</span></code> giving which list and which item) or <code>end</code>.</p>
@@ -433,11 +467,13 @@
 </td></tr>
 <tr id="-5b-5dP_ATH"><td><code><span class="c-builtin">⎕P̲ATH</span></code></td><td><code>Num a =&gt; a -&gt; Char</code></td><td><p>Points as a picture, returned as SVG text: 2 rows, x over y, joined in order and fitted into a 400-pixel picture with y pointing up; a rank-3 array is frames of paths shown in turn.</p>
 </td></tr>
-<tr id="-5b-5dS_HOW"><td><code><span class="c-builtin">⎕S̲HOW</span></code></td><td><code>Char -&gt; Char</code></td><td><p>Show a picture, and return it: the command line writes it to a numbered file (<code><span class="c-symbol">−</span><span class="c-symbol">−</span>draw DIR</code>, else <code><span class="c-builtin">XETAL̲DRAW</span></code>, else the current directory), the browser shows it beside the program.</p>
+<tr id="-5b-5dS_HOW"><td><code><span class="c-builtin">⎕S̲HOW</span></code></td><td><code>Char -&gt; Char</code></td><td><p>Show a picture, and return it: the command line writes it to a numbered file (<code><span class="c-symbol">−</span><span class="c-symbol">−</span>draw DIR</code>, else <code>XETAL<span class="c-error">_</span>DRAW</code>, else the current directory), the browser shows it beside the program.</p>
 </td></tr>
 <tr id="s_hape"><td><code><span class="c-builtin">s̲hape</span></code></td><td><code>a -&gt; Int</code></td><td><p>The length of each axis.</p>
 </td></tr>
 <tr id="t_ally"><td><code><span class="c-builtin">t̲ally</span></code></td><td><code>a -&gt; Int</code></td><td><p>How many items along the first axis: the rows of a matrix. With a subscript it counts along that axis only when the result keeps a rank the rule allows: <code><span class="c-builtin">t̲ally₂</span></code> would drop two ranks, an error. Of a string it counts characters, which are Unicode code points, not bytes and not always glyphs: an accent written as a separate combining mark counts as one more (docs/xetal-strings.md).</p>
+</td></tr>
+<tr id="r_ankOf"><td><code><span class="c-builtin">r̲ankOf</span></code></td><td><code>a -&gt; Int</code></td><td><p>The number of axes, <code><span class="c-builtin">t̲ally</span> <span class="c-builtin">s̲hape</span> v</code>: 0 for a scalar (a box too), 1 for a vector, 2 for a matrix.</p>
 </td></tr>
 <tr id="r_ange"><td><code><span class="c-builtin">r̲ange</span></code></td><td><code>Int -&gt; Int</code></td><td><p>The numbers 1 to n.</p>
 </td></tr>
@@ -483,7 +519,7 @@
 </td></tr>
 <tr id="c_ompose"><td><code><span class="c-builtin">c̲ompose</span></code></td><td><code>(Any a, Any b, Any c) =&gt; (a -&gt; b) -&gt; (b -&gt; c) -&gt; a -&gt; c</code></td><td><p><code><span class="c-quote">'</span>f <span class="c-quote">'</span>g <span class="c-builtin">c̲ompose</span> x</code> is f applied to g applied to x; the atop train <code><span class="c-depth0">[</span>f g<span class="c-depth0">]</span> x</code> is the same.</p>
 </td></tr>
-<tr id="t_hen"><td><code><span class="c-builtin">t̲hen</span></code></td><td><code>(Any a, Any b, Any c) =&gt; (b -&gt; c) -&gt; (a -&gt; b) -&gt; a -&gt; c</code></td><td><p><code><span class="c-quote">'</span>f <span class="c-quote">'</span>g <span class="c-builtin">t̲hen</span> x</code> is g applied to f applied to x: composition in pipeline order, f then g, as Haskell's <code><span class="c-symbol">&gt;</span><span class="c-symbol">&gt;</span><span class="c-symbol">&gt;</span></code> and F#'s <code><span class="c-symbol">&gt;</span><span class="c-symbol">&gt;</span></code>. It applies the function written first first; <code><span class="c-builtin">c̲ompose</span></code> applies the one nearest its name first. Given one operand, <code><span class="c-quote">'</span>g <span class="c-builtin">t̲hen</span></code> is &quot;then g&quot;.</p>
+<tr id="t_hen"><td><code><span class="c-builtin">t̲hen</span></code></td><td><code>(Any a, Any b, Any c) =&gt; (a -&gt; b) -&gt; (c -&gt; a) -&gt; c -&gt; b</code></td><td><p><code><span class="c-quote">'</span>f <span class="c-quote">'</span>g <span class="c-builtin">t̲hen</span> x</code> is g applied to f applied to x: composition in pipeline order, f then g, as Haskell's <code><span class="c-symbol">&gt;</span><span class="c-symbol">&gt;</span><span class="c-symbol">&gt;</span></code> and F#'s <code><span class="c-symbol">&gt;</span><span class="c-symbol">&gt;</span></code>. It applies the function written first first; <code><span class="c-builtin">c̲ompose</span></code> applies the one nearest its name first. Given one operand, <code><span class="c-quote">'</span>g <span class="c-builtin">t̲hen</span></code> is &quot;then g&quot;.</p>
 </td></tr>
 <tr id="s_wap"><td><code><span class="c-builtin">s̲wap</span></code></td><td><code>(Any a, Any b, Any c) =&gt; (a -&gt; b -&gt; c) -&gt; b -&gt; a -&gt; c</code></td><td><p><code>x <span class="c-quote">'</span>f <span class="c-builtin">s̲wap</span> y</code> is <code>y f x</code>: the arguments swapped.</p>
 </td></tr>
@@ -491,7 +527,7 @@
 </td></tr>
 <tr id="n_wise"><td><code><span class="c-builtin">n̲wise</span></code></td><td><code>Any a =&gt; (a -&gt; a -&gt; a) -&gt; Int -&gt; a -&gt; a</code></td><td><p>N-wise reduction: <code>n <span class="c-quote">'</span>f <span class="c-builtin">n̲wise</span> v</code> reduces f over every window of n consecutive items (rows of a matrix), as <code><span class="c-builtin">r̲/</span></code> reduces, so <code><span class="c-number">2</span> <span class="c-symbol">'</span><span class="c-symbol">−</span></code> gives the differences of neighbors and <code><span class="c-number">3</span> <span class="c-symbol">'</span><span class="c-symbol">+</span></code> moving sums. A negative n reverses each window first; a window of n is longer than the items by at most one (n of one more gives none, 0 the identity once more than there are items).</p>
 </td></tr>
-<tr id="r_ank"><td><code><span class="c-builtin">r̲ank</span></code></td><td><code>(Any a, Any b) =&gt; (a -&gt; b) -&gt; Int -&gt; a -&gt; b</code></td><td><p>The rank form: <code>k <span class="c-quote">'</span>f <span class="c-builtin">r̲ank</span> x</code> applies f to each rank-k cell of x (the cells made of its last k axes, so 1 means each row of a matrix and 0 each item) and puts the results back along x's other axes, padded as <code><span class="c-builtin">m̲ix</span></code> pads them when they differ in length. A negative k counts the leading axes instead: -1 is each major cell.</p>
+<tr id="r_ank"><td><code><span class="c-builtin">r̲ank</span></code></td><td><code>(Any a, Any b) =&gt; (a -&gt; b) -&gt; Int -&gt; a -&gt; b</code></td><td><p>The rank form: <code>k <span class="c-quote">'</span>f <span class="c-builtin">r̲ank</span> x</code> applies f to each rank-k cell of x (the cells made of its last k axes, so 1 means each row of a matrix and 0 each item) and puts the results back along x's other axes, padded as <code><span class="c-builtin">m̲ix</span></code> pads them when they differ in length. A negative k counts the leading axes instead: -1 is each major cell. A reduce along the last axis, whatever the rank, is the rank form with k 1. With no cells, f runs once on a cell of fill items (zeros, spaces) to learn the shape of its results, so an empty result keeps the cells' axes.</p>
 </td></tr>
 <tr id="i_ndexOf"><td><code><span class="c-builtin">i̲ndexOf</span></code></td><td><code>Eq a =&gt; a -&gt; a -&gt; Int</code></td><td><p>Where each item of the right argument is first found among the items of the left, from 1; one past the end when it is not there.</p>
 </td></tr>

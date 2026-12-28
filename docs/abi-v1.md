@@ -103,7 +103,7 @@ with no text in between:
 
 | Function | What it does |
 | -------- | ------------ |
-| `to_abi(caller, &value)` | the evaluator's value as an ABI value: Int, Float and Bool scalars as they are, a Char vector as text, any other array dense (all Int, all Float, all Bool or all Char), row-major, its shape kept; a range or a window (what `d_rop` and `t_ake` give) as the array it stands for |
+| `to_abi(caller, &value)` | the evaluator's value as an ABI value: Int, Float and Bool scalars as they are, a Char vector as text, any other array dense (all Int, all Float, all Bool or all Char), row-major, its shape kept; a range or a window (what `d_rop` and `t_ake` give) as the array it stands for; a Byte (X_eTaL's T12), scalar or array, as the Int it holds, as V1 has no byte type |
 | `boxed(caller, &value)` | a vector of boxes as one ABI value a box: several arrays a program gives in one value (`(e_nclose a) c_at e_nclose b`), each its own shape |
 | `from_abi(caller, &value)` | the other way: text is a Char vector, an array of rank 0 its one item |
 | `mesh(caller, &positions, &triangles, base)` | an N by 3 Float array and a T by 3 Int array as one `Mesh` (corners as `f64`, triangles as `u32` from 0); `Base::One` when the triangles count corners from 1, as X_eTaL does. `mesh_of` takes the evaluator's values |

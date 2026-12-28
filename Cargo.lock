@@ -5036,6 +5036,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "163b33ed8786455e2fa5d72f554057ce3f3182425434f756cd39c99839d88e23"
 
 [[package]]
+name = "xetal-applied"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-lex",
+]
+
+[[package]]
 name = "xetal-arith"
 version = "0.1.0"
 dependencies = [
@@ -5092,6 +5100,28 @@ dependencies = [
 [[package]]
 name = "xetal-base"
 version = "0.1.0"
+
+[[package]]
+name = "xetal-binary"
+version = "0.1.0"
+
+[[package]]
+name = "xetal-bindings"
+version = "0.1.0"
+dependencies = [
+ "xetal-core",
+ "xetal-program",
+ "xetal-step",
+ "xetal-value",
+]
+
+[[package]]
+name = "xetal-bits"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-value",
+]
 
 [[package]]
 name = "xetal-buffer"
@@ -5173,9 +5203,29 @@ name = "xetal-complete"
 version = "0.1.0"
 dependencies = [
  "xetal-catalog",
+ "xetal-complete-index",
+ "xetal-complete-words",
  "xetal-libs",
  "xetal-lint",
 ]
+
+[[package]]
+name = "xetal-complete-index"
+version = "0.1.0"
+dependencies = [
+ "xetal-libs",
+]
+
+[[package]]
+name = "xetal-complete-mode"
+version = "0.1.0"
+dependencies = [
+ "toml",
+]
+
+[[package]]
+name = "xetal-complete-words"
+version = "0.1.0"
 
 [[package]]
 name = "xetal-complexity"
@@ -5317,10 +5367,14 @@ dependencies = [
  "xetal-base",
  "xetal-buffer",
  "xetal-complete",
+ "xetal-complete-index",
+ "xetal-complete-mode",
+ "xetal-complete-words",
  "xetal-core",
  "xetal-eval",
  "xetal-keys",
  "xetal-libs",
+ "xetal-lookup",
  "xetal-macro",
  "xetal-notate",
  "xetal-panes",
@@ -5679,8 +5733,11 @@ dependencies = [
  "ratatui",
  "xetal-buffer",
  "xetal-complete",
+ "xetal-complete-index",
+ "xetal-complete-mode",
+ "xetal-complete-words",
  "xetal-keys",
- "xetal-libs",
+ "xetal-lookup",
  "xetal-tty",
  "xetal-view",
 ]
@@ -5701,6 +5758,7 @@ dependencies = [
 name = "xetal-linter"
 version = "0.1.0"
 dependencies = [
+ "xetal-applied",
  "xetal-base",
  "xetal-codecheck",
  "xetal-ir",
@@ -5840,6 +5898,7 @@ version = "0.1.0"
 dependencies = [
  "xetal-arith",
  "xetal-base",
+ "xetal-bindings",
  "xetal-core",
  "xetal-eval",
  "xetal-grid",
@@ -5851,6 +5910,7 @@ dependencies = [
  "xetal-report",
  "xetal-step",
  "xetal-store",
+ "xetal-trace",
  "xetal-types",
  "xetal-view",
 ]
@@ -5863,6 +5923,7 @@ dependencies = [
  "xetal-arith",
  "xetal-array",
  "xetal-base",
+ "xetal-bits",
  "xetal-catalog",
  "xetal-encoding",
  "xetal-hof",
@@ -6096,6 +6157,7 @@ dependencies = [
 name = "xetal-store"
 version = "0.1.0"
 dependencies = [
+ "xetal-binary",
  "xetal-program-origin",
  "xetal-replay",
 ]
@@ -6172,6 +6234,18 @@ name = "xetal-token"
 version = "0.1.0"
 dependencies = [
  "xetal-base",
+]
+
+[[package]]
+name = "xetal-trace"
+version = "0.1.0"
+dependencies = [
+ "xetal-arith",
+ "xetal-base",
+ "xetal-core",
+ "xetal-program",
+ "xetal-step",
+ "xetal-value",
 ]
 
 [[package]]
