@@ -7,27 +7,37 @@
 ## title: the execution video
 l:title := "X_eTaL GPU: execution"
 ## subtitle: measured device and scope
-l:subtitle := "RTX 5060 Ti: checked results and OpenCL event timestamps"
+l:subtitle := "RTX 5060 Ti, M1 Max and M1 Ultra: checked results and OpenCL event timestamps"
 ## length: video seconds
-l:length := 36.0
+l:length := 44.0
 ## cueTable: narration spans
-l:cueTable := f_loat 7 2 r_eshape 0 3  3 9  9 14  14 22  22 28  28 33  33 36
-## gr:c_ues stats: measured counts and units, with limits explicit
-l:c_ues := { s ->
-  l:title c_at ": " c_at l:subtitle c_at "|RTX: four buffers, " c_at (f_ormat f_loor 3 s_elect s) c_at " bytes uploaded, " c_at (f_ormat f_loor 4 s_elect s) c_at " bytes read back. M1 Max shares physical memory; its panel is architectural. No M1 timing captured.|Four kernels, one work-group each: map, sum, map, sum. The device reports " c_at (f_ormat f_loor 1 s_elect s) c_at " compute units. Queue order is measured; placement is not.|256 local slots: eight inputs and 248 zeros. Barriers halve the active lanes until slot zero holds 32. Algorithm illustration in slow motion.|One warm trial: " c_at (3 vd:f_ixed 11 s_elect s) c_at " us executing kernels over " c_at (3 vd:f_ixed 12 s_elect s) c_at " us. Bars and gaps share one measured device-time axis.|Host binding, upload, launch wait, readback: one scale. Device execution is inside launch wait. Setup: " c_at (3 vd:f_ixed 5 s_elect s) c_at " ms, separate. Three trials retained; no speedup claim.|32 and 16.625: device, XIR interpreter and both pinned evaluators agree. The independent observer and pinned GPU runtime match."
+l:cueTable := 10 2 r_eshape 0.0 3.0  3.0 9.0  9.0 14.0  14.0 22.0  22.0 28.0  28.0 33.0  33.0 36.0  36.0 38.5  38.5 41.0  41.0 44.0
+## (stats, m1) gr:c_ues 0: measured counts and units, with limits explicit
+l:c_ues := { (s, m) _u ->
+  l:title c_at ": " c_at l:subtitle c_at "|RTX: four buffers, " c_at (f_ormat f_loor 3 s_elect s) c_at " bytes uploaded, " c_at (f_ormat f_loor 4 s_elect s) c_at " bytes read back. The M1 Max and Ultra report unified memory; data is still copied, no zero-copy claim.|Four kernels, one work-group each: map, sum, map, sum. The device reports " c_at (f_ormat f_loor 1 s_elect s) c_at " compute units. Queue order is measured; placement is not.|256 local slots: eight inputs and 248 zeros. Barriers halve the active lanes until slot zero holds 32. Algorithm illustration in slow motion.|One warm trial: " c_at (3 vd:f_ixed 11 s_elect s) c_at " us executing kernels over " c_at (3 vd:f_ixed 12 s_elect s) c_at " us. Bars and gaps share one measured device-time axis.|Host binding, upload, launch wait, readback: one scale. Device execution is inside launch wait. Setup: " c_at (3 vd:f_ixed 5 s_elect s) c_at " ms, separate. Three trials retained; no speedup claim.|Queue order held in all trials on the M1 Max, its own clock: kernels for " c_at (3 vd:f_ixed 3 s_elect m) c_at " us in " c_at (3 vd:f_ixed 4 s_elect m) c_at " us on " c_at (f_ormat f_loor 1 s_elect m) c_at " compute units." c_at "|Measured here on the M1 Ultra, its own clock: kernels for " c_at (3 vd:f_ixed 9 s_elect m) c_at " us in " c_at (3 vd:f_ixed 10 s_elect m) c_at " us on " c_at (f_ormat f_loor 7 s_elect m) c_at " compute units." c_at "|In " c_at (f_ormat f_loor 19 s_elect m) c_at " of " c_at (f_ormat f_loor 20 s_elect m) c_at " Ultra trials, independent kernels ran side by side: here for " c_at (3 vd:f_ixed 23 s_elect m) c_at " us. Each sum still waits for its map." c_at "|All three GPUs give 32 and 16.625, as do the observer, the pinned runtime (RTX and Ultra), XIR and both evaluators."
 }
 
 h:b_oxes := { (p, dims, color) z -> p c_at_2 (((t_ally p) c_at 3) r_eshape dims) c_at_2 (((t_ally p) c_at 4) r_eshape color) }
 h:l_abels := { (p, size) z -> p c_at_2 (((t_ally p) c_at 4) r_eshape size c_at 235 245 255) }
+## (t, span, rgba) gr:e_ventBars 0: four kernels' start and end (t, 4 by 2,
+## in us) as bars on one scale from 0 to span us, one row each
+l:e_ventBars := { (t, span, rgba) _u ->
+  begin := 1 s_elect_2 t
+  end := 2 s_elect_2 t
+  x := -4.8 + 9.6 * ((begin + end) / 2.0) / span
+  rowZ := 1.8 - 0.85 * f_loat o_ffsets 4
+  (2 1 t_ranspose 3 4 r_eshape x c_at (4 r_eshape 0.0) c_at rowZ) c_at_2 (2 1 t_ranspose 3 4 r_eshape (9.6 * (end - begin) / span) c_at (4 r_eshape 0.15) c_at 4 r_eshape 0.3) c_at_2 4 4 r_eshape rgba
+}
 
-## (size, stats, timings, timingLabels, reduction, reductionLabels, hostLabels)
-## gr:s_cene 0: real event widths and host phases on separate scales;
+## (size, stats, timings, timingLabels, reduction, reductionLabels, hostLabels,
+## m1Stats, m1Timings, m1Labels) gr:s_cene 0: real event widths and host
+## phases on separate scales, the M1 Max and M1 Ultra on their own clocks;
 ## transfer motion, work-groups and reduction states are algorithm diagrams.
-l:s_cene := { (size, s, timings, timingLabels, reduction, reductionLabels, hostLabels) z ->
+l:s_cene := { (size, s, timings, timingLabels, reduction, reductionLabels, hostLabels, m, m1t, m1l) z ->
   w := 1 s_elect size
   h := 2 s_elect size
   d := (w, h, 35, 13.0, 11.0) vd:f_it 0
-  # Two memory architectures; only the RTX panel has captured timings.
+  # Two memory architectures, both measured: the RTX here, the M1s below.
   outlines := 3 10 r_eshape -3.0 0.2 1.3 4.0 0.2 2.5 80 160 245 0.8  3.0 0.2 1.3 4.0 0.2 2.5 245 170 80 0.8  0.0 0.2 -2.0 10.0 0.2 1.5 100 230 160 0.8
   titles := 3 7 r_eshape -3 -0.2 3 0.5 235 245 255  3 -0.2 3 0.5 235 245 255  0 -0.2 -2 0.45 235 245 255
   inputs := 4 3 r_eshape -4 0 1.8  -2 0 1.8  -4 0 0.8  -2 0 0.8
@@ -59,11 +69,18 @@ l:s_cene := { (size, s, timings, timingLabels, reduction, reductionLabels, hostL
     (2 1 t_ranspose 3 4 r_eshape (9.6 * host / 6 s_elect s) c_at (4 r_eshape 0.15) c_at 4 r_eshape 0.6) c_at_2 4 4 r_eshape 120 130 245 0.5  65 160 245 0.5  80 220 170 0.5  245 175 65 0.5)
   hz := 1.8 - 0.7 * f_loat o_ffsets 4
   hl := 2 1 t_ranspose 3 4 r_eshape (4 r_eshape 0.0) c_at (4 r_eshape -0.2) c_at hz + 0.6
+  # The M1 Max, the M1 Ultra and its first overlapping trial: one scale,
+  # each chip from its own first kernel (separate device clocks).
+  m1span := 'm_ax r_/ m1t
+  r_owsOf := { g -> 4 2 r_eshape 8 t_ake (8 * g) d_rop m1t }
+  m1names := (n_ot m1l = f_irst "\n") p_artition m1l
+  m1axis := ": 0 to " c_at (3 vd:f_ixed m1span) c_at " us from its first kernel"
+  m1titles := "M1 Max, trial 2" c_at m1axis c_at "|M1 Ultra, run 1, trial 2" c_at m1axis c_at "|M1 Ultra, run " c_at (f_ormat f_loor 21 s_elect m) c_at ", trial " c_at (f_ormat f_loor 22 s_elect m) c_at m1axis
   ((vd:head c_at ((w, h, 30, l:length, 8 10 18, 35) vd:s_tage 0)) c_at
-    ((0.0 36.0, 2 3 r_eshape 0.0 c_at (n_eg d) c_at 0.0, 2 3 r_eshape 0.0) vd:c_amera 0) c_at
+    ((0.0 44.0, 2 3 r_eshape 0.0 c_at (n_eg d) c_at 0.0, 2 3 r_eshape 0.0) vd:c_amera 0) c_at
     (("memory", outlines) vd:o_utlines 0) c_at
     (("memory", 3 2 r_eshape 3 9) vd:s_hown 0) c_at
-    (("memory names", "RTX host|RTX device|M1 Max: unified (architecture)", titles) vd:l_abels 0) c_at
+    (("memory names", "RTX host|RTX device|M1 Max, M1 Ultra: unified (reported)", titles) vd:l_abels 0) c_at
     (("memory names", 3 2 r_eshape 3 9) vd:s_hown 0) c_at
     (("uploads", (inputs, 1.2 0.15 0.65, 65 155 245 0.5) h:b_oxes 0) vd:b_oxes 0) c_at
     (("uploads", 4 2 r_eshape 3 9) vd:s_hown 0) c_at
@@ -89,8 +106,22 @@ l:s_cene := { (size, s, timings, timingLabels, reduction, reductionLabels, hostL
     (("host phases", 4 2 r_eshape 28 33) vd:s_hown 0) c_at
     (("host names", hostLabels, (hl, 0.5) h:l_abels 0) vd:l_abels 0) c_at
     (("host names", 4 2 r_eshape 28 33) vd:s_hown 0) c_at
+    (("m1 max bars", (r_owsOf 0, m1span, 80 160 245 0.5) l:e_ventBars 0) vd:b_oxes 0) c_at
+    (("m1 max bars", 4 2 r_eshape 33.0 36.0) vd:s_hown 0) c_at
+    (("m1 ultra bars", (r_owsOf 1, m1span, 245 170 80 0.5) l:e_ventBars 0) vd:b_oxes 0) c_at
+    (("m1 ultra bars", 4 2 r_eshape 36.0 38.5) vd:s_hown 0) c_at
+    (("m1 overlap bars", (r_owsOf 2, m1span, 245 110 110 0.5) l:e_ventBars 0) vd:b_oxes 0) c_at
+    (("m1 overlap bars", 4 2 r_eshape 38.5 41.0) vd:s_hown 0) c_at
+    (("m1 max names", d_isclose 1 s_elect m1names, (labels, 0.5) h:l_abels 0) vd:l_abels 0) c_at
+    (("m1 max names", 4 2 r_eshape 33.0 36.0) vd:s_hown 0) c_at
+    (("m1 ultra names", d_isclose 2 s_elect m1names, (labels, 0.5) h:l_abels 0) vd:l_abels 0) c_at
+    (("m1 ultra names", 4 2 r_eshape 36.0 38.5) vd:s_hown 0) c_at
+    (("m1 overlap names", d_isclose 3 s_elect m1names, (labels, 0.5) h:l_abels 0) vd:l_abels 0) c_at
+    (("m1 overlap names", 4 2 r_eshape 38.5 41.0) vd:s_hown 0) c_at
+    (("m1 titles", m1titles, 3 7 r_eshape 0 -0.2 2.7 0.4 235 245 255  0 -0.2 2.7 0.4 235 245 255  0 -0.2 2.7 0.4 235 245 255) vd:l_abels 0) c_at
+    (("m1 titles", 3 2 r_eshape 33.0 36.0 36.0 38.5 38.5 41.0) vd:s_hown 0) c_at
     (("results", "32|16.625", 2 7 r_eshape -2.5 -0.2 1.0 1.1 100 250 160  2.5 -0.2 1.0 1.1 250 180 100) vd:l_abels 0) c_at
-    (("results", 2 2 r_eshape 33 36) vd:s_hown 0) c_at
+    (("results", 2 2 r_eshape 41 44) vd:s_hown 0) c_at
     (((l:title, l:subtitle, 1 8 r_eshape 0 3 255 255 255 18 22 44) vd:c_ards 0)) c_at
-    (l:c_ues s, l:cueTable c_at_2 7 3 r_eshape 255 255 255) vd:c_aptions 0)
+    ((s, m) l:c_ues 0, l:cueTable c_at_2 10 3 r_eshape 255 255 255) vd:c_aptions 0)
 }

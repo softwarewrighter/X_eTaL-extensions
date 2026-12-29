@@ -144,6 +144,13 @@ gpu-run-data: gpu-build-sources
     {{root}}/.venv/bin/python3 tools/gpu-run.py collect
     {{root}}/.venv/bin/python3 tools/gpu-run.py publish
 
+# The Apple observations: an M1 Max trace made there (default ~/m1max.json),
+# checked strictly; an M1 Ultra series collected here; then publish
+gpu-run-apple max="": gpu-build-sources
+    bash {{root}}/scripts/gpu-video-tool.sh > /dev/null
+    {{root}}/.venv/bin/python3 tools/gpu-run.py apple {{max}}
+    {{root}}/.venv/bin/python3 tools/gpu-run.py publish
+
 # Existing captured inputs, outputs and event timestamps must still agree
 gpu-run-verify:
     {{root}}/.venv/bin/python3 tools/gpu-run.py verify

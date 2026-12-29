@@ -60,6 +60,28 @@ class Trace(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "host"):
             adapter.observer.validate(self.record)
 
+    def test_m1_max_strict_order(self):
+        for record in json.loads((DATA / "m1max.json").read_text())["records"]:
+            adapter.observer.validate(record)
+
+    def test_m1_ultra_overlap_only_where_independent(self):
+        ultra = json.loads((DATA / "m1ultra.json").read_text())
+        for record in ultra["records"]:
+            adapter.validate_dependencies(record)
+        overlapping = [r for r in ultra["records"] if adapter.overlaps(r)]
+        self.assertTrue(overlapping, "the published series shows the overlap")
+        with self.assertRaisesRegex(ValueError, "timestamps"):
+            adapter.observer.validate(overlapping[0])
+
+    def test_m1_sum_before_its_map(self):
+        record = copy.deepcopy(json.loads((DATA / "m1ultra.json").read_text())["records"][0])
+        events = {e["name"]: e for e in record["events"]}
+        e = events["reduce_add_long"]
+        e["start_ns"] = events["k0"]["end_ns"] - 1
+        e["queued_ns"] = e["submitted_ns"] = min(e["submitted_ns"], e["start_ns"])
+        with self.assertRaisesRegex(ValueError, "reduction started"):
+            adapter.validate_dependencies(record)
+
     def test_published_hashes_and_reduction(self):
         import contextlib
         with contextlib.redirect_stdout(io.StringIO()):

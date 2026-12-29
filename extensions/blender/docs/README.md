@@ -699,9 +699,10 @@ is recorded with `just videos blender gpu-build`.
 
 `just ext blender gpu-run-data` builds the same pinned compiler and
 collects a fresh RTX 5060 Ti observation. `just ext blender gpu-run`
-renders that checked capture as a 36-second landscape video and Short,
-without collecting different timings. `gpu-run-preview` draws six
-stages in both shapes; `gpu-run-check` checks nine evidence guards.
+renders that checked capture as a 44-second landscape video and Short,
+without collecting different timings. `gpu-run-apple` adds the two
+Apple observations (below). `gpu-run-preview` draws nine stages in
+both shapes; `gpu-run-check` checks twelve evidence guards.
 The recording is `just videos blender gpu-run`. Masters, cue sheet
 and SRT are under `work/gpurun/`.
 
@@ -737,17 +738,33 @@ build, buffers and kernel argument setup took 956.067 ms in this
 capture and are measured separately. No time is attributed to a
 specific PCIe transaction, compute unit or memory channel.
 
-The M1 Max panel explains shared physical memory only; it contains no
-M1 timing or zero-copy claim. Fresh M1 collection awaits that host's
-SSH address or local access and remains tracked before the release.
-The same observer accepts explicit `--data` and `--output` paths on
-macOS. Even unified-memory devices use the OpenCL API's buffer/copy
-contract here; shared memory alone does not prove a copy was free.
+Two Apple GPUs follow, measured by the same unchanged observer on the
+same artifacts. The M1 Max trace (32 compute units) was captured on
+that machine and holds strict queue order in all three trials. The
+M1 Ultra trace (48 compute units) is taken where `gpu-run-apple` runs:
+twelve runs, each a fresh process, three trials each, all 36 kept.
+Apple's driver sometimes runs the two independent kernel chains side
+by side even in an in-order queue: in 2 of the 36 trials, `k1`
+started before `reduce_add_long` ended, by 0.086 and 0.099 us. Those
+trials fail the observer's strict order check, so the Ultra is
+checked by its data dependencies instead (uploads first, each map
+before its sum, readbacks last) and its overlaps are recorded. The
+video shows the Max's trial 2, the Ultra's run 1 trial 2 and its
+first overlapping trial, on one microsecond scale, each from its own
+first kernel: separate device clocks, never a benchmark. The pinned
+GPU runtime also gives 32 and 16.625 on the Ultra (with the M1 Max
+schedule). Both report unified host memory; the observer still copies
+through the OpenCL buffer API, so no zero-copy is claimed.
+
+`just ext blender gpu-run-apple [M1MAX.json]` checks a trace made on
+an M1 Max (`gpu-profile.py --output m1max.json`, default
+`~/m1max.json`), collects the Ultra here and writes the scene's M1
+arrays.
 
 `gpu-run-verify` checks input and output hashes and validates each
 trace, rejecting missing commands, incorrect transfer sizes, reversed
-or overlapping in-order timestamps, changed outputs and invalid host
-phase accounting. The public
+or overlapping in-order timestamps (for the Ultra, any break of a data
+dependency), changed outputs and invalid host phase accounting. The public
 [execution evidence](../demos/gpu-run-data/) includes raw records,
 independent runtime stdout/stderr, device/driver information and the
 derived scene arrays. The fixture uses that immutable capture without
