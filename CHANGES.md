@@ -27,6 +27,10 @@ version.
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
+## 2026-12-31
+
+- 12:37 `plan` Step 052-xetal-repin-d136067 added (the user: repin to the latest X_eTaL so that evolving-game can move its pins): X_eTaL 23c71ea3 to d1360677, 2 commits -- a function holds the frame of its own name weakly (D264, evolving-game's ask EG3) and a new lint, mutable-holds-function; surveyed: no Rust here builds the two types that gained a field, lock files gain xetal-held, and a HEX1000 review pair is needed
+
 ## 2026-12-28
 
 - 16:01 `chore` Step 044-gpu-run-m1 complete (agentrail complete)
