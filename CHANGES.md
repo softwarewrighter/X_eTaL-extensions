@@ -29,6 +29,7 @@ version.
 
 ## 2026-12-31
 
+- 12:38 `test` three and blender: the three goldens that list files (three-tiny, three-board, blender-cycles-tiny) sort in the C locale, so a Linux machine in en_US.UTF-8 gives the order of the baselines (found on beast48, where three-tiny and three-board failed on order alone); the three extension's five goldens pass there
 - 12:37 `plan` Step 052-xetal-repin-d136067 added (the user: repin to the latest X_eTaL so that evolving-game can move its pins): X_eTaL 23c71ea3 to d1360677, 2 commits -- a function holds the frame of its own name weakly (D264, evolving-game's ask EG3) and a new lint, mutable-holds-function; surveyed: no Rust here builds the two types that gained a field, lock files gain xetal-held, and a HEX1000 review pair is needed
 
 ## 2026-12-28
