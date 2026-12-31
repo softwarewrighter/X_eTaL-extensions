@@ -22,13 +22,14 @@ version.
 
 | Version | Commit | Date | Built against X_eTaL | What |
 | ------- | ------ | ---- | -------------------- | ---- |
-| (untagged) | main | since 2026-11-25 | 23c71ea (XETAL_COMMIT; 8c49bd8, bcdd353 then c8b09e7 before it) | everything above v0.3.0's entries |
+| (untagged) | main | since 2026-11-25 | d136067 (XETAL_COMMIT; 8c49bd8, bcdd353, c8b09e7 then 23c71ea before it) | everything above v0.3.0's entries |
 | v0.3.0 | ea977d1 | 2026-11-25 | 8c49bd8 | digest, http, image, linalg, blender, three and cell; the assembly cell through its microscope (Saga 17 step 20); two live pages; CHANGES.md timed |
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
 ## 2026-12-31
 
+- 12:41 `vendor` X_eTaL d136067 (from 23c71ea, 2 commits; step 052; so that evolving-game can move its pins): a function holds the frame of its own name weakly (D264, evolving-game's ask EG3), so a named local function no longer keeps every call's arguments and locals; the new lint mutable-holds-function has no finding in the 185 .xtl files here; no Rust change, lock files gain xetal-held; `just warnings` clean. Not the full gate (the user: skip it; beast48's graphics driver hung under the Blender goldens): all Rust tests and the goldens of every extension but blender passed (three after the sort fix below); not done, waiting for a machine with a GPU: the Blender goldens, HEX1000_REVIEWED's pair d284a8cb d136067 (so the keys demos refuse until it is reviewed) and `just pages` (the site still names 23c71ea)
 - 12:38 `test` three and blender: the three goldens that list files (three-tiny, three-board, blender-cycles-tiny) sort in the C locale, so a Linux machine in en_US.UTF-8 gives the order of the baselines (found on beast48, where three-tiny and three-board failed on order alone); the three extension's five goldens pass there
 - 12:37 `plan` Step 052-xetal-repin-d136067 added (the user: repin to the latest X_eTaL so that evolving-game can move its pins): X_eTaL 23c71ea3 to d1360677, 2 commits -- a function holds the frame of its own name weakly (D264, evolving-game's ask EG3) and a new lint, mutable-holds-function; surveyed: no Rust here builds the two types that gained a field, lock files gain xetal-held, and a HEX1000 review pair is needed
 
