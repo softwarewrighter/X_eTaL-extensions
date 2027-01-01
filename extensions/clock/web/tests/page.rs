@@ -25,7 +25,7 @@ fn masked(text: &str) -> String {
 #[test]
 fn the_cost_demo_runs_as_on_the_command_line() {
     let functions = install(&linked());
-    assert_eq!(functions.len(), 4 + 8);
+    assert_eq!(functions.len(), 4 + 9);
     let o = run(PROGRAM);
     assert_eq!(o.err, "");
     assert_eq!(

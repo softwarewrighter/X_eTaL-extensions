@@ -12,7 +12,7 @@ fn a_program_runs_with_the_linked_extension() {
             include_str!("../../../extensions/hello/lib/Hello.xtl"),
         ),
     }]);
-    assert_eq!(functions.len(), 8);
+    assert_eq!(functions.len(), 9);
     assert_eq!(functions[3].signature, "Char -> Char");
 
     let o = run("\"hx:\" u_se< \"Hello\"\nhx:s_hout \"x_etal\"\nhx:s_um 2 3 r_eshape r_ange 6\n");

@@ -1072,7 +1072,7 @@ this repository.
 | VE4 | an error code an extension chooses | step 54, done (04481670) |
 | VE2 | bytes across ABI V1 | step 55, done (c37ab3bc) |
 | VE1 | a general process extension | step 56, done (709b1e05) |
-| VE3 | the image extension: alpha, 16 bits a channel, a float format | step 57, done |
+| VE3 | the image extension: alpha, 16 bits a channel, a float format | step 57, done (6000c076) |
 | VE6 | files of bytes through the bridge's store (filed while the lane ran) | step 58, done (a2d97c3d) |
 
 | # | Step slug | Delivers |
@@ -1092,6 +1092,16 @@ evaluator pins of X_eTaL-hex1000 and of this repository differ and the
 pair is not in `HEX1000_REVIEWED` (so on main before the lane too), and
 that review needs Blender. Whoever rebuilds the site next picks up
 these steps' facade pages.
+
+What the lane's container could not check, and what it found: the
+blender goldens and cell's `cell-models` need Blender (20 and 1
+failing there before the lane's first change, the same after its
+last); the literate documents need Emacs (skipped). `scripts/check-web.sh`
+says ok when a page crate's tests or formatting fail, since a failure
+inside its subshell does not stop it: the page tests the lane broke
+(counts of hello's functions) were found by reading its output and
+fixed; the formatting differences it prints in `web/shell` and
+`extensions/cell/web` were there before and are left.
 
 ## Saga 12 -- native hook (blocked)
 

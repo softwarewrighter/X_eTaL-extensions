@@ -81,6 +81,20 @@ before it runs X_eTaL's command line
 (`crates/xetal-x/src/main.rs` is the worked example). An extension
 whose windows or devices need the main thread is linked this way.
 
+## Where programs find the facades
+
+A program imports a facade by name (`"pr:" u_se< "Process"`), so its
+directory must be on X_eTaL's library path. At this repository's
+`XETAL_COMMIT` the command line reads that path from `XETAL_PATH`
+alone, and a process may not change its own environment once threads
+exist: `xetal-x` runs itself again with `XETAL_PATH` extended
+(`crates/xetal-x/src/rerun.rs`), and a host does the same, or serves
+the facades from its store (`ExtStore::with_facade`). From X_eTaL
+e1570044 on, `xetal_command::set_library_path(dirs)` gives the
+directories in the process, searched after `XETAL_PATH`'s and before
+the standard libraries; a host uses it once its pin and this
+repository's have moved there together.
+
 ## What a host gets from a failed call
 
 `Registry::call` gives a `CallError`. When the native function chose
