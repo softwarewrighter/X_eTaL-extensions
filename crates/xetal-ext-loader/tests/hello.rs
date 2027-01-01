@@ -73,6 +73,22 @@ fn calls() {
     for r in both() {
         assert_eq!(r.extensions(), ["hello"]);
         assert_eq!(r.version("hello"), Some("0.1.0"));
+        // an error code the extension chose comes with the failure
+        let refused = r.call("hello", "refuse", &[]).unwrap_err();
+        assert_eq!(refused.chosen_code(), Some("refused"));
+        assert_eq!(refused.to_string(), "hello was asked to refuse");
+        assert_eq!(
+            refused,
+            CallError::Coded {
+                code: "refused".into(),
+                invalid_argument: false,
+                message: "hello was asked to refuse".into()
+            }
+        );
+        assert_eq!(
+            r.call("hello", "fail", &[]).unwrap_err().chosen_code(),
+            None
+        );
         assert_eq!(r.call("hello", "answer", &[]), Ok(Value::Int(42)));
         assert_eq!(
             r.call("hello", "add", &[Value::Int(40), Value::Int(2)]),
@@ -144,7 +160,7 @@ fn help_and_functions() {
             r.help("hello", "shout").unwrap(),
             "hello/shout : Char -> Char\nThe text in upper case."
         );
-        assert_eq!(r.functions("hello").len(), 8);
+        assert_eq!(r.functions("hello").len(), 9);
         assert!(r.help("hello", "nope").is_none());
     }
 }

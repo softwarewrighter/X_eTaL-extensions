@@ -43,6 +43,8 @@ Every path is `ext:EXTENSION/FUNCTION`, optionally with a query.
 | `[]N_GET p` | `ext:E/F` | call `F` with the arguments put since its last call; the reply as text |
 | `[]N_GET p` | `ext:E/F?shape` | the last reply's shape (empty for a scalar; a text's length) |
 | `[]N_GET p` | `ext:E/F?kind` | the last reply's kind: `text`, `chars`, `int`, `float` or `bool` |
+| `[]N_GET p` | `ext:E/F?error` | the error code `F` chose when its last call failed; empty when it chose none or did not fail |
+| `[]N_GET p` | `ext:E/F?message` | that failure's message, without the code |
 
 SHAPE is the axes separated by spaces (`f_ormat s_hape x`); empty or
 absent means a scalar. Arguments are passed left then right; a
@@ -77,6 +79,34 @@ argument whose text is not its kind, the wrong number of arguments, a
 failure or a panic inside the extension: each stops the program with
 such a message. A panic is contained in the extension; the process
 goes on.
+
+### An error code the extension chose
+
+Every such error is `error[io]`: X_eTaL's store gives a text, not a
+code. When the native function chose a code (docs/abi-v1.md), the text
+is `CODE: MESSAGE`, and the two are kept until the function's next put
+or call:
+
+```
+error[io]: []N_GET: ext:hello/refuse: refused: hello was asked to refuse
+```
+
+A facade turns it into an X_eTaL error of that code by binding the
+function with `ffi:c_oded<` in place of `ffi:b_ind<`: the call is
+trapped, `?error` and `?message` are read, and the error is raised
+again with `[]S_IGNAL` (an error with no chosen code passes as it
+was):
+
+```
+"r_efuse : unit -> int"        ffi:c_oded< "hello/refuse"
+```
+
+```
+error[refused]: hello/refuse: hello was asked to refuse
+```
+
+so a program traps it by its code: `'{ @ -> f_ormat hx:r_efuse @ } []T_RAP '{ e
+-> []R_ECOVER []E_CODE e }` is `refused`.
 
 ## Cost and limits
 

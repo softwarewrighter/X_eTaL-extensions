@@ -51,6 +51,7 @@ fn descriptor_lists_every_function() {
             "sum 1 : Num a => a -> Float",
             "kinds 1 : a -> Int",
             "fail 0 : Unit -> Int",
+            "refuse 0 : Unit -> Int",
             "panic 0 : Unit -> Int",
         ]
     );

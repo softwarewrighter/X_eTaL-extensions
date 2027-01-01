@@ -19,6 +19,7 @@ each function exercises one thing a real extension needs.
 | `sum` | 1 | `Num a => a -> Float` | a whole array crossing in one call |
 | `kinds` | 1 | `a -> Int` | how the element kinds arrive (Bool, Int, Float, Char counts) |
 | `fail` | 0 | `Unit -> Int` | a typed error with a message |
+| `refuse` | 0 | `Unit -> Int` | an error under a code the function chose, `refused` |
 | `panic` | 0 | `Unit -> Int` | a Rust panic contained in the extension, reported as an error; the extension keeps working |
 
 ## Build and test
@@ -66,6 +67,7 @@ Run programs with `xetal-x --ext extensions/hello run PROG.xtl` (or
 | `hx:s_um x` | `Num a => a -> Float` | `sum` |
 | `hx:e_cho x` | `Num a => a -> Float` | `echo` (values and shape come back) |
 | `hx:f_ail @` | `Unit -> Int` | `fail`: an X_eTaL error |
+| `hx:r_efuse @` | `Unit -> Int` | `refuse`: an X_eTaL error of the code it chose, `error[refused]` |
 | `hx:p_anic @` | `Unit -> Int` | `panic`: contained, an X_eTaL error |
 
 `kinds` has no facade export (its job is showing how element kinds

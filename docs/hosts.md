@@ -80,3 +80,13 @@ xetal_store::install(std::sync::Arc::new(store));
 before it runs X_eTaL's command line
 (`crates/xetal-x/src/main.rs` is the worked example). An extension
 whose windows or devices need the main thread is linked this way.
+
+## What a host gets from a failed call
+
+`Registry::call` gives a `CallError`. When the native function chose
+an error code (docs/abi-v1.md), it is `CallError::Coded { code,
+invalid_argument, message }` and `chosen_code()` gives the code; a host
+that raises X_eTaL errors itself (its own quads, its own `Store`) can
+raise it under that code. Through the bridge's store the text is
+`CODE: MESSAGE`, and a facade bound with `ffi:c_oded<` raises
+`error[CODE]` (docs/bridge.md).

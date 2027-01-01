@@ -9,7 +9,7 @@
 use std::collections::HashMap;
 use std::sync::Mutex;
 
-use xetal_ext_loader::{Registry, Value};
+use xetal_ext_loader::{CallError, Registry, Value};
 use xetal_store::Store;
 
 use crate::protocol::Request;
@@ -30,12 +30,15 @@ pub struct ExtStore<S> {
     state: Mutex<State>,
 }
 
-/// Per `EXT/FN`: the arguments put since the last call, and the last
-/// call's reply.
+/// Per `EXT/FN`: the arguments put since the last call, the last
+/// call's reply, and, when the last call failed under an error code
+/// the function chose, that code and its message (forgotten at the
+/// next put or call).
 #[derive(Default)]
 struct State {
     pending: HashMap<String, Vec<Value>>,
     last: HashMap<String, Value>,
+    failed: HashMap<String, (String, String)>,
 }
 
 impl<S: Store> ExtStore<S> {
@@ -82,11 +85,15 @@ impl<S: Store> ExtStore<S> {
         match protocol::parse(path)? {
             Request::Call { ext, function } => {
                 let key = self.target(ext, function)?;
-                let args = self.state().pending.remove(&key).unwrap_or_default();
+                let args = {
+                    let mut state = self.state();
+                    state.failed.remove(&key);
+                    state.pending.remove(&key).unwrap_or_default()
+                };
                 let value = self
                     .registry
                     .call(ext, function, &args)
-                    .map_err(|e| e.to_string())?;
+                    .map_err(|e| self.failure(&key, &e))?;
                 let text = protocol::reply(&value);
                 self.state().last.insert(key, value);
                 Ok(text)
@@ -107,8 +114,35 @@ impl<S: Store> ExtStore<S> {
                     .map(|v| protocol::kind(v).name().to_owned())
                     .ok_or_else(|| format!("{key} has not been called"))
             }
+            Request::ErrorCode { ext, function } => {
+                let key = self.target(ext, function)?;
+                Ok(self.failed(&key, |(code, _)| code.clone()))
+            }
+            Request::ErrorMessage { ext, function } => {
+                let key = self.target(ext, function)?;
+                Ok(self.failed(&key, |(_, message)| message.clone()))
+            }
             Request::Argument { .. } => Err("an argument is put, not got".into()),
         }
+    }
+
+    /// A failed call as the text the program's error carries: the
+    /// message, led by the error code when the function chose one
+    /// (`no-program: cannot run ...`), which is also kept for `?error`.
+    fn failure(&self, key: &str, error: &CallError) -> String {
+        match error.chosen_code() {
+            Some(code) => {
+                let kept = (code.to_owned(), error.to_string());
+                self.state().failed.insert(key.to_owned(), kept);
+                format!("{code}: {error}")
+            }
+            None => error.to_string(),
+        }
+    }
+
+    /// Something of the last failure under a chosen code, or nothing.
+    fn failed(&self, key: &str, part: impl Fn(&(String, String)) -> String) -> String {
+        self.state().failed.get(key).map(part).unwrap_or_default()
     }
 
     fn ext_put(&self, path: &str, text: &str) -> Result<(), String> {
@@ -120,12 +154,17 @@ impl<S: Store> ExtStore<S> {
                 kind,
                 shape,
             } => (ext, function, protocol::argument(kind, shape, text)?),
-            Request::Shape { .. } | Request::KindOf { .. } => {
-                return Err("?shape and ?kind are got, not put".into());
+            Request::Shape { .. }
+            | Request::KindOf { .. }
+            | Request::ErrorCode { .. }
+            | Request::ErrorMessage { .. } => {
+                return Err("?shape, ?kind, ?error and ?message are got, not put".into());
             }
         };
         let key = self.target(ext, function)?;
-        self.state().pending.entry(key).or_default().push(value);
+        let mut state = self.state();
+        state.failed.remove(&key);
+        state.pending.entry(key).or_default().push(value);
         Ok(())
     }
 }

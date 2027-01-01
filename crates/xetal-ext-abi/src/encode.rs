@@ -127,11 +127,15 @@ pub struct EncodedError {
 impl EncodedError {
     #[must_use]
     pub fn new(error: &OwnedError) -> Self {
-        let message: Box<[u8]> = error.message().as_bytes().into();
+        // the chosen code, if any, leads the message's bytes
+        let chosen = error.chosen_code().unwrap_or("");
+        let message: Box<[u8]> = [chosen.as_bytes(), error.message().as_bytes()]
+            .concat()
+            .into();
         Self {
             raw: AbiErrorV1 {
                 code: error.code() as u32,
-                reserved: 0,
+                chosen_len: u32::try_from(chosen.len()).unwrap_or(u32::MAX),
                 message: slice_of(&message),
             },
             _message: message,

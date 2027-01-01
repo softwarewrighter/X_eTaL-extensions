@@ -23,10 +23,18 @@ pub(crate) unsafe fn call(invoke: InvokeFnV1, args: &[Value]) -> Result<Value, C
     match ErrorCode::from_u32(code) {
         Some(ErrorCode::Ok) => unsafe { copy_foreign_value(&output) }.map_err(CallError::BadResult),
         Some(code) => {
-            let message = match unsafe { copy_foreign_error(&error) } {
-                Ok(e) => e.message().to_owned(),
+            let owned = match unsafe { copy_foreign_error(&error) } {
+                Ok(e) => e,
                 Err(e) => return Err(CallError::BadResult(e)),
             };
+            let message = owned.message().to_owned();
+            if let Some(chosen) = owned.chosen_code().filter(|_| code != ErrorCode::Panic) {
+                return Err(CallError::Coded {
+                    code: chosen.to_owned(),
+                    invalid_argument: code == ErrorCode::InvalidArgument,
+                    message,
+                });
+            }
             Err(match code {
                 ErrorCode::InvalidArgument => CallError::InvalidArgument(message),
                 ErrorCode::Panic => CallError::Panicked(message),

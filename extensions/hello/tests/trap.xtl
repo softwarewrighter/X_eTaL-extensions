@@ -1,0 +1,11 @@
+# A program traps a native failure by the error code the function
+# chose; a failure with no chosen code stays error[io].
+"hx:" u_se< "Hello"
+'{ @ -> f_ormat hx:r_efuse @ } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> f_ormat hx:r_efuse @ } []T_RAP '{ e -> []R_ECOVER []E_MESSAGE e }
+'{ @ -> f_ormat hx:f_ail @ } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+# the bridge keeps the code and the message apart until the next call
+'{ @ -> []N_GET "ext:hello/refuse" } []T_RAP '{ e -> []R_ECOVER []E_MESSAGE e }
+[]N_GET "ext:hello/refuse?error"
+[]N_GET "ext:hello/refuse?message"
+t_ally []N_GET "ext:hello/fail?error"

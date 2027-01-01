@@ -1067,23 +1067,30 @@ this repository.
 
 | Ask | What | Here |
 | --- | ---- | ---- |
-| VE5 | a documented way for a host in another repository to share X_eTaL's crates with the bridge | step 53 |
-| VE4 | an error code an extension chooses | step 54 |
+| VE5 | a documented way for a host in another repository to share X_eTaL's crates with the bridge | step 53, done (a83195fa) |
+| VE4 | an error code an extension chooses | step 54, done |
 | VE2 | bytes across ABI V1 | step 55 |
 | VE1 | a general process extension | step 56 |
 | VE3 | the image extension: alpha, 16 bits a channel, a float format | step 57 |
+| VE6 | files of bytes through the bridge's store (filed while the lane ran) | step 58 |
 
 | # | Step slug | Delivers |
 | - | --------- | -------- |
 | 53 | vizforge-ve5-host-crates | `docs/hosts.md` (the crates a host builds on, one copy of X_eTaL, linking an extension in); `scripts/link-xetal.sh DIR` (`just link-xetal`): `work/xetal` as a link to the host's own X_eTaL clone, refused unless that clone is at `XETAL_COMMIT`, a directory there never replaced, `--check`, a self-test in the gate; `scripts/xetal.sh` never checks out a commit in a linked clone. A `[patch]` table was the other form asked about: cargo patches registry and git sources, not path dependencies, so the link is the way |
-| 54 | vizforge-ve4-error-codes | see the step |
+| 54 | vizforge-ve4-error-codes | an error code a native function chooses, with no new ABI version: `OwnedError::coded("no-program")` (lowercase letters, digits, hyphens, at most 64 bytes); on the wire the first `chosen_len` bytes of the message, `chosen_len` being `AbiErrorV1`'s reserved field (0 from every extension built before, so those read as before; a host built before refuses a non-zero one rather than misread it); `CallError::Coded` and `chosen_code()` in the loader; the bridge's error text `CODE: MESSAGE`, `?error` and `?message`; `ffi:c_oded<` in `lib/Ffi.xtlm`, which raises `error[CODE]` from a facade (X_eTaL's store can only raise `error[io]`, so the facade traps and signals again); hello's `refuse` and its goldens |
 | 55 | vizforge-ve2-bytes | see the step |
 | 56 | vizforge-ve1-process | see the step |
 | 57 | vizforge-ve3-image | see the step |
+| 58 | vizforge-ve6-byte-files | see the step |
 
 No recording was made in this lane (rule 12: the site shows
-recordings): the new extension's and functions' recordings, and
-`just pages`, wait for a machine with the recording tools.
+recordings): the new extension's and functions' recordings wait for a
+machine with the recording tools. `pages/` was not rebuilt either:
+`scripts/hex1000.sh` stops `just pages` and `check-pages` while the
+evaluator pins of X_eTaL-hex1000 and of this repository differ and the
+pair is not in `HEX1000_REVIEWED` (so on main before the lane too), and
+that review needs Blender. Whoever rebuilds the site next picks up
+these steps' facade pages.
 
 ## Saga 12 -- native hook (blocked)
 

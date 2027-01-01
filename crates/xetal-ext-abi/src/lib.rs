@@ -27,7 +27,9 @@ mod value;
 pub use call::{HostCallError, catch_extension_call};
 pub use decode::{copy_foreign_error, copy_foreign_value};
 pub use encode::{EncodedError, EncodedValue};
-pub use error::{AbiErrorV1, DescriptorError, ErrorCode, ValueError};
+pub use error::{
+    AbiErrorV1, DescriptorError, ErrorCode, MAX_ERROR_CODE_BYTES, ValueError, valid_error_code,
+};
 pub use model::{
     ABI_VERSION_V1, AbiArrayView, AbiSlice, AbiValue, DType, ENTRY_SYMBOL_V1,
     ExtensionDescriptorV1, ExtensionEntryV1, FunctionDescriptorV1, InvokeFnV1, MAX_ARITY,

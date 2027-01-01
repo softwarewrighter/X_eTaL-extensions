@@ -21,6 +21,9 @@
 "f_ail : unit -> int"          ffi:b_ind< "hello/fail"
 ## Always panics inside Rust: contained, reported as an X_eTaL error.
 "p_anic : unit -> int"         ffi:b_ind< "hello/panic"
+## Always fails, under an error code the native function chose: an
+## X_eTaL error of that code, error[refused], which a trap names.
+"r_efuse : unit -> int"        ffi:c_oded< "hello/refuse"
 
 ## The native package behind these functions (a literal l: name also
 ## makes this file a library to `xetal type`: ask E7).

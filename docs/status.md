@@ -14,7 +14,7 @@ of date. Release 1 is hello, clock and sqlite (docs/plan.md).
 | [cell](../extensions/cell/docs/README.md) | roadmap | `Cell` (`ce:`) | 20 | 195 | 17 | models, pick, solder | [blinker](../extensions/cell/videos/blinker.webm), [lap](../extensions/cell/videos/lap.webm), [multivibrator](../extensions/cell/videos/multivibrator.webm), [pick](../extensions/cell/videos/pick.webm), [solder](../extensions/cell/videos/solder.webm), [solder-stations](../extensions/cell/videos/solder-stations.webm), [wrap](../extensions/cell/videos/wrap.webm) | command line |
 | [clock](../extensions/clock/docs/README.md) | release 1 | `Clock` (`ck:`) | 4 | 2 | 5 | bridge-cost | [bridge-cost](../extensions/clock/videos/bridge-cost.webm) | command line |
 | [digest](../extensions/digest/docs/README.md) | fetch (saga 11) | `Digest` (`dg:`) | 4 | 3 | 4 | -- | -- | command line |
-| [hello](../extensions/hello/docs/README.md) | release 1 | `Hello` (`hx:`) | 8 | 5 | 16 | tour | [tour](../extensions/hello/videos/tour.webm) | command line |
+| [hello](../extensions/hello/docs/README.md) | release 1 | `Hello` (`hx:`) | 9 | 5 | 18 | tour | [tour](../extensions/hello/videos/tour.webm) | command line |
 | [http](../extensions/http/docs/README.md) | fetch (saga 11) | `Http` (`ht:`) | 4 | 4 | 6 | quakes, quakes-live | [quakes](../extensions/http/videos/quakes.webm) | command line |
 | [image](../extensions/image/docs/README.md) | photo lab (saga 10) | `Image` (`im:`) | 5 | 4 | 5 | photo-lab | [photo-lab](../extensions/image/videos/photo-lab.webm) | command line |
 | [linalg](../extensions/linalg/docs/README.md) | photo lab (saga 10) | `Linalg` (`la:`) | 9 | 5 | 4 | -- | -- | command line |

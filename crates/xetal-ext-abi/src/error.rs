@@ -30,12 +30,31 @@ impl ErrorCode {
     }
 }
 
+/// An error code an extension may choose is at most this long.
+pub const MAX_ERROR_CODE_BYTES: usize = 64;
+
+/// Whether `code` may be the code an extension chooses for an error:
+/// as X_eTaL's own error codes, lowercase letters, digits and hyphens,
+/// beginning with a letter, 1 to 64 bytes.
+#[must_use]
+pub fn valid_error_code(code: &str) -> bool {
+    let mut bytes = code.bytes();
+    bytes.next().is_some_and(|b| b.is_ascii_lowercase())
+        && bytes.all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+        && code.len() <= MAX_ERROR_CODE_BYTES
+}
+
 /// An error crossing the boundary: a code and a UTF-8 message.
+///
+/// `chosen_len` was reserved (zero) until extensions could choose an
+/// error code of their own: when it is not zero, the first `chosen_len`
+/// bytes of `message` are that code and the message follows it. An
+/// extension that chooses none writes zero, as every extension did.
 #[repr(C)]
 #[derive(Clone, Copy, Debug)]
 pub struct AbiErrorV1 {
     pub code: u32,
-    pub reserved: u32,
+    pub chosen_len: u32,
     pub message: AbiSlice,
 }
 
@@ -44,7 +63,7 @@ impl AbiErrorV1 {
     pub const fn none() -> Self {
         Self {
             code: ErrorCode::Ok as u32,
-            reserved: 0,
+            chosen_len: 0,
             message: AbiSlice::empty(),
         }
     }
@@ -107,7 +126,12 @@ pub enum ValueError {
     InvalidBool(u8),
     RankTooHigh(usize),
     TooManyElements,
-    LengthMismatch { expected: usize, got: usize },
+    LengthMismatch {
+        expected: usize,
+        got: usize,
+    },
+    /// The code an extension chose for an error is not a code.
+    InvalidErrorCode(String),
 }
 
 impl fmt::Display for ValueError {
@@ -125,6 +149,10 @@ impl fmt::Display for ValueError {
             Self::LengthMismatch { expected, got } => {
                 write!(f, "shape says {expected} elements, data has {got}")
             }
+            Self::InvalidErrorCode(c) => write!(
+                f,
+                "an error code is lowercase letters, digits and hyphens, got {c:?}"
+            ),
         }
     }
 }

@@ -1,7 +1,7 @@
 //! hello: the smallest X_eTaL native extension. Each function proves
 //! one thing about the boundary: a result with no argument, numbers in
 //! and out, any value round-tripped, text, a whole array, a typed
-//! error, a contained panic.
+//! error, an error under a code of its own, a contained panic.
 
 use xetal_ext_sdk::{ArrayData, OwnedError, Value, float_vector, text};
 
@@ -73,6 +73,11 @@ fn fail(_: &[Value]) -> Result<Value, OwnedError> {
     Err(OwnedError::failure("hello was asked to fail"))
 }
 
+/// Always fails, under an error code of its own choosing.
+fn refuse(_: &[Value]) -> Result<Value, OwnedError> {
+    Err(OwnedError::failure("hello was asked to refuse").coded("refused"))
+}
+
 /// Always panics; the SDK contains it.
 fn panic(_: &[Value]) -> Result<Value, OwnedError> {
     panic!("hello was asked to panic")
@@ -89,6 +94,7 @@ xetal_ext_sdk::xetal_extension! {
         sum: 1, "Num a => a -> Float", "The sum of every element.";
         kinds: 1, "a -> Int", "How many Bool, Int, Float and Char elements.";
         fail: 0, "Unit -> Int", "Always fails.";
+        refuse: 0, "Unit -> Int", "Always fails, under the error code refused.";
         panic: 0, "Unit -> Int", "Always panics (contained).";
     }
 }

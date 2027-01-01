@@ -29,6 +29,14 @@ Each call stands as a top-level statement (MC12) and expands to one
 `l:` definition. `Ffi.xtlm` is its own macro library, so the facade
 never uses a macro it defines (MC10).
 
+`ffi:c_oded<` takes the same signature line and writes the same
+definition inside a trap: a failure under an error code the native
+function chose (docs/abi-v1.md) is raised again as an X_eTaL error of
+that code, its message `E/F: MESSAGE`; any other error passes as it
+was. Use it for a function whose failures a program is meant to tell
+apart (`error[no-program]`), `ffi:b_ind<` otherwise: a trapped call
+costs two more statements.
+
 ## Kinds
 
 | Kind | As an argument (put) | As the result (get) | X_eTaL type |
@@ -86,7 +94,7 @@ above with `c_at`. Its private helpers (`v_alue`, `q_uery`, `p_ut`,
 
 Tested by reg-rs in the hello extension, against the goldens:
 
-- `hello-ffi-macro`: `xetal-x expand tests/ffi-hello.xtl` (hello's seven
+- `hello-ffi-macro`: `xetal-x expand tests/ffi-hello.xtl` (hello's eight
   exports as signature lines) gives exactly the definitions of
   `docs/ffi/Hello.xtl`, once hygiene's fresh names are read as the
   names they stand for (X_eTaL v0.1.0 renames what a macro binds,

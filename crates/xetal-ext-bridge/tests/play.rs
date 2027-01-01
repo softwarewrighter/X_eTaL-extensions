@@ -40,6 +40,33 @@ fn hello_tour_runs_as_on_the_command_line() {
         run.err
     );
 
+    // an error code the function chose: it leads the message on the
+    // channel, ?error and ?message give it, and a facade bound with
+    // ffi:c_oded< raises the error under it
+    let run = xetal_play::run("[]N_GET \"ext:hello/refuse\"\n", 1);
+    assert!(
+        run.err
+            .contains("error[io]: []N_GET: ext:hello/refuse: refused: hello was asked to refuse"),
+        "{}",
+        run.err
+    );
+    let asked = "'{ @ -> []N_GET \"ext:hello/refuse\" } []T_RAP '{ e -> []R_ECOVER []N_GET \"ext:hello/refuse?error\" }\n[]N_GET \"ext:hello/refuse?message\"\n";
+    let run = xetal_play::run(asked, 1);
+    assert_eq!(run.err, "");
+    assert_eq!(run.out, "refused\nhello was asked to refuse\n");
+    // one that chose none, and one not called yet, have none
+    let none = "'{ @ -> []N_GET \"ext:hello/fail\" } []T_RAP '{ e -> []R_ECOVER []N_GET \"ext:hello/fail?error\" }\nt_ally []N_GET \"ext:hello/answer?error\"\n";
+    let run = xetal_play::run(none, 1);
+    assert_eq!(run.err, "");
+    assert_eq!(run.out, "\n0\n");
+    let run = xetal_play::run("\"hx:\" u_se< \"Hello\"\nhx:r_efuse @\n", 1);
+    assert!(
+        run.err
+            .contains("error[refused]: hello/refuse: hello was asked to refuse"),
+        "{}",
+        run.err
+    );
+
     // other files still reach the wrapped store
     let run = xetal_play::run("n := \"x\" []N_PUT \"note.txt\"\n[]N_GET \"note.txt\"\n", 1);
     assert_eq!(run.out, "x\n");

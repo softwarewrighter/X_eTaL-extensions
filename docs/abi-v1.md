@@ -30,7 +30,7 @@ must be zero. Sizes are pinned by a test on 64-bit targets.
 | `FunctionDescriptorV1` | `name`, `arity: u32` (0, 1 or 2), `reserved: u32`, `signature` (the X_eTaL type, e.g. `Char -> Char`), `doc` (one line, may be empty), `invoke` (the trampoline, required) | 64 |
 | `AbiValue` | `tag: u32`, `reserved: u32`, `payload` (a union) | 24 |
 | `AbiArrayView` | `dtype: u32`, `rank: u32`, `shape: *const usize`, `data` (a slice of bytes) | 32 |
-| `AbiErrorV1` | `code: u32`, `reserved: u32`, `message` (UTF-8 slice) | 24 |
+| `AbiErrorV1` | `code: u32`, `chosen_len: u32`, `message` (UTF-8 slice) | 24 |
 
 `struct_size` and `abi_version` come first, so a host reads them before
 anything else and rejects a layout it does not know.
@@ -94,6 +94,29 @@ call on the same thread; the host copies them before calling again.
   2, a missing trampoline, a duplicate function name, an unknown tag or
   dtype, a Bool other than 0 or 1, a Char that is not a scalar value, a
   rank above 9, a shape whose product disagrees with the data.
+
+## An error code an extension chooses
+
+A function may give its error a code of its own, which a program traps
+it by: `OwnedError::failure("no such program").coded("no-program")`.
+The code is lowercase letters, digits and hyphens (what X_eTaL's
+`[]S_IGNAL` takes), 1 to 64 bytes, beginning with a letter.
+
+On the wire it is the first `chosen_len` bytes of `message`, the
+message proper after it; `code` stays one of the four classes above.
+`chosen_len` was the record's reserved field, always 0: an extension
+built before this sends 0 and is read as before, and a host built
+before this refuses a chosen code (a reserved field that is not zero)
+rather than misread it, so the two ends need no new ABI version. A
+chosen code that is not well formed, or longer than the message, is
+refused (`ValueError::InvalidErrorCode`).
+
+The loader gives it as `CallError::Coded { code, invalid_argument,
+message }` (`CallError::chosen_code()`); a panic never carries one.
+Through the bridge the error's text is `CODE: MESSAGE`, `?error` and
+`?message` give the two apart, and a facade bound with `ffi:c_oded<`
+raises it as an X_eTaL error of that code (docs/bridge.md,
+docs/ffi-macro.md).
 
 ## Evaluator values: `crates/xetal-ext-values`
 

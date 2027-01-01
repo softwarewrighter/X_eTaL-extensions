@@ -30,3 +30,12 @@ l:f_ail := { @ ->
 l:p_anic := { @ ->
   f_loor f_irst n_umbers []N_GET "ext:hello/panic"
 }
+l:r_efuse := { @ ->
+  '{ @ ->
+  f_loor f_irst n_umbers []N_GET "ext:hello/refuse"
+  } []T_RAP '{ e ->
+    c := []N_GET "ext:hello/refuse?error"
+    (t_ally c) = 0 ? []H_ALT e
+    c []S_IGNAL "hello/refuse: " c_at []N_GET "ext:hello/refuse?message"
+  }
+}

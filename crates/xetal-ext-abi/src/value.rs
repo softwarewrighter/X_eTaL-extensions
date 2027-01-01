@@ -110,11 +110,14 @@ pub(crate) fn element_count(shape: &[usize]) -> Result<usize, ValueError> {
     Ok(n)
 }
 
-/// An error a function returns: a code and a message.
+/// An error a function returns: the kind of failure (its status
+/// code), a message, and, when the extension chose one, a code of its
+/// own that a host gives the program as the error's code.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct OwnedError {
     code: ErrorCode,
     message: String,
+    chosen: Option<String>,
 }
 
 impl OwnedError {
@@ -123,7 +126,27 @@ impl OwnedError {
         Self {
             code,
             message: message.into(),
+            chosen: None,
         }
+    }
+
+    /// The same error under a code the extension chooses (`no-program`,
+    /// `bad-timeout`): lowercase letters, digits and hyphens, beginning
+    /// with a letter ([`valid_error_code`]). A program traps it by that
+    /// code. One that is not a code is refused by the host when the
+    /// error crosses.
+    ///
+    /// [`valid_error_code`]: crate::valid_error_code
+    #[must_use]
+    pub fn coded(mut self, code: impl Into<String>) -> Self {
+        self.chosen = Some(code.into());
+        self
+    }
+
+    /// The code the extension chose, if it chose one.
+    #[must_use]
+    pub fn chosen_code(&self) -> Option<&str> {
+        self.chosen.as_deref()
     }
 
     /// The arguments were the wrong kind or shape.

@@ -9,6 +9,8 @@
 //! []N_GET "ext:hello/sum"                                 # the call: its reply as text
 //! []N_GET "ext:hello/sum?shape"                           # the reply's shape ("" for a scalar)
 //! []N_GET "ext:hello/sum?kind"                            # int, float, bool, text or chars
+//! []N_GET "ext:hello/sum?error"                           # the code a failed call chose, or ""
+//! []N_GET "ext:hello/sum?message"                         # that failure's message, or ""
 //! ```
 
 use xetal_ext_loader::{Array, ArrayData, Value};
@@ -29,6 +31,11 @@ pub enum Request<'p> {
     Shape { ext: &'p str, function: &'p str },
     /// `EXT/FN?kind` (get: the last reply's kind).
     KindOf { ext: &'p str, function: &'p str },
+    /// `EXT/FN?error` (get: the error code the function chose when its
+    /// last call failed; empty when it chose none or did not fail).
+    ErrorCode { ext: &'p str, function: &'p str },
+    /// `EXT/FN?message` (get: that failure's message; empty likewise).
+    ErrorMessage { ext: &'p str, function: &'p str },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -83,9 +90,13 @@ pub fn parse(path: &str) -> Result<Request<'_>, String> {
     match (word, shape) {
         ("shape", None) => Ok(Request::Shape { ext, function }),
         ("kind", None) => Ok(Request::KindOf { ext, function }),
+        ("error", None) => Ok(Request::ErrorCode { ext, function }),
+        ("message", None) => Ok(Request::ErrorMessage { ext, function }),
         (w, shape) => {
             let kind = Kind::parse(w).ok_or_else(|| {
-                format!("unknown ?{w}: expected text, chars, int, float, bool, shape or kind")
+                format!(
+                    "unknown ?{w}: expected text, chars, int, float, bool, shape, kind, error or message"
+                )
             })?;
             let shape = match shape {
                 None => Vec::new(),
@@ -264,6 +275,21 @@ mod tests {
                 function: "sum"
             })
         );
+        assert_eq!(
+            parse("hello/refuse?error"),
+            Ok(Request::ErrorCode {
+                ext: "hello",
+                function: "refuse"
+            })
+        );
+        assert_eq!(
+            parse("hello/refuse?message"),
+            Ok(Request::ErrorMessage {
+                ext: "hello",
+                function: "refuse"
+            })
+        );
+        assert!(parse("hello/refuse?error=1").is_err());
         assert!(parse("hello").is_err());
         assert!(parse("hello/a/b").is_err());
         assert!(parse("/x").is_err());

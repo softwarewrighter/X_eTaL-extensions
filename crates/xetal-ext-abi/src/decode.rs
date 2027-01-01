@@ -3,7 +3,7 @@
 
 use std::slice;
 
-use crate::error::{AbiErrorV1, ErrorCode, ValueError};
+use crate::error::{AbiErrorV1, ErrorCode, MAX_ERROR_CODE_BYTES, ValueError, valid_error_code};
 use crate::model::{
     AbiArrayView, AbiSlice, AbiValue, DType, MAX_ELEMENTS, MAX_RANK, MAX_TEXT_BYTES, ValueTag,
 };
@@ -110,22 +110,35 @@ unsafe fn copy_array(view: &AbiArrayView) -> Result<Array, ValueError> {
 ///
 /// # Errors
 ///
-/// When the code is unknown or Ok, or the message is not UTF-8 or too long.
+/// When the code is unknown or Ok, the message is not UTF-8 or too
+/// long, or the code the extension chose is not a code.
 ///
 /// # Safety
 ///
 /// The message pointer, if non-null, must be readable for its length.
 pub unsafe fn copy_foreign_error(raw: &AbiErrorV1) -> Result<OwnedError, ValueError> {
-    if raw.reserved != 0 {
-        return Err(ValueError::ReservedField);
-    }
     let code = match ErrorCode::from_u32(raw.code) {
         Some(ErrorCode::Ok) | None => return Err(ValueError::UnknownTag(raw.code)),
         Some(code) => code,
     };
-    let bytes = unsafe { bytes_of(raw.message, MAX_TEXT_BYTES) }?;
-    let message = String::from_utf8(bytes.to_vec()).map_err(|_| ValueError::InvalidUtf8)?;
-    Ok(OwnedError::new(code, message))
+    let chosen_len = raw.chosen_len as usize;
+    let bytes = unsafe { bytes_of(raw.message, MAX_TEXT_BYTES + MAX_ERROR_CODE_BYTES) }?;
+    let text = |b: &[u8]| String::from_utf8(b.to_vec()).map_err(|_| ValueError::InvalidUtf8);
+    if chosen_len == 0 {
+        return Ok(OwnedError::new(code, text(bytes)?));
+    }
+    let (chosen, message) =
+        bytes
+            .split_at_checked(chosen_len)
+            .ok_or(ValueError::LengthMismatch {
+                expected: chosen_len,
+                got: bytes.len(),
+            })?;
+    let chosen = String::from_utf8_lossy(chosen).into_owned();
+    if !valid_error_code(&chosen) {
+        return Err(ValueError::InvalidErrorCode(chosen));
+    }
+    Ok(OwnedError::new(code, text(message)?).coded(chosen))
 }
 
 /// The bytes of a slice, at most `max` long.

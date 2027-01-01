@@ -67,3 +67,28 @@ m:b_ind< := { sig target ->
   args := (n - 4) - (3 h:w_ord w) m_atch "unit"
   "l:" c_at (1 h:w_ord w) c_at " := { " c_at (w h:p_arams args) c_at " ->\n" c_at (w h:p_uts target) c_at ((n h:w_ord w) h:g_et target) c_at "}"
 }
+
+## private: the definition of sig's export for target, its body b
+## (the put lines and the get) wrapped by wrap
+h:d_efine := { sig b ->
+  w := h:w_ords sig
+  args := ((t_ally w) - 4) - (3 h:w_ord w) m_atch "unit"
+  "l:" c_at (1 h:w_ord w) c_at " := { " c_at (w h:p_arams args) c_at " ->\n" c_at b c_at "}"
+}
+
+## private: the handler of a failed call of t: the error is raised
+## again under the code the native function chose, its message led by
+## the function's name; one with no chosen code goes on as it is
+h:h_andler := { t ->
+  ask := "[]N_GET \"ext:" c_at t
+  "  } []T_RAP '{ e ->\n    c := " c_at ask c_at "?error\"\n    (t_ally c) = 0 ? []H_ALT e\n    c []S_IGNAL \"" c_at t c_at ": \" c_at " c_at ask c_at "?message\"\n  }\n"
+}
+
+# "NAME : KIND [KIND] -> KIND" ffi:c_oded< "EXTENSION/FUNCTION": as
+# ffi:b_ind<, for a native function that chooses error codes
+# (OwnedError::coded): a failure it gave a code is an X_eTaL error of
+# that code, error[no-program], which a program traps by name
+m:c_oded< := { sig target ->
+  w := h:w_ords sig
+  sig h:d_efine "  '{ @ ->\n" c_at (w h:p_uts target) c_at (((t_ally w) h:w_ord w) h:g_et target) c_at h:h_andler target
+}

@@ -91,6 +91,13 @@ pub enum CallError {
     Failed(String),
     /// The function panicked; the extension contained it.
     Panicked(String),
+    /// The function failed under an error code it chose (`no-program`):
+    /// the code, whether it refused its arguments, and the message.
+    Coded {
+        code: String,
+        invalid_argument: bool,
+        message: String,
+    },
     /// The extension returned something that breaks the ABI.
     BadResult(ValueError),
 }
@@ -110,7 +117,20 @@ impl fmt::Display for CallError {
                 got,
             } => write!(f, "{function} takes {expected} arguments, given {got}"),
             Self::InvalidArgument(m) | Self::Failed(m) | Self::Panicked(m) => write!(f, "{m}"),
+            Self::Coded { message, .. } => write!(f, "{message}"),
             Self::BadResult(e) => write!(f, "the extension returned a bad value: {e}"),
+        }
+    }
+}
+
+impl CallError {
+    /// The error code the extension chose for this failure, if it
+    /// chose one.
+    #[must_use]
+    pub fn chosen_code(&self) -> Option<&str> {
+        match self {
+            Self::Coded { code, .. } => Some(code),
+            _ => None,
         }
     }
 }

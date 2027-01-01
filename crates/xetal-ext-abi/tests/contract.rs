@@ -333,6 +333,66 @@ fn errors_round_trip() {
 }
 
 #[test]
+fn a_chosen_error_code_round_trips() {
+    let e = OwnedError::failure("cannot run `nope`").coded("no-program");
+    assert_eq!(e.chosen_code(), Some("no-program"));
+    assert_eq!(e.message(), "cannot run `nope`");
+    let encoded = EncodedError::new(&e);
+    assert_eq!(encoded.as_raw().chosen_len, 10);
+    assert_eq!(unsafe { copy_foreign_error(encoded.as_raw()) }, Ok(e));
+    // any kind of failure may carry one, and the message may be empty
+    let e = OwnedError::invalid_argument("").coded("bad-timeout");
+    let encoded = EncodedError::new(&e);
+    assert_eq!(unsafe { copy_foreign_error(encoded.as_raw()) }, Ok(e));
+    // none chosen: the field is zero, as it was when it was reserved
+    let plain = EncodedError::new(&OwnedError::failure("x"));
+    assert_eq!(plain.as_raw().chosen_len, 0);
+    assert_eq!(OwnedError::failure("x").chosen_code(), None);
+}
+
+#[test]
+fn a_chosen_error_code_is_checked() {
+    for good in ["a", "no-program", "e2", "x-1-y"] {
+        assert!(xetal_ext_abi::valid_error_code(good), "{good}");
+    }
+    let long = "a".repeat(65);
+    for bad in [
+        "",
+        "No",
+        "no program",
+        "2x",
+        "-x",
+        "caf\u{e9}",
+        "a:b",
+        &long,
+    ] {
+        assert!(!xetal_ext_abi::valid_error_code(bad), "{bad}");
+        if bad.is_empty() {
+            continue; // an empty code is no code
+        }
+        let encoded = EncodedError::new(&OwnedError::failure("m").coded(bad));
+        assert_eq!(
+            unsafe { copy_foreign_error(encoded.as_raw()) },
+            Err(ValueError::InvalidErrorCode(bad.to_owned()))
+        );
+    }
+    // a code longer than the message's bytes
+    let message = b"abc";
+    let raw = AbiErrorV1 {
+        code: ErrorCode::ExtensionFailure as u32,
+        chosen_len: 4,
+        message: AbiSlice::from_bytes(message),
+    };
+    assert_eq!(
+        unsafe { copy_foreign_error(&raw) },
+        Err(ValueError::LengthMismatch {
+            expected: 4,
+            got: 3
+        })
+    );
+}
+
+#[test]
 fn panics_are_contained() {
     let r: Result<i32, HostCallError<String>> = catch_extension_call(|| panic!("boom"));
     assert_eq!(r, Err(HostCallError::Panicked));
