@@ -4,17 +4,20 @@
   <img src="../videos/photo-lab.webp" alt="The photo lab: filters, the SVD at three ranks, sepia" width="640">
 </p>
 
-Pictures as X_eTaL arrays: a PNG or JPEG read into a Float array of
-values from 0 to 1 -- height by width for gray, height by width by 3
-for color -- and an array written back as a picture, through the
-`image` crate. Once a photo is an array, X_eTaL does the rest:
+Pictures as X_eTaL arrays: a PNG, JPEG or OpenEXR read into a Float
+array -- height by width for gray, height by width by 3 for color,
+height by width by 4 for color with alpha -- and an array written back
+as a picture, through the `image` crate. PNG and JPEG hold values from
+0 to 1, at 8 bits a channel or (PNG) 16; OpenEXR holds 32-bit floats as
+they are, for scene-linear pictures. Once a photo is an array, X_eTaL does the rest:
 filters, edges, statistics, compression.
 
 - Package: `extensions/image/` (`extension.toml`; library
   `xetal_ext_image`: `libxetal_ext_image.dylib` on macOS, `.so` on
   Linux)
 - Facade: `lib/Image.xtl`, recommended alias `im:`
-- Native crates: `image` 0.25 (PNG and JPEG only); `tempfile` for tests
+- Native crates: `image` 0.25 (PNG, JPEG and OpenEXR only); `tempfile`
+  for tests
 
 ## From X_eTaL
 
@@ -29,16 +32,29 @@ e := 0.0 m_ax p - 1 o_-_2 p                  # a vertical-edge filter, in X_eTaL
 | Export | Type | What |
 | ------ | ---- | ---- |
 | `im:r_ead path` | `Char -> Float` | the picture as it is: h by w (gray) or h by w by 3 (color); alpha dropped |
+| `im:r_eadAlpha path` | `Char -> Float` | the picture with its alpha: h by w by 4 (red, green, blue, alpha, not premultiplied); alpha 1 where the file has none |
+| `im:d_epth path` | `Char -> Int` | bits a channel (8, 16, or 32 for floats) and the file's channels (1 gray, 2 gray and alpha, 3 color, 4 color and alpha) |
 | `im:g_ray path` | `Char -> Float` | the picture in gray (its luminance), h by w |
 | `im:s_ize path` | `Char -> Int` | height and width, without reading the pixels |
-| `path im:w_rite! a` | `Num a => Char -> a -> Int` | the array as a PNG (or a JPEG, by the name's extension), values clamped to 0..1 (NaN is 0); how many pixels |
-| `(h c_at w) im:r_esize a` | `(Num a, Num b) => a -> b -> Float` | the picture resampled to h by w (Lanczos); gray stays gray |
+| `path im:w_rite! a` | `Num a => Char -> a -> Int` | the array (h by w, h by w by 3 or h by w by 4) as a PNG or a JPEG, by the name's extension, at 8 bits a channel, values clamped to 0..1 (NaN is 0); as an OpenEXR (`.exr`), 32-bit floats as they are; how many pixels |
+| `path im:w_rite16! a` | `Num a => Char -> a -> Int` | the array as a PNG at 16 bits a channel, values clamped to 0..1; how many pixels |
+| `(h c_at w) im:r_esize a` | `(Num a, Num b) => a -> b -> Float` | the picture resampled to h by w (Lanczos), at 8 bits a channel; gray stays gray, alpha stays |
 
-Native functions: `read`, `gray`, `size`, `write`, `resize` (`just
-list`).
+Native functions: `read`, `read_alpha`, `gray`, `size`, `depth`,
+`write`, `write16`, `resize` (`just list`).
 
-Each 8-bit level k reads as k / 255, so a picture written and read
-back is the same array. Files are named by paths under the working
+Each level reads at the file's own depth: an 8-bit level k as k / 255,
+a 16-bit one as k / 65535, a float as it is. So a picture written and
+read back is the same array: exactly at 8 bits for values that are
+steps of 1/255, at 16 bits for steps of 1/65535, and as OpenEXR for
+every value a 32-bit float holds (others are rounded to one; nothing
+is clamped, so values above 1 and below 0 stay).
+
+Alpha is not premultiplied: the color is the color, the alpha how much
+of it covers the pixel. A JPEG has no alpha, so writing h by w by 4 as
+one is refused. OpenEXR here is color: a gray array is written with
+its value in each channel and reads back h by w by 3; `im:g_ray` is
+for PNG and JPEG. Files are named by paths under the working
 directory (or `XETAL_IMAGE_ROOT`): relative, with no `..`. Pictures are
 limited to 64 megapixels. Arrays cross the `ext:` bridge as text
 (about 0.35 microseconds a number), so a 400 by 300 color photo takes
@@ -54,8 +70,10 @@ just list       # the functions as xetal-x sees them
 
 The tests make their pictures (nothing is downloaded): gray and color
 written and read back exactly, values clamped, JPEG by the name,
-resizing, the errors. The reg-rs tests pin the facade's types, a round
-trip from X_eTaL, and the error for a path outside.
+resizing, alpha kept, 16 bits a channel, floats through OpenEXR, the
+errors. The reg-rs tests pin the facade's types, round trips from
+X_eTaL (8 bits; alpha, 16 bits and floats), and the errors for a path
+outside and for a JPEG with alpha.
 
 ## Demos
 

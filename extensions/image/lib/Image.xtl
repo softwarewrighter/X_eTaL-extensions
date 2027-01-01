@@ -1,6 +1,8 @@
-## Image.xtl -- the facade of the image extension: PNG and JPEG files as
-## Float arrays from 0 to 1, and back. Gray is h by w, color h by w by 3
-## (red, green, blue); alpha is dropped.
+## Image.xtl -- the facade of the image extension: PNG, JPEG and OpenEXR
+## files as Float arrays, and back. Gray is h by w, color h by w by 3
+## (red, green, blue), color with alpha h by w by 4 (not premultiplied).
+## PNG and JPEG hold values from 0 to 1, at 8 bits a channel or (PNG)
+## 16; OpenEXR holds floats as they are, for scene-linear pictures.
 ## Import: "im:" u_se< "Image"
 ## Files are named by paths under the working directory (or
 ## XETAL_IMAGE_ROOT), relative, with no ..
@@ -9,16 +11,29 @@
 
 "ffi:" u_se< "Ffi"
 
-## im:r_ead "photo.png": the picture as it is (gray or color).
+## im:r_ead "photo.png": the picture as it is (gray or color), its
+## alpha dropped; each level at the file's own depth.
 "r_ead : text -> floats"         ffi:b_ind< "image/read"
+## im:r_eadAlpha "sprite.png": the picture with its alpha, h by w by 4
+## (alpha 1 where the file has none).
+"r_eadAlpha : text -> floats"    ffi:b_ind< "image/read_alpha"
 ## im:g_ray "photo.jpg": the picture in gray (its luminance), h by w.
 "g_ray : text -> floats"         ffi:b_ind< "image/gray"
 ## im:s_ize "photo.jpg": height and width, without reading the pixels.
 "s_ize : text -> ints"           ffi:b_ind< "image/size"
-## "out.png" im:w_rite! a: the array as a PNG (or a JPEG, by the name),
-## values clamped to 0..1; how many pixels.
+## im:d_epth "photo.png": bits a channel (8, 16, or 32 for floats) and
+## how many channels the file has (1 gray, 2 gray and alpha, 3 color,
+## 4 color and alpha).
+"d_epth : text -> ints"          ffi:b_ind< "image/depth"
+## "out.png" im:w_rite! a: the array as a PNG (or a JPEG, by the name)
+## at 8 bits a channel, values clamped to 0..1; as an OpenEXR (.exr),
+## 32-bit floats as they are. How many pixels.
 "w_rite! : text float -> int"    ffi:b_ind< "image/write"
-## (h c_at w) im:r_esize a: resampled to h by w (Lanczos), gray or color.
+## "out.png" im:w_rite16! a: the array as a PNG at 16 bits a channel,
+## values clamped to 0..1; how many pixels.
+"w_rite16! : text float -> int"  ffi:b_ind< "image/write16"
+## (h c_at w) im:r_esize a: resampled to h by w (Lanczos): gray, color or
+## color with alpha, as it came (at 8 bits a channel).
 "r_esize : float float -> floats" ffi:b_ind< "image/resize"
 
 ## The native package behind these functions.

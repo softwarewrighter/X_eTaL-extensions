@@ -1,14 +1,21 @@
-//! image: PNG and JPEG files as X_eTaL arrays and back, through the
-//! `image` crate. A picture is a Float array of values from 0 to 1:
-//! height by width for gray, height by width by 3 for color (red,
-//! green, blue); alpha is dropped. Files are named by paths under the
-//! working directory (or `XETAL_IMAGE_ROOT`), as sqlite's databases are.
+//! image: PNG, JPEG and OpenEXR files as X_eTaL arrays and back,
+//! through the `image` crate. A picture is a Float array: height by
+//! width for gray, height by width by 3 for color (red, green, blue),
+//! height by width by 4 with alpha (not premultiplied). PNG and JPEG
+//! hold values from 0 to 1, at 8 bits a channel or (PNG) 16; OpenEXR
+//! holds floats as they are, for scene-linear pictures. Files are named
+//! by paths under the working directory (or `XETAL_IMAGE_ROOT`), as
+//! sqlite's databases are.
+
+mod pixels;
 
 use std::path::{Component, Path, PathBuf};
 
+use image::DynamicImage;
 use image::imageops::FilterType;
-use image::{DynamicImage, GrayImage, ImageBuffer, Luma, Rgb, RgbImage};
 use xetal_ext_sdk::{Array, ArrayData, OwnedError, Value, float_vector, text};
+
+pub use pixels::{Channels, Depth, from_array, layout, to_array};
 
 /// The largest picture read or made: 64 megapixels.
 pub const MAX_PIXELS: usize = 1 << 26;
@@ -55,80 +62,34 @@ fn open(name: &str) -> Result<DynamicImage, OwnedError> {
     Ok(img)
 }
 
-fn floats(shape: Vec<usize>, data: Vec<f64>) -> Result<Value, OwnedError> {
-    Array::new(shape, ArrayData::Float(data))
-        .map(Value::Array)
-        .map_err(|e| failure(e.to_string()))
+/// Whether a file's name ends in one of these extensions.
+fn named(name: &str, extensions: &[&str]) -> bool {
+    Path::new(name)
+        .extension()
+        .is_some_and(|e| extensions.iter().any(|x| e.eq_ignore_ascii_case(x)))
 }
 
-/// The pixels as an array: gray images h by w, others h by w by 3,
-/// each 8-bit level k as k / 255 (so a picture written and read back
-/// is the same array).
-fn to_array(img: &DynamicImage) -> Result<Value, OwnedError> {
-    let (w, h) = (img.width() as usize, img.height() as usize);
-    let level = |b: u8| f64::from(b) / 255.0;
-    if img.color().has_color() {
-        floats(
-            vec![h, w, 3],
-            img.to_rgb8().into_raw().into_iter().map(level).collect(),
-        )
-    } else {
-        floats(
-            vec![h, w],
-            img.to_luma8().into_raw().into_iter().map(level).collect(),
-        )
-    }
-}
-
-/// An array as a picture: h by w (gray) or h by w by 3 (color), values
-/// clamped to 0..1.
-pub fn from_array(shape: &[usize], data: &[f64]) -> Result<DynamicImage, OwnedError> {
-    let level = |v: f64| {
-        let v = if v.is_nan() { 0.0 } else { v.clamp(0.0, 1.0) };
-        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-        let b = (v * 255.0).round() as u8;
-        b
-    };
-    let dims = |h: usize, w: usize| -> Result<(u32, u32), OwnedError> {
-        if h == 0 || w == 0 || h * w > MAX_PIXELS {
-            return Err(invalid(format!("a {h} by {w} picture cannot be made")));
-        }
-        Ok((
-            u32::try_from(w).map_err(|_| invalid("too wide"))?,
-            u32::try_from(h).map_err(|_| invalid("too tall"))?,
-        ))
-    };
-    match shape {
-        [h, w] => {
-            let (w32, h32) = dims(*h, *w)?;
-            let px: Vec<u8> = data.iter().map(|&v| level(v)).collect();
-            let img: GrayImage = ImageBuffer::<Luma<u8>, _>::from_raw(w32, h32, px)
-                .ok_or_else(|| invalid("bad size"))?;
-            Ok(DynamicImage::ImageLuma8(img))
-        }
-        [h, w, 3] => {
-            let (w32, h32) = dims(*h, *w)?;
-            let px: Vec<u8> = data.iter().map(|&v| level(v)).collect();
-            let img: RgbImage = ImageBuffer::<Rgb<u8>, _>::from_raw(w32, h32, px)
-                .ok_or_else(|| invalid("bad size"))?;
-            Ok(DynamicImage::ImageRgb8(img))
-        }
-        s => Err(invalid(format!(
-            "a picture is h by w (gray) or h by w by 3 (color), not shape {s:?}"
-        ))),
-    }
-}
-
-/// read path: the picture as an array (gray h by w, color h by w by 3).
+/// read path: the picture as an array (gray h by w, color h by w by
+/// 3), alpha dropped, each level at the file's own depth.
 fn read(args: &[Value]) -> Result<Value, OwnedError> {
-    to_array(&open(&text(&args[0])?)?)
+    let img = open(&text(&args[0])?)?;
+    to_array(&img, Channels::plain(&img))
+}
+
+/// read_alpha path: the picture with its alpha, h by w by 4 (alpha 1
+/// where the file has none).
+fn read_alpha(args: &[Value]) -> Result<Value, OwnedError> {
+    to_array(&open(&text(&args[0])?)?, Channels::Alpha)
 }
 
 /// gray path: the picture in gray, h by w (its luminance).
 fn gray(args: &[Value]) -> Result<Value, OwnedError> {
-    to_array(&DynamicImage::ImageLuma8(
-        open(&text(&args[0])?)?.to_luma8(),
-    ))
+    let img = open(&text(&args[0])?)?;
+    let gray = match Depth::of(&img) {
+        Depth::Eight => DynamicImage::ImageLuma8(img.to_luma8()),
+        _ => DynamicImage::ImageLuma16(img.to_luma16()),
+    };
+    to_array(&gray, Channels::Gray)
 }
 
 /// size path: height and width, without reading the pixels.
@@ -141,13 +102,29 @@ fn size(args: &[Value]) -> Result<Value, OwnedError> {
         .map_err(|e| failure(e.to_string()))
 }
 
-/// path write array: the array as a PNG (or JPEG, by the name's
-/// extension); how many pixels.
-fn write(args: &[Value]) -> Result<Value, OwnedError> {
-    let name = text(&args[0])?;
-    let (shape, data) = float_vector(&args[1])?;
-    let img = from_array(&shape, &data)?;
-    let path = confine(&name)?;
+/// depth path: bits a channel (8, 16, or 32 for floats), then the
+/// channels (1 gray, 2 gray and alpha, 3 color, 4 color and alpha).
+fn depth(args: &[Value]) -> Result<Value, OwnedError> {
+    let img = open(&text(&args[0])?)?;
+    let channels = i64::from(img.color().channel_count());
+    Array::new(
+        vec![2],
+        ArrayData::Int(vec![Depth::of(&img).bits(), channels]),
+    )
+    .map(Value::Array)
+    .map_err(|e| failure(e.to_string()))
+}
+
+/// Writes an array as a picture at a depth; how many pixels.
+fn save(name: &str, array: &Value, depth: Depth) -> Result<Value, OwnedError> {
+    let (shape, data) = float_vector(array)?;
+    if shape.len() == 3 && shape[2] == 4 && named(name, &["jpg", "jpeg"]) {
+        return Err(invalid(format!(
+            "{name:?}: a JPEG has no alpha; write h by w by 3, or a PNG"
+        )));
+    }
+    let img = from_array(&shape, &data, depth)?;
+    let path = confine(name)?;
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| failure(format!("{name}: {e}")))?;
     }
@@ -156,8 +133,33 @@ fn write(args: &[Value]) -> Result<Value, OwnedError> {
     Ok(Value::Int(i64::from(img.width()) * i64::from(img.height())))
 }
 
+/// path write array: the array as a PNG or JPEG at 8 bits a channel,
+/// or as an OpenEXR of floats, by the name's extension; how many
+/// pixels.
+fn write(args: &[Value]) -> Result<Value, OwnedError> {
+    let name = text(&args[0])?;
+    let depth = if named(&name, &["exr"]) {
+        Depth::Float
+    } else {
+        Depth::Eight
+    };
+    save(&name, &args[1], depth)
+}
+
+/// path write16 array: the array as a PNG at 16 bits a channel; how
+/// many pixels.
+fn write16(args: &[Value]) -> Result<Value, OwnedError> {
+    let name = text(&args[0])?;
+    if !named(&name, &["png"]) {
+        return Err(invalid(format!(
+            "{name:?}: 16 bits a channel is written as a PNG (.png)"
+        )));
+    }
+    save(&name, &args[1], Depth::Sixteen)
+}
+
 /// height_width resize array: the picture resampled (Lanczos) to that
-/// size; gray stays gray, color color.
+/// size; gray stays gray, color color, alpha alpha.
 fn resize(args: &[Value]) -> Result<Value, OwnedError> {
     let (_, hw) = float_vector(&args[0])?;
     let [h, w] = hw[..] else {
@@ -167,24 +169,24 @@ fn resize(args: &[Value]) -> Result<Value, OwnedError> {
         return Err(invalid(format!("{h} by {w} is not a size")));
     }
     let (shape, data) = float_vector(&args[1])?;
-    let img = from_array(&shape, &data)?;
+    let (channels, _, _) = layout(&shape)?;
+    let img = from_array(&shape, &data, Depth::Eight)?;
     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
     let out = img.resize_exact(w as u32, h as u32, FilterType::Lanczos3);
-    if shape.len() == 2 {
-        to_array(&DynamicImage::ImageLuma8(out.to_luma8()))
-    } else {
-        to_array(&DynamicImage::ImageRgb8(out.to_rgb8()))
-    }
+    to_array(&out, channels)
 }
 
 xetal_ext_sdk::xetal_extension! {
     name: "image",
     version: env!("CARGO_PKG_VERSION"),
     functions: {
-        read: 1, "Char -> Float", "A PNG or JPEG as an array from 0 to 1: h by w (gray) or h by w by 3 (color).";
+        read: 1, "Char -> Float", "A PNG, JPEG or OpenEXR as an array: h by w (gray) or h by w by 3 (color), alpha dropped.";
+        read_alpha: 1, "Char -> Float", "A picture with its alpha: h by w by 4 (alpha 1 where the file has none).";
         gray: 1, "Char -> Float", "A PNG or JPEG in gray: its luminance, h by w.";
         size: 1, "Char -> Int", "Height and width, without reading the pixels.";
-        write: 2, "Num a => Char -> a -> Int", "path write array: a PNG (or JPEG by the name); its pixels.";
+        depth: 1, "Char -> Int", "Bits a channel (8, 16, 32 for floats) and the channels (1 to 4).";
+        write: 2, "Num a => Char -> a -> Int", "path write array: a PNG or JPEG at 8 bits, or an OpenEXR of floats, by the name; its pixels.";
+        write16: 2, "Num a => Char -> a -> Int", "path write16 array: a PNG at 16 bits a channel; its pixels.";
         resize: 2, "(Num a, Num b) => a -> b -> Float", "height_width resize array: resampled (Lanczos).";
     }
 }

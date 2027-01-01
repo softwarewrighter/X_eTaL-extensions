@@ -128,3 +128,161 @@ fn errors_name_the_problem() {
     assert!(msg("resize", &[floats(vec![1], vec![2.0]), ramp()]).contains("height and width"));
     assert!(msg("resize", &[floats(vec![2], vec![0.0, 2.0]), ramp()]).contains("not a size"));
 }
+
+/// A 2 by 2 picture with alpha, in steps of 1/255: a half-clear red, a
+/// clear green, a solid blue, a quarter-clear white.
+fn clear() -> Value {
+    let k = |n: u8| f64::from(n) / 255.0;
+    floats(
+        vec![2, 2, 4],
+        vec![
+            1.0,
+            0.0,
+            0.0,
+            k(128),
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            k(64),
+        ],
+    )
+}
+
+#[test]
+fn alpha_is_kept() {
+    let r = im();
+    let call = |f: &str, a: &[Value]| r.call("image", f, a);
+    assert_eq!(
+        call("write", &[t("out/a.png"), clear()]).unwrap(),
+        Value::Int(4)
+    );
+    // with its alpha: the same array
+    assert_eq!(
+        unpack(&call("read_alpha", &[t("out/a.png")]).unwrap()),
+        unpack(&clear())
+    );
+    // read drops the alpha, as it always did; depth tells it is there
+    let (shape, px) = unpack(&call("read", &[t("out/a.png")]).unwrap());
+    assert_eq!(shape, [2, 2, 3]);
+    assert_eq!(px[..6], [1.0, 0.0, 0.0, 0.0, 1.0, 0.0]);
+    assert_eq!(
+        unpack(&call("depth", &[t("out/a.png")]).unwrap()).1,
+        [8.0, 4.0]
+    );
+    // a picture with no alpha reads with alpha 1
+    call("write", &[t("out/a-none.png"), color()]).unwrap();
+    let (shape, px) = unpack(&call("read_alpha", &[t("out/a-none.png")]).unwrap());
+    assert_eq!(shape, [2, 2, 4]);
+    assert!(px.chunks(4).all(|p| p[3] == 1.0), "{px:?}");
+    // resized, alpha stays
+    let (shape, _) = unpack(&call("resize", &[floats(vec![2], vec![4.0, 6.0]), clear()]).unwrap());
+    assert_eq!(shape, [4, 6, 4]);
+}
+
+#[test]
+fn sixteen_bits_a_channel() {
+    let r = im();
+    let call = |f: &str, a: &[Value]| r.call("image", f, a);
+    // levels 8 bits cannot hold: k / 65535
+    let k = |n: u16| f64::from(n) / 65535.0;
+    let fine = floats(
+        vec![1, 2, 4],
+        vec![k(1), k(257), k(32768), k(65534), k(40000), k(3), 0.0, 1.0],
+    );
+    assert_eq!(
+        call("write16", &[t("out/f.png"), fine.clone()]).unwrap(),
+        Value::Int(2)
+    );
+    assert_eq!(
+        unpack(&call("read_alpha", &[t("out/f.png")]).unwrap()),
+        unpack(&fine)
+    );
+    assert_eq!(
+        unpack(&call("depth", &[t("out/f.png")]).unwrap()).1,
+        [16.0, 4.0]
+    );
+    // gray and color at 16 bits, read back exactly
+    let gray = floats(vec![1, 3], vec![k(1), k(2), k(65535)]);
+    call("write16", &[t("out/g16.png"), gray.clone()]).unwrap();
+    assert_eq!(
+        unpack(&call("read", &[t("out/g16.png")]).unwrap()),
+        unpack(&gray)
+    );
+    assert_eq!(
+        unpack(&call("depth", &[t("out/g16.png")]).unwrap()).1,
+        [16.0, 1.0]
+    );
+    // the same values at 8 bits are rounded: 1 / 65535 is black
+    call("write", &[t("out/g8.png"), gray]).unwrap();
+    assert_eq!(
+        unpack(&call("read", &[t("out/g8.png")]).unwrap()).1,
+        [0.0, 0.0, 1.0]
+    );
+    // only a PNG holds 16 bits here
+    let e = call("write16", &[t("out/f.jpg"), fine]).unwrap_err();
+    assert!(e.to_string().contains("16 bits a channel"), "{e}");
+}
+
+#[test]
+fn floats_as_they_are() {
+    let r = im();
+    let call = |f: &str, a: &[Value]| r.call("image", f, a);
+    // scene-linear values: above 1, below 0, tiny; each one an f32
+    let linear = floats(
+        vec![1, 2, 4],
+        vec![0.0, 0.25, 16.5, 1.0, -0.5, 1.0e-6_f32.into(), 1024.0, 0.5],
+    );
+    assert_eq!(
+        call("write", &[t("out/l.exr"), linear.clone()]).unwrap(),
+        Value::Int(2)
+    );
+    assert_eq!(
+        unpack(&call("read_alpha", &[t("out/l.exr")]).unwrap()),
+        unpack(&linear)
+    );
+    assert_eq!(
+        unpack(&call("depth", &[t("out/l.exr")]).unwrap()).1,
+        [32.0, 4.0]
+    );
+    // without alpha; read drops it
+    let rgb = floats(vec![1, 1, 3], vec![2.0, 3.0, 4.0]);
+    call("write", &[t("out/rgb.exr"), rgb.clone()]).unwrap();
+    assert_eq!(
+        unpack(&call("read", &[t("out/rgb.exr")]).unwrap()),
+        unpack(&rgb)
+    );
+    assert_eq!(
+        unpack(&call("read", &[t("out/l.exr")]).unwrap()).1,
+        [0.0, 0.25, 16.5, -0.5, f64::from(1.0e-6_f32), 1024.0]
+    );
+    // a gray array is written in color, its value in each channel
+    call(
+        "write",
+        &[t("out/gray.exr"), floats(vec![1, 2], vec![1.5, 2.5])],
+    )
+    .unwrap();
+    assert_eq!(
+        unpack(&call("read", &[t("out/gray.exr")]).unwrap()),
+        (vec![1, 2, 3], vec![1.5, 1.5, 1.5, 2.5, 2.5, 2.5])
+    );
+}
+
+#[test]
+fn alpha_errors_name_the_problem() {
+    let r = im();
+    let msg = |f: &str, a: &[Value]| r.call("image", f, a).unwrap_err().to_string();
+    let five = floats(vec![1, 1, 5], vec![0.0; 5]);
+    assert!(msg("write", &[t("x.png"), five]).contains("h by w by 4"));
+    // a JPEG has no alpha: refused, not dropped without a word
+    assert!(msg("write", &[t("out/a.jpg"), clear()]).contains("a JPEG has no alpha"));
+    assert!(msg("read_alpha", &[t("missing.png")]).contains("missing.png"));
+    assert!(msg("depth", &[t("../x.png")]).contains("no .."));
+}

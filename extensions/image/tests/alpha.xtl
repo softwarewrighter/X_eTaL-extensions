@@ -1,0 +1,28 @@
+# Alpha kept, 16 bits a channel, and floats as they are: each picture
+# made in X_eTaL, written, and read back the same array.
+"im:" u_se< "Image"
+# a 2 by 2 picture with alpha, in steps of 1/255
+rgba := (f_loat 2 2 4 r_eshape 255 0 0 128  0 255 0 0  0 0 255 255  255 255 255 64) / 255.0
+"work/alpha.png" im:w_rite! rgba
+a := im:r_eadAlpha "work/alpha.png"
+s_hape a
+'& r_/ r_avel a = rgba
+im:d_epth "work/alpha.png"
+# read drops the alpha
+s_hape im:r_ead "work/alpha.png"
+# 16 bits a channel: levels 8 bits cannot hold
+fine := (f_loat 1 2 4 r_eshape 1 257 32768 65534  40000 3 0 65535) / 65535.0
+"work/fine.png" im:w_rite16! fine
+'& r_/ r_avel fine = im:r_eadAlpha "work/fine.png"
+im:d_epth "work/fine.png"
+# the same picture at 8 bits is rounded
+"work/coarse.png" im:w_rite! fine
+'& r_/ r_avel fine = im:r_eadAlpha "work/coarse.png"
+# OpenEXR: scene-linear floats, not clamped (each one a 32-bit float)
+linear := 1 2 4 r_eshape 0.0 0.25 16.5 1.0  -0.5 2.0 1024.0 0.5
+"work/linear.exr" im:w_rite! linear
+'& r_/ r_avel linear = im:r_eadAlpha "work/linear.exr"
+im:d_epth "work/linear.exr"
+im:r_ead "work/linear.exr"
+# resized, alpha stays
+s_hape 4 6 im:r_esize rgba

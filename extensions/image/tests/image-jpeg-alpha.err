@@ -1,0 +1,9 @@
+error[io]: []N_GET: ext:image/write: "work/a.jpg": a JPEG has no alpha; write h by w by 3, or a PNG
+  --> ./lib/Image.xtl:31:1
+   |
+31 | "w_rite! : text float -> int"    ffi:b_ind< "image/write"
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: tests/jpeg-alpha.xtl:4:1
+   |
+ 4 | "work/a.jpg" im:w_rite! 1 1 4 r_eshape 1.0 0.0 0.0 0.5
+   | ------------------------------------------------------ called from the program here

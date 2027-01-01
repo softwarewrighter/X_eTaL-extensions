@@ -1,6 +1,9 @@
 image 0.1.0
-  image/read : Char -> Float    # A PNG or JPEG as an array from 0 to 1: h by w (gray) or h by w by 3 (color).
+  image/read : Char -> Float    # A PNG, JPEG or OpenEXR as an array: h by w (gray) or h by w by 3 (color), alpha dropped.
+  image/read_alpha : Char -> Float    # A picture with its alpha: h by w by 4 (alpha 1 where the file has none).
   image/gray : Char -> Float    # A PNG or JPEG in gray: its luminance, h by w.
   image/size : Char -> Int    # Height and width, without reading the pixels.
-  image/write : Num a => Char -> a -> Int    # path write array: a PNG (or JPEG by the name); its pixels.
+  image/depth : Char -> Int    # Bits a channel (8, 16, 32 for floats) and the channels (1 to 4).
+  image/write : Num a => Char -> a -> Int    # path write array: a PNG or JPEG at 8 bits, or an OpenEXR of floats, by the name; its pixels.
+  image/write16 : Num a => Char -> a -> Int    # path write16 array: a PNG at 16 bits a channel; its pixels.
   image/resize : (Num a, Num b) => a -> b -> Float    # height_width resize array: resampled (Lanczos).
