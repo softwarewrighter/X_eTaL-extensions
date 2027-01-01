@@ -29,7 +29,8 @@ version.
 
 ## 2026-12-31
 
-- 18:48 `chore` Step 053-xetal-repin-b5587e34 closed against 275e65c2 (agentrail close); evolving-game may move to X_eTaL b5587e34 and EXTENSIONS_COMMIT 275e65c2
+- 18:57 `chore` The repin's rebase over the VizForge push renamed it 275e65c2 -> 3a0bc4ad: step 053's recorded commit remapped (agentrail remap); evolving-game may move to X_eTaL b5587e34 and EXTENSIONS_COMMIT 3a0bc4ad
+- 18:48 `chore` Step 053-xetal-repin-b5587e34 closed against 275e65c2, renamed by the rebase above (agentrail close)
 - 18:40 `vendor` X_eTaL b5587e3 (from d136067, 6 commits; step 053; evolving-game's agent, so it can move its pins): D265, a data file's path is found beside the program in more cases (its ask EG5), D266, `[]ENV` the environment as a system value, and D267, `XETAL_INCLUDE` search roots (MC25). X_eTaL-libraries eba7cf4 (from 9132a1c): the vizforge asks (Glass tolerances as a parameter, Vector3 row and column points), its own d136067 bump and the Bqn reader. No Rust change here (no public type moved, E14 quiet); `just warnings` clean and every Rust test passes (101 suites). Pushed while `just gate --full` still ran (evolving-game blocked on the pins); its result, the HEX1000 pair d284a8cb b5587e34 (keys-build passes unchanged; keys-leds waits on iverilog, which the user installed on large12 mid-gate) and `just pages` (the site still names 23c71ea) land in a follow-up
 - 18:37 `plan` Step 053-xetal-repin-b5587e34 added (evolving-game's agent on super, relayed by the user: XETAL_COMMIT to b5587e34, LIBRARIES_COMMIT to X_eTaL-libraries' head, xetal-x building and its tests passing; FPGA, GPU and HEX1000 pins stay). Step 045-explain-release was begun in error while adding it and is marked blocked with that note; reopen it when the trailer work starts
 - 17:21 `chore` Saga 21 (VizForge's asks): step 53 (VE5, a host sharing X_eTaL's crates with the bridge) closed; step 58 added for VE6, files of bytes through the bridge's store.
