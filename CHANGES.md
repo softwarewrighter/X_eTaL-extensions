@@ -29,6 +29,7 @@ version.
 
 ## 2026-12-31
 
+- 19:57 `chore` Step 060-xetal-repin-e1570044 closed against 590851c4 (agentrail close); VizForge may use `scripts/link-xetal.sh` with its clone at X_eTaL e1570044
 - 19:57 `vendor` X_eTaL e157004 (from b5587e3, 3 commits, its PR 247; step 060; X_eTaL-VizForge's ask VE7, so that it and this repository name one X_eTaL commit): D268, `xetal_command::set_library_path` (a host gives its library path, VizForge's ask VX1), and `[lints]` in every manifest (VX2). No Rust change here (`Cargo.lock` gains `xetal-lookup`); build and clippy clean, every Rust test passes, xetal-x agrees with the CLI on 26 demos, every golden passes but those that want Blender (blender 20, cell 1, as before the move); the page crates pass. `scripts/link-xetal.sh` accepts a clone at e1570044 (tried on a scratch host) and still refuses b5587e34. docs/hosts.md: a host gives the facades' directories with `set_library_path`. Not done: the HEX1000 pair d284a8cb e1570044 is unreviewed (its review needs Blender), so `just pages` stops and the site still names b5587e3.
 - 19:25 `chore` Two finished steps shared number 53 (the X_eTaL repin to b5587e3 and VizForge's VE5, done in parallel lanes): VE5's step is now 59 (`agentrail renumber --step`), the repin keeps 53; nothing else in either step changed, and commit a83195fa's message still names step 53.
 - 19:13 `fix` CHANGES.md: the entry below was timed 19:08 by the lane's clock, before the 19:12 entry it sits above; it is 19:12 now, and the check passes again.

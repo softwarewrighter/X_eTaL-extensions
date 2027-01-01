@@ -1,0 +1,1 @@
+VE7 done: XETAL_COMMIT b5587e34 -> e1570044 (X_eTaL PR 247: set_library_path, [lints]). No Rust change; the gate as before the move (only the goldens that want Blender fail: blender 20, cell 1); link-xetal.sh accepts a clone at e1570044. The HEX1000 pair d284a8cb e1570044 waits for a review with Blender, so pages/ is not rebuilt and still names b5587e3.
