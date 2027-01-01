@@ -108,6 +108,15 @@ error[refused]: hello/refuse: hello was asked to refuse
 so a program traps it by its code: `'{ @ -> f_ormat hx:r_efuse @ } []T_RAP '{ e
 -> []R_ECOVER []E_CODE e }` is `refused`.
 
+## Files
+
+A path that is not `ext:` and not a facade goes to the store the
+bridge wraps, whatever the operation: text with `[]N_GET` and
+`[]N_PUT`, bytes as they are with `[]B_GET` and `[]B_PUT` (a part of
+a file too), typed lines, pictures shown. A program that reads and
+writes files does the same under `xetal-x`, or any host built on the
+bridge, as under `xetal`.
+
 ## Cost and limits
 
 Every argument and reply crosses as text: two store calls and a

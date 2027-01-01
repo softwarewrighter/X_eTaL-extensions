@@ -1068,11 +1068,11 @@ this repository.
 | Ask | What | Here |
 | --- | ---- | ---- |
 | VE5 | a documented way for a host in another repository to share X_eTaL's crates with the bridge | step 53, done (a83195fa) |
-| VE4 | an error code an extension chooses | step 54, done |
+| VE4 | an error code an extension chooses | step 54, done (04481670) |
 | VE2 | bytes across ABI V1 | step 55 |
 | VE1 | a general process extension | step 56 |
 | VE3 | the image extension: alpha, 16 bits a channel, a float format | step 57 |
-| VE6 | files of bytes through the bridge's store (filed while the lane ran) | step 58 |
+| VE6 | files of bytes through the bridge's store (filed while the lane ran) | step 58, done |
 
 | # | Step slug | Delivers |
 | - | --------- | -------- |
@@ -1081,7 +1081,7 @@ this repository.
 | 55 | vizforge-ve2-bytes | see the step |
 | 56 | vizforge-ve1-process | see the step |
 | 57 | vizforge-ve3-image | see the step |
-| 58 | vizforge-ve6-byte-files | see the step |
+| 58 | vizforge-ve6-byte-files | `ExtStore` passes `get_bytes` and `put_bytes` to the store it wraps for a path that is not `ext:` (they fell back on the defaults of a store that keeps text, so `[]B_PUT` wrote 21 bytes of marked text for 6 bytes and `[]B_GET` refused a file that is not UTF-8); a facade read as bytes is its text; `crates/xetal-ext-bridge/tests/files.rs` and the golden `hello-byte-file` (the ask's repro under `xetal-x`) |
 
 No recording was made in this lane (rule 12: the site shows
 recordings): the new extension's and functions' recordings wait for a

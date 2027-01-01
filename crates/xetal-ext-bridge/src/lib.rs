@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use std::sync::Mutex;
 
 use xetal_ext_loader::{CallError, Registry, Value};
-use xetal_store::Store;
+use xetal_store::{Part, Store};
 
 use crate::protocol::Request;
 
@@ -185,6 +185,27 @@ impl<S: Store> Store for ExtStore<S> {
             Some(rest) => self.ext_put(rest, text).map_err(|e| format!("{path}: {e}")),
             None => self.inner.put(path, text),
         }
+    }
+
+    /// Bytes: a file's from the wrapped store, as they are; a facade's
+    /// text; an `ext:` reply's text (a store that keeps text).
+    fn get_bytes(&self, path: &str, part: Option<(u64, u64)>) -> Result<Part, String> {
+        if path.starts_with(PREFIX) {
+            return Ok(Part::cut(xetal_binary::from_text(self.get(path)?), part));
+        }
+        match self.facades.get(path) {
+            Some(source) => Ok(Part::cut(source.clone().into_bytes(), part)),
+            None => self.inner.get_bytes(path, part),
+        }
+    }
+
+    /// Bytes to a file go to the wrapped store as they are; to an
+    /// `ext:` path they are the text of an argument.
+    fn put_bytes(&self, path: &str, bytes: &[u8]) -> Result<(), String> {
+        if path.starts_with(PREFIX) {
+            return self.put(path, &xetal_binary::to_text(bytes));
+        }
+        self.inner.put_bytes(path, bytes)
     }
 
     fn line(&self) -> Result<String, String> {
