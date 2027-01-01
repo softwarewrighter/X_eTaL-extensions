@@ -22,13 +22,15 @@ version.
 
 | Version | Commit | Date | Built against X_eTaL | What |
 | ------- | ------ | ---- | -------------------- | ---- |
-| (untagged) | main | since 2026-11-25 | d136067 (XETAL_COMMIT; 8c49bd8, bcdd353, c8b09e7 then 23c71ea before it) | everything above v0.3.0's entries |
+| (untagged) | main | since 2026-11-25 | b5587e3 (XETAL_COMMIT; 8c49bd8, bcdd353, c8b09e7, 23c71ea then d136067 before it) | everything above v0.3.0's entries |
 | v0.3.0 | ea977d1 | 2026-11-25 | 8c49bd8 | digest, http, image, linalg, blender, three and cell; the assembly cell through its microscope (Saga 17 step 20); two live pages; CHANGES.md timed |
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
 ## 2026-12-31
 
+- 18:40 `vendor` X_eTaL b5587e3 (from d136067, 6 commits; step 053; evolving-game's agent, so it can move its pins): D265, a data file's path is found beside the program in more cases (its ask EG5), D266, `[]ENV` the environment as a system value, and D267, `XETAL_INCLUDE` search roots (MC25). X_eTaL-libraries eba7cf4 (from 9132a1c): the vizforge asks (Glass tolerances as a parameter, Vector3 row and column points), its own d136067 bump and the Bqn reader. No Rust change here (no public type moved, E14 quiet); `just warnings` clean and every Rust test passes (101 suites). Pushed while `just gate --full` still ran (evolving-game blocked on the pins); its result, the HEX1000 pair d284a8cb b5587e34 (keys-build passes unchanged; keys-leds waits on iverilog, which the user installed on large12 mid-gate) and `just pages` (the site still names 23c71ea) land in a follow-up
+- 18:37 `plan` Step 053-xetal-repin-b5587e34 added (evolving-game's agent on super, relayed by the user: XETAL_COMMIT to b5587e34, LIBRARIES_COMMIT to X_eTaL-libraries' head, xetal-x building and its tests passing; FPGA, GPU and HEX1000 pins stay). Step 045-explain-release was begun in error while adding it and is marked blocked with that note; reopen it when the trailer work starts
 - 17:21 `chore` Saga 21 (VizForge's asks): step 53 (VE5, a host sharing X_eTaL's crates with the bridge) closed; step 58 added for VE6, files of bytes through the bridge's store.
 - 16:31 `docs` A host in another repository (step 053, X_eTaL-VizForge's ask VE5): docs/hosts.md says which crates such a host builds on, why cargo must see one copy of each X_eTaL crate, and how: scripts/link-xetal.sh DIR (just link-xetal) makes work/xetal a link to the host's own X_eTaL clone, refused unless that clone is at XETAL_COMMIT, a directory there never replaced; --check and a self-test (in the gate); scripts/xetal.sh stops rather than check out a commit in a linked clone. Steps 053 to 057 added for VizForge's five asks (docs/plan.md, Saga 21, is their ledger)
 - 12:44 `chore` Step 052-xetal-repin-d136067 closed against 7516e9aa (agentrail close); evolving-game may move to X_eTaL d1360677 and EXTENSIONS_COMMIT 7516e9aa

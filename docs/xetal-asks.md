@@ -27,6 +27,16 @@ and the workaround in use.
 | E13 | open (found 2026-11-15 at X_eTaL 8c49bd8) | feature | a fix for `rebind` (a name is bound once, M1): `xetal lint --fix` or `xetal migrate` rewriting the sure cases -- an effect result nothing reads to `_ :=`, and a value grown line by line (`t := t c_at piece`) to one expression | every program written before M1: 890 lines in 83 files here | done by hand with three throwaway scripts; no `!` variable was needed |
 | E14 | open again (X_eTaL's ledger marks it landed, 2026-11-29: changes to `xetal_value::Value` announced as notices from then on; but `Value::View`, its step 265, came without one, found 2026-12-11 moving to c8b09e7; missed twice more moving to 23c71ea, 2026-12-28: `Value::Byte` and `Kind::Byte` (T12, its step 279) and a third argument to `xetal_step::Machine::hooks`, the watch (D247)) | docs | a notice when the evaluator's public Rust types change: X_eTaL step 202 (D211) added `Value::Range` (a lazy `r_ange n` or `o_ffsets n`) to `xetal_value::Value`, so an exhaustive `match` in a crate built on it stops compiling (`non-exhaustive patterns: Value::Range(_) not covered`); the language notices (asks.toml `[[notice]]`) list language changes only. Ask: a notice, or a changelog line, for each change to the embedding crates' public types | every crate here built on X_eTaL's crates (xetal-ext-values first) | crates/xetal-ext-values/src/convert.rs handles the new variants: a range crosses as its Int vector, a view (what `d_rop` and `t_ake` give) as the vector of its items, a Char view as text, a Byte, scalar or array, as the Int it holds (tested); every one found by the build, not a notice |
 
+2026-12-31, X_eTaL b5587e3 pinned (from d136067, 6 commits;
+evolving-game's agent's request, relayed by the user, so that it can
+move its pins): D265, a data file's relative path is found beside the
+program in more cases (evolving-game's ask EG5); D266, `[]ENV`, the
+environment as a system value; D267, `XETAL_INCLUDE` search roots
+(MC25). X_eTaL-libraries moved to eba7cf4 (from 9132a1c). No public
+Rust type that the crates here build on changed (the build and clippy
+are clean with no edit), so E14 has nothing new. E1, E4's
+monotonic clock, E12, E13 and E14 still open.
+
 2026-12-31, X_eTaL d136067 pinned (from 23c71ea, 2 commits; the
 user's request, so that evolving-game can move its pins): X_eTaL's
 D264 (evolving-game's ask EG3), a function holds the frame of its own
