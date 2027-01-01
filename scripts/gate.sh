@@ -39,6 +39,7 @@ step() {
 step "machine"
 "$root/scripts/check-busy.sh"
 "$root/scripts/affected.py" --self-test
+"$root/scripts/link-xetal.sh" --self-test
 if [ "$mode" = full ]; then
   exts=all; rust=all; xetalx=yes; web=yes
 else

@@ -24,6 +24,12 @@ if ! git -C "$clone" cat-file -e "$commit^{commit}" 2>/dev/null; then
     git -C "$clone" fetch --quiet origin
 fi
 if [ "$(git -C "$clone" rev-parse HEAD)" != "$commit" ]; then
+    # a link is a host's own clone (scripts/link-xetal.sh, docs/hosts.md):
+    # its commit is the host's to move, never this script's
+    if [ -L "$clone" ]; then
+        echo "xetal: work/xetal is a link to a clone that is not at XETAL_COMMIT ($commit); move the host's pin" >&2
+        exit 1
+    fi
     git -C "$clone" checkout --quiet --detach "$commit"
 fi
 

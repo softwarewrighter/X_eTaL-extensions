@@ -1,0 +1,1 @@
+VizForge's ask VE2 (and plan Saga 19's AR3): bytes across ABI V1. A Byte element kind for arrays, validated by the ABI, made by the SDK, converted both ways by xetal-ext-values, carried by the ext: channel; refusals tested. Where the plan leaves the tag open, write the options and the choice into docs/plan.md.

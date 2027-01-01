@@ -1,0 +1,1 @@
+VizForge's ask VE4: an error code an extension chooses. A compatible addition to ABI V1: OwnedError carries an optional short code; the loader reports it; the bridge gives it to a facade (?error) and leads the message with it; Ffi.xtlm raises it as the X_eTaL error's code. Existing extensions unchanged.

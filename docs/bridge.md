@@ -129,6 +129,12 @@ each facade's source (`ExtStore::with_facade("Hello.xtl", ...)`), since
 there `u_se<` reads libraries from the store. The protocol itself is
 `xetal_ext_bridge::protocol`.
 
+## A host of your own
+
+An application in another repository can be a host as `xetal-x` is:
+`docs/hosts.md` says which crates it builds on and how it names
+X_eTaL's, so that cargo builds one copy of each.
+
 ## What replaces it
 
 When X_eTaL has a native hook (E1), each facade calls the native

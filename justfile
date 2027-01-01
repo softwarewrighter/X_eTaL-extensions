@@ -30,6 +30,10 @@ xetal-version:
 eval expr:
     @"$(scripts/build-xetal.sh)" eval -e "$1"
 
+# For a host in another repository (docs/hosts.md): work/xetal as a link to the host's X_eTaL clone: just link-xetal DIR
+link-xetal dir:
+    scripts/link-xetal.sh "$1"
+
 # Check the known-good X_eTaL: the clone is at XETAL_COMMIT and unedited; the CLI builds and answers
 check-vendor:
     scripts/check-vendor.sh

@@ -1055,6 +1055,35 @@ generic and is named by the program.
 The queued saga: `.agentrail-queue/tensors/` (`agentrail --saga
 .agentrail-queue/tensors next`).
 
+## Saga 21 -- X_eTaL-VizForge's asks
+
+Worked 2027-01-01 from `../X_eTaL-VizForge/docs/asks/X_eTaL-extensions.md`
+(as of its X_eTaL-extensions pin 4eeba00), in a lane of its own
+(`lane/vizforge-asks`), each ask a step added to the active saga and
+closed there (`agentrail close`), in the order of least risk. This
+table is the ledger of those asks: VizForge marks its own rows, not
+this repository.
+
+| Ask | What | Here |
+| --- | ---- | ---- |
+| VE5 | a documented way for a host in another repository to share X_eTaL's crates with the bridge | step 53 |
+| VE4 | an error code an extension chooses | step 54 |
+| VE2 | bytes across ABI V1 | step 55 |
+| VE1 | a general process extension | step 56 |
+| VE3 | the image extension: alpha, 16 bits a channel, a float format | step 57 |
+
+| # | Step slug | Delivers |
+| - | --------- | -------- |
+| 53 | vizforge-ve5-host-crates | `docs/hosts.md` (the crates a host builds on, one copy of X_eTaL, linking an extension in); `scripts/link-xetal.sh DIR` (`just link-xetal`): `work/xetal` as a link to the host's own X_eTaL clone, refused unless that clone is at `XETAL_COMMIT`, a directory there never replaced, `--check`, a self-test in the gate; `scripts/xetal.sh` never checks out a commit in a linked clone. A `[patch]` table was the other form asked about: cargo patches registry and git sources, not path dependencies, so the link is the way |
+| 54 | vizforge-ve4-error-codes | see the step |
+| 55 | vizforge-ve2-bytes | see the step |
+| 56 | vizforge-ve1-process | see the step |
+| 57 | vizforge-ve3-image | see the step |
+
+No recording was made in this lane (rule 12: the site shows
+recordings): the new extension's and functions' recordings, and
+`just pages`, wait for a machine with the recording tools.
+
 ## Saga 12 -- native hook (blocked)
 
 Blocked on asks E1 (a native hook in X_eTaL) and E2 (`.xtlm`). Until

@@ -190,7 +190,8 @@ each doing its share by its host name: [docs/farm.md](docs/farm.md).
 
 How the channel works, and what its errors look like:
 [docs/bridge.md](docs/bridge.md). When X_eTaL gains the hook, the facades
-change and the programs do not.
+change and the programs do not. A host of your own in another
+repository, built on these crates: [docs/hosts.md](docs/hosts.md).
 
 ## Extensions
 

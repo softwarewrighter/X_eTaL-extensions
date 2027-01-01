@@ -1,0 +1,1 @@
+VizForge's ask VE3: the image extension keeps alpha (h by w by 4), reads and writes 16-bit PNG, and one float format (EXR or float TIFF). Existing functions unchanged; goldens and docs.

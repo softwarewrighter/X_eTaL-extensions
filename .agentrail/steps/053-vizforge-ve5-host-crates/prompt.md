@@ -1,0 +1,1 @@
+X_eTaL-VizForge's ask VE5 (its docs/asks/X_eTaL-extensions.md): a documented way for a host in another repository to share X_eTaL's crates with the bridge. docs/hosts.md, scripts/link-xetal.sh (work/xetal as a link to the host's own clone, commits checked, nothing deleted), the recipe, docs/vizforge-asks.md as the ledger of VE1 to VE5.
