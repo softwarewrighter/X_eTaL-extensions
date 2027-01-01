@@ -84,16 +84,15 @@ whose windows or devices need the main thread is linked this way.
 ## Where programs find the facades
 
 A program imports a facade by name (`"pr:" u_se< "Process"`), so its
-directory must be on X_eTaL's library path. At this repository's
-`XETAL_COMMIT` the command line reads that path from `XETAL_PATH`
-alone, and a process may not change its own environment once threads
-exist: `xetal-x` runs itself again with `XETAL_PATH` extended
-(`crates/xetal-x/src/rerun.rs`), and a host does the same, or serves
-the facades from its store (`ExtStore::with_facade`). From X_eTaL
-e1570044 on, `xetal_command::set_library_path(dirs)` gives the
-directories in the process, searched after `XETAL_PATH`'s and before
-the standard libraries; a host uses it once its pin and this
-repository's have moved there together.
+directory must be on X_eTaL's library path. A host gives it in the
+process: `xetal_command::set_library_path(dirs)` (X_eTaL e1570044 on,
+which this repository pins), before it runs the command line; the
+directories are searched after `XETAL_PATH`'s and before the standard
+libraries. Or it serves the facades from its store
+(`ExtStore::with_facade`). `xetal-x` predates that function: it reads
+the path from `XETAL_PATH` alone, and since a process may not change
+its own environment once threads exist, it runs itself again with
+`XETAL_PATH` extended (`crates/xetal-x/src/rerun.rs`).
 
 ## What a host gets from a failed call
 

@@ -22,13 +22,14 @@ version.
 
 | Version | Commit | Date | Built against X_eTaL | What |
 | ------- | ------ | ---- | -------------------- | ---- |
-| (untagged) | main | since 2026-11-25 | b5587e3 (XETAL_COMMIT; 8c49bd8, bcdd353, c8b09e7, 23c71ea then d136067 before it) | everything above v0.3.0's entries |
+| (untagged) | main | since 2026-11-25 | e157004 (XETAL_COMMIT; 8c49bd8, bcdd353, c8b09e7, 23c71ea, d136067 then b5587e3 before it) | everything above v0.3.0's entries |
 | v0.3.0 | ea977d1 | 2026-11-25 | 8c49bd8 | digest, http, image, linalg, blender, three and cell; the assembly cell through its microscope (Saga 17 step 20); two live pages; CHANGES.md timed |
 | v0.2.0 | 9dec588 | 2026-10-05 | v0.1.0 (512b3ee) | canvas, scene, audio, web; the binding macro; X_eTaL pinned by commit, not copied; the site of recordings |
 | v0.1.0 | fee06a4 | 2026-10-03 | 7b70575 (vendored) | release 1: the native ABI V1, SDK and loader, the xetal-x bridge; hello, clock, sqlite and the data notebook |
 
 ## 2026-12-31
 
+- 19:57 `vendor` X_eTaL e157004 (from b5587e3, 3 commits, its PR 247; step 060; X_eTaL-VizForge's ask VE7, so that it and this repository name one X_eTaL commit): D268, `xetal_command::set_library_path` (a host gives its library path, VizForge's ask VX1), and `[lints]` in every manifest (VX2). No Rust change here (`Cargo.lock` gains `xetal-lookup`); build and clippy clean, every Rust test passes, xetal-x agrees with the CLI on 26 demos, every golden passes but those that want Blender (blender 20, cell 1, as before the move); the page crates pass. `scripts/link-xetal.sh` accepts a clone at e1570044 (tried on a scratch host) and still refuses b5587e34. docs/hosts.md: a host gives the facades' directories with `set_library_path`. Not done: the HEX1000 pair d284a8cb e1570044 is unreviewed (its review needs Blender), so `just pages` stops and the site still names b5587e3.
 - 19:25 `chore` Two finished steps shared number 53 (the X_eTaL repin to b5587e3 and VizForge's VE5, done in parallel lanes): VE5's step is now 59 (`agentrail renumber --step`), the repin keeps 53; nothing else in either step changed, and commit a83195fa's message still names step 53.
 - 19:13 `fix` CHANGES.md: the entry below was timed 19:08 by the lane's clock, before the 19:12 entry it sits above; it is 19:12 now, and the check passes again.
 - 19:12 `chore` Saga 21 (VizForge's asks) closed: steps 54 (VE4), 55 (VE2), 56 (VE1), 57 (VE3) and 58 (VE6) against their commits (agentrail close); docs/plan.md has the commits as pushed. `pages/` rebuilt (`just pages`, at X_eTaL b5587e3): the catalog gains process (no recording yet), the documentation site the new and changed facades; the literate pages are as they were (no Emacs in the lane's container).
