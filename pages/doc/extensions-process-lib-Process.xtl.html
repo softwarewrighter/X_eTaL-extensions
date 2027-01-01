@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>extensions/process/lib/Process.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>extensions/audio/demos/</h3>
+<ul>
+<li><a href="extensions-audio-demos-Instruments.xtl.html">Instruments.xtl</a></li>
+<li><a href="extensions-audio-demos-scope.xtl.html">scope.xtl</a></li>
+<li><a href="extensions-audio-demos-spectrum.xtl.html">spectrum.xtl</a></li>
+<li><a href="extensions-audio-demos-synth.xtl.html">synth.xtl</a></li>
+</ul>
+<h3>extensions/audio/lib/</h3>
+<ul>
+<li><a href="extensions-audio-lib-Audio.xtl.html">Audio.xtl</a></li>
+</ul>
+<h3>extensions/blender/demos/</h3>
+<ul>
+<li><a href="extensions-blender-demos-city-preview.xtl.html">city-preview.xtl</a></li>
+<li><a href="extensions-blender-demos-city.xtl.html">city.xtl</a></li>
+<li><a href="extensions-blender-demos-cosy.xtl.html">cosy.xtl</a></li>
+<li><a href="extensions-blender-demos-CosyLogo.xtl.html">CosyLogo.xtl</a></li>
+<li><a href="extensions-blender-demos-cubes.xtl.html">cubes.xtl</a></li>
+<li><a href="extensions-blender-demos-game-assets.xtl.html">game-assets.xtl</a></li>
+<li><a href="extensions-blender-demos-gpu-build.xtl.html">gpu-build.xtl</a></li>
+<li><a href="extensions-blender-demos-gpu-run.xtl.html">gpu-run.xtl</a></li>
+<li><a href="extensions-blender-demos-GpuBuild.xtl.html">GpuBuild.xtl</a></li>
+<li><a href="extensions-blender-demos-GpuRun.xtl.html">GpuRun.xtl</a></li>
+<li><a href="extensions-blender-demos-hello.xtl.html">hello.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-build.xtl.html">hex-build.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-keys-leds-build.xtl.html">hex-keys-leds-build.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-keys-leds-run.xtl.html">hex-keys-leds-run.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-pc.xtl.html">hex-pc.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-run.xtl.html">hex-run.xtl</a></li>
+<li><a href="extensions-blender-demos-HexBuild.xtl.html">HexBuild.xtl</a></li>
+<li><a href="extensions-blender-demos-HexRun.xtl.html">HexRun.xtl</a></li>
+<li><a href="extensions-blender-demos-KeysBuild.xtl.html">KeysBuild.xtl</a></li>
+<li><a href="extensions-blender-demos-KeysRun.xtl.html">KeysRun.xtl</a></li>
+<li><a href="extensions-blender-demos-matmul-fly.xtl.html">matmul-fly.xtl</a></li>
+<li><a href="extensions-blender-demos-matmul-steps.xtl.html">matmul-steps.xtl</a></li>
+<li><a href="extensions-blender-demos-Matmul.xtl.html">Matmul.xtl</a></li>
+<li><a href="extensions-blender-demos-MatmulFly.xtl.html">MatmulFly.xtl</a></li>
+<li><a href="extensions-blender-demos-NeonCity.xtl.html">NeonCity.xtl</a></li>
+<li><a href="extensions-blender-demos-PcWalk.xtl.html">PcWalk.xtl</a></li>
+<li><a href="extensions-blender-demos-relu-softmax.xtl.html">relu-softmax.xtl</a></li>
+<li><a href="extensions-blender-demos-ReluSoftmax.xtl.html">ReluSoftmax.xtl</a></li>
+<li><a href="extensions-blender-demos-Sizes.xtl.html">Sizes.xtl</a></li>
+<li><a href="extensions-blender-demos-td-models.xtl.html">td-models.xtl</a></li>
+<li><a href="extensions-blender-demos-Td.xtl.html">Td.xtl</a></li>
+<li><a href="extensions-blender-demos-Vcd.xtl.html">Vcd.xtl</a></li>
+</ul>
+<h3>extensions/blender/lib/</h3>
+<ul>
+<li><a href="extensions-blender-lib-Blender.xtl.html">Blender.xtl</a></li>
+<li><a href="extensions-blender-lib-Bpy.xtl.html">Bpy.xtl</a></li>
+<li><a href="extensions-blender-lib-Cycles.xtl.html">Cycles.xtl</a></li>
+<li><a href="extensions-blender-lib-Video.xtl.html">Video.xtl</a></li>
+</ul>
+<h3>extensions/canvas/demos/</h3>
+<ul>
+<li><a href="extensions-canvas-demos-life.xtl.html">life.xtl</a></li>
+</ul>
+<h3>extensions/canvas/lib/</h3>
+<ul>
+<li><a href="extensions-canvas-lib-Canvas.xtl.html">Canvas.xtl</a></li>
+</ul>
+<h3>extensions/cell/demos/</h3>
+<ul>
+<li><a href="extensions-cell-demos-models.xtl.html">models.xtl</a></li>
+<li><a href="extensions-cell-demos-pick.xtl.html">pick.xtl</a></li>
+<li><a href="extensions-cell-demos-solder.xtl.html">solder.xtl</a></li>
+</ul>
+<h3>extensions/cell/lib/</h3>
+<ul>
+<li><a href="extensions-cell-lib-Cell.xtl.html">Cell.xtl</a></li>
+<li><a href="extensions-cell-lib-CellModels.xtl.html">CellModels.xtl</a></li>
+<li><a href="extensions-cell-lib-CellPlan.xtl.html">CellPlan.xtl</a></li>
+</ul>
+<h3>extensions/clock/demos/</h3>
+<ul>
+<li><a href="extensions-clock-demos-bridge-cost.xtl.html">bridge-cost.xtl</a></li>
+</ul>
+<h3>extensions/clock/lib/</h3>
+<ul>
+<li><a href="extensions-clock-lib-Clock.xtl.html">Clock.xtl</a></li>
+</ul>
+<h3>extensions/digest/lib/</h3>
+<ul>
+<li><a href="extensions-digest-lib-Digest.xtl.html">Digest.xtl</a></li>
+</ul>
+<h3>extensions/hello/demos/</h3>
+<ul>
+<li><a href="extensions-hello-demos-tour.xtl.html">tour.xtl</a></li>
+</ul>
+<h3>extensions/hello/lib/</h3>
+<ul>
+<li><a href="extensions-hello-lib-Hello.xtl.html">Hello.xtl</a></li>
+</ul>
+<h3>extensions/http/demos/</h3>
+<ul>
+<li><a href="extensions-http-demos-quakes-live.xtl.html">quakes-live.xtl</a></li>
+<li><a href="extensions-http-demos-quakes.xtl.html">quakes.xtl</a></li>
+<li><a href="extensions-http-demos-Seismic.xtl.html">Seismic.xtl</a></li>
+</ul>
+<h3>extensions/http/lib/</h3>
+<ul>
+<li><a href="extensions-http-lib-Http.xtl.html">Http.xtl</a></li>
+</ul>
+<h3>extensions/image/demos/</h3>
+<ul>
+<li><a href="extensions-image-demos-photo-lab.xtl.html">photo-lab.xtl</a></li>
+</ul>
+<h3>extensions/image/lib/</h3>
+<ul>
+<li><a href="extensions-image-lib-Image.xtl.html">Image.xtl</a></li>
+</ul>
+<h3>extensions/linalg/lib/</h3>
+<ul>
+<li><a href="extensions-linalg-lib-Linalg.xtl.html">Linalg.xtl</a></li>
+</ul>
+<h3>extensions/process/demos/</h3>
+<ul>
+<li><a href="extensions-process-demos-tools.xtl.html">tools.xtl</a></li>
+</ul>
+<h3>extensions/process/lib/</h3>
+<ul>
+<li><a href="extensions-process-lib-Process.xtl.html">Process.xtl</a></li>
+<li><a href="extensions-process-lib-ProcessNative.xtl.html">ProcessNative.xtl</a></li>
+</ul>
+<h3>extensions/scene/demos/</h3>
+<ul>
+<li><a href="extensions-scene-demos-cube.xtl.html">cube.xtl</a></li>
+<li><a href="extensions-scene-demos-Endless.xtl.html">Endless.xtl</a></li>
+<li><a href="extensions-scene-demos-Play.xtl.html">Play.xtl</a></li>
+<li><a href="extensions-scene-demos-Rubik.xtl.html">Rubik.xtl</a></li>
+<li><a href="extensions-scene-demos-RubikPlay.xtl.html">RubikPlay.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-chunk.xtl.html">voxels-chunk.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-dig.xtl.html">voxels-dig.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-endless.xtl.html">voxels-endless.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-faces.xtl.html">voxels-faces.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-fly.xtl.html">voxels-fly.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-game.xtl.html">voxels-game.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-light.xtl.html">voxels-light.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-rubik-buttons.xtl.html">voxels-rubik-buttons.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-rubik-solve.xtl.html">voxels-rubik-solve.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-rubik-turn.xtl.html">voxels-rubik-turn.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-rubik.xtl.html">voxels-rubik.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-solid.xtl.html">voxels-solid.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-walk.xtl.html">voxels-walk.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-water.xtl.html">voxels-water.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-world.xtl.html">voxels-world.xtl</a></li>
+<li><a href="extensions-scene-demos-Voxels.xtl.html">Voxels.xtl</a></li>
+</ul>
+<h3>extensions/scene/lib/</h3>
+<ul>
+<li><a href="extensions-scene-lib-Scene.xtl.html">Scene.xtl</a></li>
+</ul>
+<h3>extensions/sqlite/demos/</h3>
+<ul>
+<li><a href="extensions-sqlite-demos-notebook.xtl.html">notebook.xtl</a></li>
+</ul>
+<h3>extensions/sqlite/lib/</h3>
+<ul>
+<li><a href="extensions-sqlite-lib-Sqlite.xtl.html">Sqlite.xtl</a></li>
+</ul>
+<h3>extensions/three/demos/</h3>
+<ul>
+<li><a href="extensions-three-demos-city.xtl.html">city.xtl</a></li>
+</ul>
+<h3>extensions/three/lib/</h3>
+<ul>
+<li><a href="extensions-three-lib-Three.xtl.html">Three.xtl</a></li>
+</ul>
+<h3>extensions/web/demos/</h3>
+<ul>
+<li><a href="extensions-web-demos-life.xtl.html">life.xtl</a></li>
+<li><a href="extensions-web-demos-todomvc.xtl.html">todomvc.xtl</a></li>
+</ul>
+<h3>extensions/web/lib/</h3>
+<ul>
+<li><a href="extensions-web-lib-Web.xtl.html">Web.xtl</a></li>
+</ul>
+<h3>lib/</h3>
+<ul>
+<li><a href="lib-Ffi.xtlm.html">Ffi.xtlm</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-Stats.xtl.html">Stats.xtl</a></li>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<h3>work/fpga/libs/Hex1000/src/</h3>
+<ul>
+<li><a href="work-fpga-libs-Hex1000-src-Hex1000.xtl.html">Hex1000.xtl</a></li>
+</ul>
+<h3>work/fpga/libs/Radix/src/</h3>
+<ul>
+<li><a href="work-fpga-libs-Radix-src-Radix.xtl.html">Radix.xtl</a></li>
+</ul>
+<h3>work/gpu/libs/Accel/src/</h3>
+<ul>
+<li><a href="work-gpu-libs-Accel-src-Accel.xtl.html">Accel.xtl</a></li>
+</ul>
+<h3>work/hex1000/libs/Front/src/</h3>
+<ul>
+<li><a href="work-hex1000-libs-Front-src-Front.xtl.html">Front.xtl</a></li>
+</ul>
+<h3>work/hex1000/libs/Panel/src/</h3>
+<ul>
+<li><a href="work-hex1000-libs-Panel-src-Panel.xtl.html">Panel.xtl</a></li>
+</ul>
+<h3>work/libraries/libs/Eigencube/src/</h3>
+<ul>
+<li><a href="work-libraries-libs-Eigencube-src-Eigencube.xtl.html">Eigencube.xtl</a></li>
+</ul>
+<h3>work/libraries/libs/Strings/src/</h3>
+<ul>
+<li><a href="work-libraries-libs-Strings-src-Strings.xtl.html">Strings.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#l.c_ommand"><span class="c-libfunc">ˡc̲ommand</span></a></li>
+<li class="item"><a href="#l.i_n"><span class="c-libfunc">ˡi̲n</span></a></li>
+<li class="item"><a href="#l.s_et"><span class="c-libfunc">ˡs̲et</span></a></li>
+<li class="item"><a href="#l.u_nset"><span class="c-libfunc">ˡu̲nset</span></a></li>
+<li class="item"><a href="#l.i_nput"><span class="c-libfunc">ˡi̲nput</span></a></li>
+<li class="item"><a href="#l.i_nputBytes"><span class="c-libfunc">ˡi̲nputBytes</span></a></li>
+<li class="item"><a href="#l.t_imeout"><span class="c-libfunc">ˡt̲imeout</span></a></li>
+<li class="item"><a href="#l.b_ound"><span class="c-libfunc">ˡb̲ound</span></a></li>
+<li class="item"><a href="#l.s_tart"><span class="c-libfunc">ˡs̲tart</span></a></li>
+<li class="item"><a href="#l.d_one-3f"><span class="c-libfunc">ˡd̲one?</span></a></li>
+<li class="item"><a href="#l.a_ny"><span class="c-libfunc">ˡa̲ny</span></a></li>
+<li class="item"><a href="#l.s_top"><span class="c-libfunc">ˡs̲top</span></a></li>
+<li class="item"><a href="#h.l_ost"><span class="c-libfunc">ʰl̲ost</span></a></li>
+<li class="item"><a href="#h.e_nd"><span class="c-libfunc">ʰe̲nd</span></a></li>
+<li class="item"><a href="#l.w_ait"><span class="c-libfunc">ˡw̲ait</span></a></li>
+<li class="item"><a href="#l.w_aitBytes"><span class="c-libfunc">ˡw̲aitBytes</span></a></li>
+<li class="item"><a href="#l.r_un"><span class="c-libfunc">ˡr̲un</span></a></li>
+<li class="item"><a href="#l.r_unBytes"><span class="c-libfunc">ˡr̲unBytes</span></a></li>
+<li class="item"><a href="#l.o_utput"><span class="c-libfunc">ˡo̲utput</span></a></li>
+<li class="item"><a href="#l.e_nv-3f"><span class="c-libfunc">ˡe̲nv?</span></a></li>
+<li class="item"><a href="#l.e_nv"><span class="c-libfunc">ˡe̲nv</span></a></li>
+<li class="item"><a href="#l.e_nvOr"><span class="c-libfunc">ˡe̲nvOr</span></a></li>
+<li class="item"><a href="#l.f_ind"><span class="c-libfunc">ˡf̲ind</span></a></li>
+<li class="item"><a href="#l.t_emp"><span class="c-libfunc">ˡt̲emp</span></a></li>
+<li class="item"><a href="#l.c_lear"><span class="c-libfunc">ˡc̲lear</span></a></li>
+<li class="item"><a href="#l.k_ept"><span class="c-libfunc">ˡk̲ept</span></a></li>
+<li class="item"><a href="#l.l_ive"><span class="c-libfunc">ˡl̲ive</span></a></li>
+<li class="item"><a href="#l.package">ˡpackage</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">library</span>extensions/process/lib/Process.xtl</h1>
+<div class="doc">
+<p>Process.xtl -- the facade of the process extension: run other
+programs, read the environment, make temporary directories.
+Import: &quot;pr:&quot; u_se&lt; &quot;Process&quot;
+Run with xetal-x (xetal-x --ext DIR puts this directory on XETAL_PATH).</p>
+<p>A program to run is a spec, made by pr:c_ommand and filled from
+right to left by the setters, each of which gives the spec back:
+  pr:r_un 2.5 pr:t_imeout &quot;/tmp&quot; pr:i_n pr:c_ommand (&quot;ls&quot;, &quot;-l&quot; &quot;-a&quot;)
+The arguments are a list of texts, each handed to the program as it
+is: there is no shell, so nothing is split, expanded or quoted.
+A run gives (why, status, out, err, seconds): why is &quot;exit&quot;,
+&quot;signal&quot;, &quot;timeout&quot; or &quot;stopped&quot;; status is the exit status, or the
+signal's number negated; out and err are what it wrote, as text
+(pr:r_un, pr:w_ait) or as Bytes (pr:r_unBytes, pr:w_aitBytes).
+A program that cannot be started is an error (error[no-program],
+error[no-directory]); one that ran and failed is a result.
+Several programs run at once: pr:s_tart gives a run at once,
+pr:a_ny waits for the first of several, pr:s_top ends one.
+Unix only (macOS and Linux).</p>
+</div>
+<p class="meta"><a href="extensions-process-lib-Process.xtl.src.html">source</a> &middot; imports <code><span class="c-error">pn:</span></code> <a href="extensions-process-lib-ProcessNative.xtl.html">extensions/process/lib/ProcessNative.xtl</a></p>
+<div class="item" id="l.c_ommand">
+<h3><a href="#l.c_ommand"><span class="c-libfunc">ˡc̲ommand</span></a> <span class="type">: (Char, Box Char) -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L26">line 26</a></div>
+<div class="doc">
+<p>pr:c_ommand (program, args): a spec for a program (a path, or a name
+found on PATH) and its arguments, a list of texts. No arguments is
+an empty list: 0 t_ake e_nclose &quot;&quot;. One argument: e_nclose &quot;-v&quot;.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡc̲ommand</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>program, args<span class="c-depth1">)</span> →
+  s ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.s_pec" class="c-libfunc">ᵖⁿs̲pec</a> program
+  j ← s <a href="extensions-process-lib-ProcessNative.xtl.html#l.a_rgs" class="c-libfunc">ᵖⁿa̲rgs</a> <a href="builtins.html#e_nlist" class="c-builtin">e̲nlist</a> args
+  s <a href="extensions-process-lib-ProcessNative.xtl.html#l.l_engths" class="c-libfunc">ᵖⁿl̲engths</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <span class="c-quote">'</span><span class="c-depth1">[</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a><span class="c-depth1">]</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> args
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-demos-tools.xtl.html#why">why</a>, <a href="extensions-process-demos-tools.xtl.html#w2">w2</a>, <a href="extensions-process-demos-tools.xtl.html#w3">w3</a>, <a href="extensions-process-demos-tools.xtl.html#jobs">jobs</a>, <a href="extensions-process-demos-tools.xtl.html#w4">w4</a></div>
+</div>
+<div class="item" id="l.i_n">
+<h3><a href="#l.i_n"><span class="c-libfunc">ˡi̲n</span></a> <span class="type">: Num a =&gt; Char -&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L33">line 33</a></div>
+<div class="doc">
+<p>dir pr:i_n spec: the program runs in this directory.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡi̲n</span> ← <span class="c-depth0">{</span> dir s → s <a href="extensions-process-lib-ProcessNative.xtl.html#l.d_ir" class="c-libfunc">ᵖⁿd̲ir</a> dir <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.s_et">
+<h3><a href="#l.s_et"><span class="c-libfunc">ˡs̲et</span></a> <span class="type">: Num a =&gt; (Char, Char) -&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L37">line 37</a></div>
+<div class="doc">
+<p>(name, value) pr:s_et spec: the program sees this environment
+variable with this value; the rest it inherits.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡs̲et</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>name, value<span class="c-depth1">)</span> s → s <a href="extensions-process-lib-ProcessNative.xtl.html#l.s_et" class="c-libfunc">ᵖⁿs̲et</a> name <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> value <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.u_nset">
+<h3><a href="#l.u_nset"><span class="c-libfunc">ˡu̲nset</span></a> <span class="type">: Num a =&gt; Char -&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L40">line 40</a></div>
+<div class="doc">
+<p>name pr:u_nset spec: the program does not see this variable.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡu̲nset</span> ← <span class="c-depth0">{</span> name s → s <a href="extensions-process-lib-ProcessNative.xtl.html#l.u_nset" class="c-libfunc">ᵖⁿu̲nset</a> name <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.i_nput">
+<h3><a href="#l.i_nput"><span class="c-libfunc">ˡi̲nput</span></a> <span class="type">: Num a =&gt; Char -&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L44">line 44</a></div>
+<div class="doc">
+<p>text pr:i_nput spec: the program reads this text from its standard
+input. Without an input it is empty.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡi̲nput</span> ← <span class="c-depth0">{</span> text s → s <a href="extensions-process-lib-ProcessNative.xtl.html#l.i_nput" class="c-libfunc">ᵖⁿi̲nput</a> text <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-demos-tools.xtl.html#w2">w2</a></div>
+</div>
+<div class="item" id="l.i_nputBytes">
+<h3><a href="#l.i_nputBytes"><span class="c-libfunc">ˡi̲nputBytes</span></a> <span class="type">: Num a =&gt; Byte -&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L48">line 48</a></div>
+<div class="doc">
+<p>bytes pr:i_nputBytes spec: the program reads these Bytes, as they
+are, from its standard input (an encoded picture, a video frame).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡi̲nputBytes</span> ← <span class="c-depth0">{</span> bytes s → s <a href="extensions-process-lib-ProcessNative.xtl.html#l.i_nputBytes" class="c-libfunc">ᵖⁿi̲nputBytes</a> bytes <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.t_imeout">
+<h3><a href="#l.t_imeout"><span class="c-libfunc">ˡt̲imeout</span></a> <span class="type">: (Num a, Num b) =&gt; a -&gt; b -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L52">line 52</a></div>
+<div class="doc">
+<p>seconds pr:t_imeout spec: the program, and what it started, is ended
+when it has run this long; the run's why is then &quot;timeout&quot;.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡt̲imeout</span> ← <span class="c-depth0">{</span> seconds s → s <a href="extensions-process-lib-ProcessNative.xtl.html#l.t_imeout" class="c-libfunc">ᵖⁿt̲imeout</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> seconds <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-demos-tools.xtl.html#w4">w4</a></div>
+</div>
+<div class="item" id="l.b_ound">
+<h3><a href="#l.b_ound"><span class="c-libfunc">ˡb̲ound</span></a> <span class="type">: (Num a, Num b) =&gt; a -&gt; b -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L58">line 58</a></div>
+<div class="doc">
+<p>bytes pr:b_ound spec: how much of each output stream is kept (16 MiB
+unless set). The program may write more: the rest is read and
+dropped, and waiting for the run fails with error[cut] rather than
+give a part.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡb̲ound</span> ← <span class="c-depth0">{</span> bytes s → s <a href="extensions-process-lib-ProcessNative.xtl.html#l.b_ound" class="c-libfunc">ᵖⁿb̲ound</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> bytes <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.s_tart">
+<h3><a href="#l.s_tart"><span class="c-libfunc">ˡs̲tart</span></a> <span class="type">: Num a =&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L63">line 63</a></div>
+<div class="doc">
+<p>pr:s_tart spec: starts the program and gives the run at once;
+several may run together. Its timeout holds whether or not it is
+waited for. The spec is used up.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡs̲tart</span> ← <span class="c-depth0">{</span> s → <a href="extensions-process-lib-ProcessNative.xtl.html#l.s_tart" class="c-libfunc">ᵖⁿs̲tart</a> s <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-demos-tools.xtl.html#jobs">jobs</a></div>
+</div>
+<div class="item" id="l.d_one-3f">
+<h3><a href="#l.d_one-3f"><span class="c-libfunc">ˡd̲one?</span></a> <span class="type">: Num a =&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L66">line 66</a></div>
+<div class="doc">
+<p>pr:d_one? run: 1 when the run has finished, else 0; never waits.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡd̲one?</span> ← <span class="c-depth0">{</span> r → <a href="extensions-process-lib-ProcessNative.xtl.html#l.d_one" class="c-libfunc">ᵖⁿd̲one</a> r <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.a_ny">
+<h3><a href="#l.a_ny"><span class="c-libfunc">ˡa̲ny</span></a> <span class="type">: Num a =&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L69">line 69</a></div>
+<div class="doc">
+<p>pr:a_ny runs: waits until one of the runs has finished and gives it.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡa̲ny</span> ← <span class="c-depth0">{</span> rs → <a href="extensions-process-lib-ProcessNative.xtl.html#l.a_ny" class="c-libfunc">ᵖⁿa̲ny</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> rs <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-demos-tools.xtl.html#a">a</a>, <a href="extensions-process-demos-tools.xtl.html#b">b</a></div>
+</div>
+<div class="item" id="l.s_top">
+<h3><a href="#l.s_top"><span class="c-libfunc">ˡs̲top</span></a> <span class="type">: Num a =&gt; a -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L73">line 73</a></div>
+<div class="doc">
+<p>pr:s_top run: asks the run to end, with what it started (SIGTERM,
+then SIGKILL half a second later); gives the run, to be waited for.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡs̲top</span> ← <span class="c-depth0">{</span> r → <a href="extensions-process-lib-ProcessNative.xtl.html#l.s_top" class="c-libfunc">ᵖⁿs̲top</a> r <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="h.l_ost">
+<h3><a href="#h.l_ost"><span class="c-libfunc">ʰl̲ost</span></a> <span class="type">: Num a =&gt; (a, b) -&gt; Never</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-process-lib-Process.xtl.src.html#L77">line 77</a></div>
+<div class="doc">
+<p>private: a run that wrote more than its bound keeps is forgotten and
+is error[cut]</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰl̲ost</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>r, lost<span class="c-depth1">)</span> →
+  f ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.f_ree" class="c-libfunc">ᵖⁿf̲ree</a> r
+  <span class="c-string">&quot;cut&quot;</span> <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;the run wrote &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> lost<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; bytes more than its bound keeps (pr:b_ound)&quot;</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-lib-Process.xtl.html#h.e_nd"><span class="c-libfunc">ʰe̲nd</span></a></div>
+</div>
+<div class="item" id="h.e_nd">
+<h3><a href="#h.e_nd"><span class="c-libfunc">ʰe̲nd</span></a> <span class="type">: Num a =&gt; a -&gt; (Char, Int, Float)</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="extensions-process-lib-Process.xtl.src.html#L84">line 84</a></div>
+<div class="doc">
+<p>private: waits for a run; error[cut] when it wrote more than its
+bound. Gives (why, status, seconds).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰe̲nd</span> ← <span class="c-depth0">{</span> r →
+  status ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.w_ait" class="c-libfunc">ᵖⁿw̲ait</a> r
+  lost ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.c_ut" class="c-libfunc">ᵖⁿc̲ut</a> r
+  lost <a href="builtins.html#-3e" class="c-symbol">&gt;</a> <span class="c-number">0</span> ? <a href="extensions-process-lib-Process.xtl.html#h.l_ost" class="c-libfunc">ʰl̲ost</a> <span class="c-depth1">(</span>r, lost<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><a href="extensions-process-lib-ProcessNative.xtl.html#l.w_hy" class="c-libfunc">ᵖⁿw̲hy</a> r, status, <a href="extensions-process-lib-ProcessNative.xtl.html#l.s_econds" class="c-libfunc">ᵖⁿs̲econds</a> r<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-lib-Process.xtl.html#l.w_ait"><span class="c-libfunc">ˡw̲ait</span></a>, <a href="extensions-process-lib-Process.xtl.html#l.w_aitBytes"><span class="c-libfunc">ˡw̲aitBytes</span></a></div>
+</div>
+<div class="item" id="l.w_ait">
+<h3><a href="#l.w_ait"><span class="c-libfunc">ˡw̲ait</span></a> <span class="type">: Num a =&gt; a -&gt; (Char, Int, Char, Char, Float)</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L94">line 94</a></div>
+<div class="doc">
+<p>pr:w_ait run: waits until the run has finished and gives
+(why, status, out, err, seconds), out and err as text (bytes that
+are not UTF-8 replaced). The run is then forgotten.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡw̲ait</span> ← <span class="c-depth0">{</span> r →
+  <span class="c-depth1">(</span>why, status, secs<span class="c-depth1">)</span> ← <a href="extensions-process-lib-Process.xtl.html#h.e_nd" class="c-libfunc">ʰe̲nd</a> r
+  out ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.o_ut" class="c-libfunc">ᵖⁿo̲ut</a> r
+  err ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.e_rr" class="c-libfunc">ᵖⁿe̲rr</a> r
+  _ ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.f_ree" class="c-libfunc">ᵖⁿf̲ree</a> r
+  <span class="c-depth1">(</span>why, status, out, err, secs<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-lib-Process.xtl.html#l.r_un"><span class="c-libfunc">ˡr̲un</span></a>, <a href="extensions-process-demos-tools.xtl.html#wa">wa</a>, <a href="extensions-process-demos-tools.xtl.html#wb">wb</a>, <a href="extensions-process-demos-tools.xtl.html#wc">wc</a></div>
+</div>
+<div class="item" id="l.w_aitBytes">
+<h3><a href="#l.w_aitBytes"><span class="c-libfunc">ˡw̲aitBytes</span></a> <span class="type">: Num a =&gt; a -&gt; (Char, Int, Byte, Byte, Float)</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L104">line 104</a></div>
+<div class="doc">
+<p>pr:w_aitBytes run: as pr:w_ait, with out and err as Byte vectors,
+exactly what the program wrote.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡw̲aitBytes</span> ← <span class="c-depth0">{</span> r →
+  <span class="c-depth1">(</span>why, status, secs<span class="c-depth1">)</span> ← <a href="extensions-process-lib-Process.xtl.html#h.e_nd" class="c-libfunc">ʰe̲nd</a> r
+  out ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.o_utBytes" class="c-libfunc">ᵖⁿo̲utBytes</a> r
+  err ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.e_rrBytes" class="c-libfunc">ᵖⁿe̲rrBytes</a> r
+  _ ← <a href="extensions-process-lib-ProcessNative.xtl.html#l.f_ree" class="c-libfunc">ᵖⁿf̲ree</a> r
+  <span class="c-depth1">(</span>why, status, out, err, secs<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-lib-Process.xtl.html#l.r_unBytes"><span class="c-libfunc">ˡr̲unBytes</span></a></div>
+</div>
+<div class="item" id="l.r_un">
+<h3><a href="#l.r_un"><span class="c-libfunc">ˡr̲un</span></a> <span class="type">: Num a =&gt; a -&gt; (Char, Int, Char, Char, Float)</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L114">line 114</a></div>
+<div class="doc">
+<p>pr:r_un spec: starts the program and waits for it:
+(why, status, out, err, seconds).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡr̲un</span> ← <span class="c-depth0">{</span> s → <a href="extensions-process-lib-Process.xtl.html#l.w_ait" class="c-libfunc">ˡw̲ait</a> <a href="extensions-process-lib-ProcessNative.xtl.html#l.s_tart" class="c-libfunc">ᵖⁿs̲tart</a> s <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-lib-Process.xtl.html#l.o_utput"><span class="c-libfunc">ˡo̲utput</span></a>, <a href="extensions-process-demos-tools.xtl.html#why">why</a>, <a href="extensions-process-demos-tools.xtl.html#w2">w2</a>, <a href="extensions-process-demos-tools.xtl.html#w3">w3</a>, <a href="extensions-process-demos-tools.xtl.html#w4">w4</a></div>
+</div>
+<div class="item" id="l.r_unBytes">
+<h3><a href="#l.r_unBytes"><span class="c-libfunc">ˡr̲unBytes</span></a> <span class="type">: Num a =&gt; a -&gt; (Char, Int, Byte, Byte, Float)</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L117">line 117</a></div>
+<div class="doc">
+<p>pr:r_unBytes spec: as pr:r_un, with out and err as Byte vectors.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡr̲unBytes</span> ← <span class="c-depth0">{</span> s → <a href="extensions-process-lib-Process.xtl.html#l.w_aitBytes" class="c-libfunc">ˡw̲aitBytes</a> <a href="extensions-process-lib-ProcessNative.xtl.html#l.s_tart" class="c-libfunc">ᵖⁿs̲tart</a> s <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.o_utput">
+<h3><a href="#l.o_utput"><span class="c-libfunc">ˡo̲utput</span></a> <span class="type">: Num a =&gt; a -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L122">line 122</a></div>
+<div class="doc">
+<p>pr:o_utput spec: runs the program and gives what it wrote to
+standard output; a run that did not exit with status 0 is
+error[failed], with how it ended and what it wrote to standard error.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡo̲utput</span> ← <span class="c-depth0">{</span> s →
+  <span class="c-depth1">(</span>why, status, out, err, secs<span class="c-depth1">)</span> ← <a href="extensions-process-lib-Process.xtl.html#l.r_un" class="c-libfunc">ˡr̲un</a> s
+  <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> <span class="c-depth1">(</span>why <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-string">&quot;exit&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> status <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <span class="c-string">&quot;failed&quot;</span> <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;the program ended by &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> why <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; with status &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> status<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> err
+  out
+<span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.e_nv-3f">
+<h3><a href="#l.e_nv-3f"><span class="c-libfunc">ˡe̲nv?</span></a> <span class="type">: Char -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L130">line 130</a></div>
+<div class="doc">
+<p>pr:e_nv? name: 1 when the environment variable is set (even to
+nothing), else 0.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡe̲nv?</span> ← <span class="c-depth0">{</span> name → <a href="extensions-process-lib-ProcessNative.xtl.html#l.h_as" class="c-libfunc">ᵖⁿh̲as</a> name <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.e_nv">
+<h3><a href="#l.e_nv"><span class="c-libfunc">ˡe̲nv</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L134">line 134</a></div>
+<div class="doc">
+<p>pr:e_nv name: the value of an environment variable; error[no-env]
+when it is not set.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡe̲nv</span> ← <span class="c-depth0">{</span> name →
+  <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> <a href="extensions-process-lib-ProcessNative.xtl.html#l.h_as" class="c-libfunc">ᵖⁿh̲as</a> name ? <span class="c-string">&quot;no-env&quot;</span> <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;the environment variable &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> name <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; is not set&quot;</span>
+  <a href="extensions-process-lib-ProcessNative.xtl.html#l.e_nv" class="c-libfunc">ᵖⁿe̲nv</a> name
+<span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.e_nvOr">
+<h3><a href="#l.e_nvOr"><span class="c-libfunc">ˡe̲nvOr</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L141">line 141</a></div>
+<div class="doc">
+<p>default pr:e_nvOr name: the variable's value, or the default when it
+is not set.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡe̲nvOr</span> ← <span class="c-depth0">{</span> default name →
+  <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> <a href="extensions-process-lib-ProcessNative.xtl.html#l.h_as" class="c-libfunc">ᵖⁿh̲as</a> name ? default
+  <a href="extensions-process-lib-ProcessNative.xtl.html#l.e_nv" class="c-libfunc">ᵖⁿe̲nv</a> name
+<span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.f_ind">
+<h3><a href="#l.f_ind"><span class="c-libfunc">ˡf̲ind</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L148">line 148</a></div>
+<div class="doc">
+<p>pr:f_ind name: the path of the program a name finds on PATH (a path
+with a / is itself); the empty text when there is none.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡf̲ind</span> ← <span class="c-depth0">{</span> name → <a href="extensions-process-lib-ProcessNative.xtl.html#l.w_hich" class="c-libfunc">ᵖⁿw̲hich</a> name <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-demos-tools.xtl.src.html#L8">extensions/process/demos/tools.xtl:8</a></div>
+</div>
+<div class="item" id="l.t_emp">
+<h3><a href="#l.t_emp"><span class="c-libfunc">ˡt̲emp</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L153">line 153</a></div>
+<div class="doc">
+<p>pr:t_emp prefix: makes a new directory under the system's temporary
+directory, its name beginning with the prefix, readable by its owner
+only; gives its path.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡt̲emp</span> ← <span class="c-depth0">{</span> prefix → <a href="extensions-process-lib-ProcessNative.xtl.html#l.t_emp" class="c-libfunc">ᵖⁿt̲emp</a> prefix <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.c_lear">
+<h3><a href="#l.c_lear"><span class="c-libfunc">ˡc̲lear</span></a> <span class="type">: Char -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L157">line 157</a></div>
+<div class="doc">
+<p>pr:c_lear path: removes a directory pr:t_emp made in this run, with
+everything in it; any other path is error[not-temp]. Gives 1.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡc̲lear</span> ← <span class="c-depth0">{</span> path → <a href="extensions-process-lib-ProcessNative.xtl.html#l.c_lear" class="c-libfunc">ᵖⁿc̲lear</a> path <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.k_ept">
+<h3><a href="#l.k_ept"><span class="c-libfunc">ˡk̲ept</span></a> <span class="type">: Unit -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L162">line 162</a></div>
+<div class="doc">
+<p>pr:k_ept @: how many specs, runs and finished runs the extension
+keeps, and how many programs are alive: 0 0 0 0 when every spec was
+started and every run waited for.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡk̲ept</span> ← <span class="c-depth0">{</span> @ → <a href="extensions-process-lib-ProcessNative.xtl.html#l.k_ept" class="c-libfunc">ᵖⁿk̲ept</a> @ <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="extensions-process-demos-tools.xtl.src.html#L41">extensions/process/demos/tools.xtl:41</a></div>
+</div>
+<div class="item" id="l.l_ive">
+<h3><a href="#l.l_ive"><span class="c-libfunc">ˡl̲ive</span></a> <span class="type">: Unit -&gt; Int</span></h3>
+<div class="meta">function &middot; <a href="extensions-process-lib-Process.xtl.src.html#L166">line 166</a></div>
+<div class="doc">
+<p>pr:l_ive @: how many started programs have not ended and been
+collected.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ˡl̲ive</span> ← <span class="c-depth0">{</span> @ → <span class="c-number">4</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="extensions-process-lib-ProcessNative.xtl.html#l.k_ept" class="c-libfunc">ᵖⁿk̲ept</a> @ <span class="c-depth0">}</span></pre>
+</div>
+<div class="item" id="l.package">
+<h3><a href="#l.package">ˡpackage</a> <span class="type">: Char</span></h3>
+<div class="meta">value &middot; <a href="extensions-process-lib-Process.xtl.src.html#L169">line 169</a></div>
+<div class="doc">
+<p>The native package behind these functions.</p>
+</div>
+<pre class="code">ˡpackage ← <span class="c-string">&quot;process&quot;</span></pre>
+</div>
+</main>
+</body>
+</html>

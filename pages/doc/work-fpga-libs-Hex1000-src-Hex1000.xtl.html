@@ -129,6 +129,15 @@
 <ul>
 <li><a href="extensions-linalg-lib-Linalg.xtl.html">Linalg.xtl</a></li>
 </ul>
+<h3>extensions/process/demos/</h3>
+<ul>
+<li><a href="extensions-process-demos-tools.xtl.html">tools.xtl</a></li>
+</ul>
+<h3>extensions/process/lib/</h3>
+<ul>
+<li><a href="extensions-process-lib-Process.xtl.html">Process.xtl</a></li>
+<li><a href="extensions-process-lib-ProcessNative.xtl.html">ProcessNative.xtl</a></li>
+</ul>
 <h3>extensions/scene/demos/</h3>
 <ul>
 <li><a href="extensions-scene-demos-cube.xtl.html">cube.xtl</a></li>
@@ -1054,7 +1063,7 @@ column.</p>
 <div class="uses">Used in: <a href="work-fpga-libs-Hex1000-src-Hex1000.xtl.html#l.b_oard"><span class="c-libfunc">ˡb̲oard</span></a></div>
 </div>
 <div class="item" id="l.g_lue">
-<h3><a href="#l.g_lue"><span class="c-libfunc">ˡg̲lue</span></a> <span class="type">: (Truthy a, Ord a, Num b, Truthy b, Any c, Num d, Truthy d) =&gt; ((Int, Int, Int, Int, a, Int, b, a, c), Int, b, a) -&gt; (Int, Int, Int, Int, d, Int, b, a, b)</span></h3>
+<h3><a href="#l.g_lue"><span class="c-libfunc">ˡg̲lue</span></a> <span class="type">: (Truthy a, Ord a, Num b, Truthy b, Any c) =&gt; ((Int, Int, Int, Int, a, Int, b, a, c), Int, b, a) -&gt; (Int, Int, Int, Int, Int, Int, b, a, b)</span></h3>
 <div class="meta">function &middot; <a href="work-fpga-libs-Hex1000-src-Hex1000.xtl.src.html#L533">line 533</a></div>
 <div class="doc">
 <p>g_lue (g, c, o, r): the glue's next state, given the character c
@@ -1082,7 +1091,7 @@ latches O when R p rises; R0 rising completes a frame.</p>
 <div class="uses">Used in: <a href="work-fpga-libs-Hex1000-src-Hex1000.xtl.html#l.b_oard"><span class="c-libfunc">ˡb̲oard</span></a></div>
 </div>
 <div class="item" id="l.b_oard">
-<h3><a href="#l.b_oard"><span class="c-libfunc">ˡb̲oard</span></a> <span class="type">: (Any a, Num b, Truthy b) =&gt; Int -&gt; ((Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int), (Int, Int, Int, Int, Int, Int, Int, Int, a), Int) -&gt; ((Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int), (Int, Int, Int, Int, b, Int, Int, Int, Int))</span></h3>
+<h3><a href="#l.b_oard"><span class="c-libfunc">ˡb̲oard</span></a> <span class="type">: Any a =&gt; Int -&gt; ((Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int), (Int, Int, Int, Int, Int, Int, Int, Int, a), Int) -&gt; ((Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int, Int), (Int, Int, Int, Int, Int, Int, Int, Int, Int))</span></h3>
 <div class="meta">function &middot; <a href="work-fpga-libs-Hex1000-src-Hex1000.xtl.src.html#L554">line 554</a></div>
 <div class="doc">
 <p>rom b_oard (st, g, c): one clock of the board, (the machine's state,

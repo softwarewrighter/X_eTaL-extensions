@@ -1,0 +1,1 @@
+VE3 done: the image extension keeps alpha (im:r_eadAlpha, h by w by 4), writes 16 bits a channel (im:w_rite16!), and reads and writes OpenEXR floats (im:w_rite! with .exr); im:d_epth; im:r_ead keeps a 16-bit file's levels; a JPEG with alpha is refused. By addition. Follow-up 94f50f27 fixed the page crates' counts of hello's functions.

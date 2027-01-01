@@ -1059,21 +1059,25 @@ The queued saga: `.agentrail-queue/tensors/` (`agentrail --saga
 
 ## Saga 21 -- X_eTaL-VizForge's asks
 
-Worked 2027-01-01 from `../X_eTaL-VizForge/docs/asks/X_eTaL-extensions.md`
+Worked 2026-12-31 from `../X_eTaL-VizForge/docs/asks/X_eTaL-extensions.md`
 (as of its X_eTaL-extensions pin 4eeba00), in a lane of its own
 (`lane/vizforge-asks`), each ask a step added to the active saga and
 closed there (`agentrail close`), in the order of least risk. This
 table is the ledger of those asks: VizForge marks its own rows, not
-this repository.
+this repository. The number 53 is held by two finished steps, this
+saga's `053-vizforge-ve5-host-crates` and the repin
+`053-xetal-repin-b5587e34`, added in two places the same hour: each is
+named by its slug (`agentrail renumber --step` would move one; left
+for the user).
 
 | Ask | What | Here |
 | --- | ---- | ---- |
 | VE5 | a documented way for a host in another repository to share X_eTaL's crates with the bridge | step 53, done (a83195fa) |
-| VE4 | an error code an extension chooses | step 54, done (04481670) |
-| VE2 | bytes across ABI V1 | step 55, done (c37ab3bc) |
-| VE1 | a general process extension | step 56, done (709b1e05) |
-| VE3 | the image extension: alpha, 16 bits a channel, a float format | step 57, done (6000c076) |
-| VE6 | files of bytes through the bridge's store (filed while the lane ran) | step 58, done (a2d97c3d) |
+| VE4 | an error code an extension chooses | step 54, done (5514f349) |
+| VE2 | bytes across ABI V1 | step 55, done (b958fa81) |
+| VE1 | a general process extension | step 56, done (8ea9a564) |
+| VE3 | the image extension: alpha, 16 bits a channel, a float format | step 57, done (b939cd0d) |
+| VE6 | files of bytes through the bridge's store (filed while the lane ran) | step 58, done (313ac8d3) |
 
 | # | Step slug | Delivers |
 | - | --------- | -------- |
@@ -1085,13 +1089,15 @@ this repository.
 | 58 | vizforge-ve6-byte-files | `ExtStore` passes `get_bytes` and `put_bytes` to the store it wraps for a path that is not `ext:` (they fell back on the defaults of a store that keeps text, so `[]B_PUT` wrote 21 bytes of marked text for 6 bytes and `[]B_GET` refused a file that is not UTF-8); a facade read as bytes is its text; `crates/xetal-ext-bridge/tests/files.rs` and the golden `hello-byte-file` (the ask's repro under `xetal-x`) |
 
 No recording was made in this lane (rule 12: the site shows
-recordings): the new extension's and functions' recordings wait for a
-machine with the recording tools. `pages/` was not rebuilt either:
-`scripts/hex1000.sh` stops `just pages` and `check-pages` while the
-evaluator pins of X_eTaL-hex1000 and of this repository differ and the
-pair is not in `HEX1000_REVIEWED` (so on main before the lane too), and
-that review needs Blender. Whoever rebuilds the site next picks up
-these steps' facade pages.
+recordings): the process extension's demo and the new functions have
+none, and wait for a machine with the recording tools. `pages/` was
+rebuilt at the lane's end (`just pages`), once the evaluator pins of
+X_eTaL-hex1000 and of this repository were a reviewed pair again
+(`HEX1000_REVIEWED`; `scripts/hex1000.sh` stops the build otherwise,
+and did through most of the lane): the catalog gains process with no
+recording, the documentation site the new facades, and with them what
+the two repins before had left unbuilt. The literate pages were not
+rebuilt (no Emacs there) and are as they were.
 
 What the lane's container could not check, and what it found: the
 blender goldens and cell's `cell-models` need Blender (20 and 1

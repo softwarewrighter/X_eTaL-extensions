@@ -129,6 +129,15 @@
 <ul>
 <li><a href="extensions-linalg-lib-Linalg.xtl.html">Linalg.xtl</a></li>
 </ul>
+<h3>extensions/process/demos/</h3>
+<ul>
+<li><a href="extensions-process-demos-tools.xtl.html">tools.xtl</a></li>
+</ul>
+<h3>extensions/process/lib/</h3>
+<ul>
+<li><a href="extensions-process-lib-Process.xtl.html">Process.xtl</a></li>
+<li><a href="extensions-process-lib-ProcessNative.xtl.html">ProcessNative.xtl</a></li>
+</ul>
 <h3>extensions/scene/demos/</h3>
 <ul>
 <li><a href="extensions-scene-demos-cube.xtl.html">cube.xtl</a></li>
@@ -503,7 +512,7 @@ heights 3 to 12; the phase shifts them</p>
 <div class="uses">Used in: <a href="extensions-scene-demos-voxels-chunk.xtl.html#h">h</a>, <a href="extensions-scene-demos-voxels-faces.xtl.html#b">b</a>, <a href="extensions-scene-demos-voxels-solid.xtl.html#f">f</a></div>
 </div>
 <div class="item" id="l.c_hunk">
-<h3><a href="#l.c_hunk"><span class="c-libfunc">ˡc̲hunk</span></a> <span class="type">: (Num a, Truthy a) =&gt; Int -&gt; a</span></h3>
+<h3><a href="#l.c_hunk"><span class="c-libfunc">ˡc̲hunk</span></a> <span class="type">: Int -&gt; Int</span></h3>
 <div class="meta">function &middot; <a href="extensions-scene-demos-Voxels.xtl.src.html#L74">line 74</a></div>
 <div class="doc">
 <p>vx:c_hunk h: the chunk on a height field h (x by z): grass on top,
@@ -533,7 +542,7 @@ stands above the water</p>
 <div class="uses">Used in: <a href="extensions-scene-demos-voxels-chunk.xtl.html#b">b</a>, <a href="extensions-scene-demos-voxels-faces.xtl.html#b">b</a>, <a href="extensions-scene-demos-voxels-solid.xtl.html#f">f</a></div>
 </div>
 <div class="item" id="l.c_ounts">
-<h3><a href="#l.c_ounts"><span class="c-libfunc">ˡc̲ounts</span></a> <span class="type">: (Num a, Truthy a) =&gt; Int -&gt; a</span></h3>
+<h3><a href="#l.c_ounts"><span class="c-libfunc">ˡc̲ounts</span></a> <span class="type">: Int -&gt; Int</span></h3>
 <div class="meta">function &middot; <a href="extensions-scene-demos-Voxels.xtl.src.html#L95">line 95</a></div>
 <div class="doc">
 <p>vx:c_ounts b: how many of each block, air first</p>
@@ -597,7 +606,7 @@ column, then the block there picked by comparing heights</p>
 <div class="uses">Used in: <a href="extensions-scene-demos-Voxels.xtl.html#l.e_xposed"><span class="c-libfunc">ˡe̲xposed</span></a></div>
 </div>
 <div class="item" id="l.s_olid">
-<h3><a href="#l.s_olid"><span class="c-libfunc">ˡs̲olid</span></a> <span class="type">: (Num a, Num b, Truthy b) =&gt; a -&gt; b</span></h3>
+<h3><a href="#l.s_olid"><span class="c-libfunc">ˡs̲olid</span></a> <span class="type">: Num a =&gt; a -&gt; Int</span></h3>
 <div class="meta">function &middot; <a href="extensions-scene-demos-Voxels.xtl.src.html#L120">line 120</a></div>
 <div class="doc">
 <p>a solid block is any but air and water</p>
@@ -667,7 +676,7 @@ block -- the six directions' exposed faces, then water's surface</p>
 <div class="uses">Used in: <a href="extensions-scene-demos-voxels-faces.xtl.src.html#L17">extensions/scene/demos/voxels-faces.xtl:17</a>, <a href="extensions-scene-demos-voxels-faces.xtl.src.html#L18">extensions/scene/demos/voxels-faces.xtl:18</a>, <a href="extensions-scene-demos-voxels-faces.xtl.src.html#L19">extensions/scene/demos/voxels-faces.xtl:19</a>, <a href="extensions-scene-demos-voxels-faces.xtl.src.html#L20">extensions/scene/demos/voxels-faces.xtl:20</a>, <a href="extensions-scene-demos-voxels-faces.xtl.html#f">f</a>, <a href="extensions-scene-demos-voxels-solid.xtl.html#f">f</a></div>
 </div>
 <div class="item" id="l.c_ount">
-<h3><a href="#l.c_ount"><span class="c-libfunc">ˡc̲ount</span></a> <span class="type">: (Num a, Truthy a) =&gt; Int -&gt; a</span></h3>
+<h3><a href="#l.c_ount"><span class="c-libfunc">ˡc̲ount</span></a> <span class="type">: Int -&gt; Int</span></h3>
 <div class="meta">function &middot; <a href="extensions-scene-demos-Voxels.xtl.src.html#L165">line 165</a></div>
 <div class="doc">
 <p>vx:c_ount f: how many faces in each direction (west east down up
@@ -829,7 +838,7 @@ value noise -- every 16, 8 and 4 blocks -- from 4 to 29 (seeded)</p>
 <div class="uses">Used in: <a href="extensions-scene-demos-Voxels.xtl.html#l.t_errain"><span class="c-libfunc">ˡt̲errain</span></a>, <a href="extensions-scene-demos-Voxels.xtl.html#l.w_orldFaces"><span class="c-libfunc">ˡw̲orldFaces</span></a>, <a href="extensions-scene-demos-Voxels.xtl.html#cc">cc</a></div>
 </div>
 <div class="item" id="l.t_errain">
-<h3><a href="#l.t_errain"><span class="c-libfunc">ˡt̲errain</span></a> <span class="type">: (Num a, Truthy a) =&gt; Int -&gt; a</span></h3>
+<h3><a href="#l.t_errain"><span class="c-libfunc">ˡt̲errain</span></a> <span class="type">: Int -&gt; Int</span></h3>
 <div class="meta">function &middot; <a href="extensions-scene-demos-Voxels.xtl.src.html#L248">line 248</a></div>
 <div class="doc">
 <p>vx:t_errain h: the world on a height field h (nx by nz), 32 tall:

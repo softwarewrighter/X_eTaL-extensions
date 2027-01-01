@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>extensions/process/lib/ProcessNative.xtl - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>extensions/audio/demos/</h3>
+<ul>
+<li><a href="extensions-audio-demos-Instruments.xtl.html">Instruments.xtl</a></li>
+<li><a href="extensions-audio-demos-scope.xtl.html">scope.xtl</a></li>
+<li><a href="extensions-audio-demos-spectrum.xtl.html">spectrum.xtl</a></li>
+<li><a href="extensions-audio-demos-synth.xtl.html">synth.xtl</a></li>
+</ul>
+<h3>extensions/audio/lib/</h3>
+<ul>
+<li><a href="extensions-audio-lib-Audio.xtl.html">Audio.xtl</a></li>
+</ul>
+<h3>extensions/blender/demos/</h3>
+<ul>
+<li><a href="extensions-blender-demos-city-preview.xtl.html">city-preview.xtl</a></li>
+<li><a href="extensions-blender-demos-city.xtl.html">city.xtl</a></li>
+<li><a href="extensions-blender-demos-cosy.xtl.html">cosy.xtl</a></li>
+<li><a href="extensions-blender-demos-CosyLogo.xtl.html">CosyLogo.xtl</a></li>
+<li><a href="extensions-blender-demos-cubes.xtl.html">cubes.xtl</a></li>
+<li><a href="extensions-blender-demos-game-assets.xtl.html">game-assets.xtl</a></li>
+<li><a href="extensions-blender-demos-gpu-build.xtl.html">gpu-build.xtl</a></li>
+<li><a href="extensions-blender-demos-gpu-run.xtl.html">gpu-run.xtl</a></li>
+<li><a href="extensions-blender-demos-GpuBuild.xtl.html">GpuBuild.xtl</a></li>
+<li><a href="extensions-blender-demos-GpuRun.xtl.html">GpuRun.xtl</a></li>
+<li><a href="extensions-blender-demos-hello.xtl.html">hello.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-build.xtl.html">hex-build.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-keys-leds-build.xtl.html">hex-keys-leds-build.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-keys-leds-run.xtl.html">hex-keys-leds-run.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-pc.xtl.html">hex-pc.xtl</a></li>
+<li><a href="extensions-blender-demos-hex-run.xtl.html">hex-run.xtl</a></li>
+<li><a href="extensions-blender-demos-HexBuild.xtl.html">HexBuild.xtl</a></li>
+<li><a href="extensions-blender-demos-HexRun.xtl.html">HexRun.xtl</a></li>
+<li><a href="extensions-blender-demos-KeysBuild.xtl.html">KeysBuild.xtl</a></li>
+<li><a href="extensions-blender-demos-KeysRun.xtl.html">KeysRun.xtl</a></li>
+<li><a href="extensions-blender-demos-matmul-fly.xtl.html">matmul-fly.xtl</a></li>
+<li><a href="extensions-blender-demos-matmul-steps.xtl.html">matmul-steps.xtl</a></li>
+<li><a href="extensions-blender-demos-Matmul.xtl.html">Matmul.xtl</a></li>
+<li><a href="extensions-blender-demos-MatmulFly.xtl.html">MatmulFly.xtl</a></li>
+<li><a href="extensions-blender-demos-NeonCity.xtl.html">NeonCity.xtl</a></li>
+<li><a href="extensions-blender-demos-PcWalk.xtl.html">PcWalk.xtl</a></li>
+<li><a href="extensions-blender-demos-relu-softmax.xtl.html">relu-softmax.xtl</a></li>
+<li><a href="extensions-blender-demos-ReluSoftmax.xtl.html">ReluSoftmax.xtl</a></li>
+<li><a href="extensions-blender-demos-Sizes.xtl.html">Sizes.xtl</a></li>
+<li><a href="extensions-blender-demos-td-models.xtl.html">td-models.xtl</a></li>
+<li><a href="extensions-blender-demos-Td.xtl.html">Td.xtl</a></li>
+<li><a href="extensions-blender-demos-Vcd.xtl.html">Vcd.xtl</a></li>
+</ul>
+<h3>extensions/blender/lib/</h3>
+<ul>
+<li><a href="extensions-blender-lib-Blender.xtl.html">Blender.xtl</a></li>
+<li><a href="extensions-blender-lib-Bpy.xtl.html">Bpy.xtl</a></li>
+<li><a href="extensions-blender-lib-Cycles.xtl.html">Cycles.xtl</a></li>
+<li><a href="extensions-blender-lib-Video.xtl.html">Video.xtl</a></li>
+</ul>
+<h3>extensions/canvas/demos/</h3>
+<ul>
+<li><a href="extensions-canvas-demos-life.xtl.html">life.xtl</a></li>
+</ul>
+<h3>extensions/canvas/lib/</h3>
+<ul>
+<li><a href="extensions-canvas-lib-Canvas.xtl.html">Canvas.xtl</a></li>
+</ul>
+<h3>extensions/cell/demos/</h3>
+<ul>
+<li><a href="extensions-cell-demos-models.xtl.html">models.xtl</a></li>
+<li><a href="extensions-cell-demos-pick.xtl.html">pick.xtl</a></li>
+<li><a href="extensions-cell-demos-solder.xtl.html">solder.xtl</a></li>
+</ul>
+<h3>extensions/cell/lib/</h3>
+<ul>
+<li><a href="extensions-cell-lib-Cell.xtl.html">Cell.xtl</a></li>
+<li><a href="extensions-cell-lib-CellModels.xtl.html">CellModels.xtl</a></li>
+<li><a href="extensions-cell-lib-CellPlan.xtl.html">CellPlan.xtl</a></li>
+</ul>
+<h3>extensions/clock/demos/</h3>
+<ul>
+<li><a href="extensions-clock-demos-bridge-cost.xtl.html">bridge-cost.xtl</a></li>
+</ul>
+<h3>extensions/clock/lib/</h3>
+<ul>
+<li><a href="extensions-clock-lib-Clock.xtl.html">Clock.xtl</a></li>
+</ul>
+<h3>extensions/digest/lib/</h3>
+<ul>
+<li><a href="extensions-digest-lib-Digest.xtl.html">Digest.xtl</a></li>
+</ul>
+<h3>extensions/hello/demos/</h3>
+<ul>
+<li><a href="extensions-hello-demos-tour.xtl.html">tour.xtl</a></li>
+</ul>
+<h3>extensions/hello/lib/</h3>
+<ul>
+<li><a href="extensions-hello-lib-Hello.xtl.html">Hello.xtl</a></li>
+</ul>
+<h3>extensions/http/demos/</h3>
+<ul>
+<li><a href="extensions-http-demos-quakes-live.xtl.html">quakes-live.xtl</a></li>
+<li><a href="extensions-http-demos-quakes.xtl.html">quakes.xtl</a></li>
+<li><a href="extensions-http-demos-Seismic.xtl.html">Seismic.xtl</a></li>
+</ul>
+<h3>extensions/http/lib/</h3>
+<ul>
+<li><a href="extensions-http-lib-Http.xtl.html">Http.xtl</a></li>
+</ul>
+<h3>extensions/image/demos/</h3>
+<ul>
+<li><a href="extensions-image-demos-photo-lab.xtl.html">photo-lab.xtl</a></li>
+</ul>
+<h3>extensions/image/lib/</h3>
+<ul>
+<li><a href="extensions-image-lib-Image.xtl.html">Image.xtl</a></li>
+</ul>
+<h3>extensions/linalg/lib/</h3>
+<ul>
+<li><a href="extensions-linalg-lib-Linalg.xtl.html">Linalg.xtl</a></li>
+</ul>
+<h3>extensions/process/demos/</h3>
+<ul>
+<li><a href="extensions-process-demos-tools.xtl.html">tools.xtl</a></li>
+</ul>
+<h3>extensions/process/lib/</h3>
+<ul>
+<li><a href="extensions-process-lib-Process.xtl.html">Process.xtl</a></li>
+<li><a href="extensions-process-lib-ProcessNative.xtl.html">ProcessNative.xtl</a></li>
+</ul>
+<h3>extensions/scene/demos/</h3>
+<ul>
+<li><a href="extensions-scene-demos-cube.xtl.html">cube.xtl</a></li>
+<li><a href="extensions-scene-demos-Endless.xtl.html">Endless.xtl</a></li>
+<li><a href="extensions-scene-demos-Play.xtl.html">Play.xtl</a></li>
+<li><a href="extensions-scene-demos-Rubik.xtl.html">Rubik.xtl</a></li>
+<li><a href="extensions-scene-demos-RubikPlay.xtl.html">RubikPlay.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-chunk.xtl.html">voxels-chunk.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-dig.xtl.html">voxels-dig.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-endless.xtl.html">voxels-endless.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-faces.xtl.html">voxels-faces.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-fly.xtl.html">voxels-fly.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-game.xtl.html">voxels-game.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-light.xtl.html">voxels-light.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-rubik-buttons.xtl.html">voxels-rubik-buttons.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-rubik-solve.xtl.html">voxels-rubik-solve.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-rubik-turn.xtl.html">voxels-rubik-turn.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-rubik.xtl.html">voxels-rubik.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-solid.xtl.html">voxels-solid.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-walk.xtl.html">voxels-walk.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-water.xtl.html">voxels-water.xtl</a></li>
+<li><a href="extensions-scene-demos-voxels-world.xtl.html">voxels-world.xtl</a></li>
+<li><a href="extensions-scene-demos-Voxels.xtl.html">Voxels.xtl</a></li>
+</ul>
+<h3>extensions/scene/lib/</h3>
+<ul>
+<li><a href="extensions-scene-lib-Scene.xtl.html">Scene.xtl</a></li>
+</ul>
+<h3>extensions/sqlite/demos/</h3>
+<ul>
+<li><a href="extensions-sqlite-demos-notebook.xtl.html">notebook.xtl</a></li>
+</ul>
+<h3>extensions/sqlite/lib/</h3>
+<ul>
+<li><a href="extensions-sqlite-lib-Sqlite.xtl.html">Sqlite.xtl</a></li>
+</ul>
+<h3>extensions/three/demos/</h3>
+<ul>
+<li><a href="extensions-three-demos-city.xtl.html">city.xtl</a></li>
+</ul>
+<h3>extensions/three/lib/</h3>
+<ul>
+<li><a href="extensions-three-lib-Three.xtl.html">Three.xtl</a></li>
+</ul>
+<h3>extensions/web/demos/</h3>
+<ul>
+<li><a href="extensions-web-demos-life.xtl.html">life.xtl</a></li>
+<li><a href="extensions-web-demos-todomvc.xtl.html">todomvc.xtl</a></li>
+</ul>
+<h3>extensions/web/lib/</h3>
+<ul>
+<li><a href="extensions-web-lib-Web.xtl.html">Web.xtl</a></li>
+</ul>
+<h3>lib/</h3>
+<ul>
+<li><a href="lib-Ffi.xtlm.html">Ffi.xtlm</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-Stats.xtl.html">Stats.xtl</a></li>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<h3>work/fpga/libs/Hex1000/src/</h3>
+<ul>
+<li><a href="work-fpga-libs-Hex1000-src-Hex1000.xtl.html">Hex1000.xtl</a></li>
+</ul>
+<h3>work/fpga/libs/Radix/src/</h3>
+<ul>
+<li><a href="work-fpga-libs-Radix-src-Radix.xtl.html">Radix.xtl</a></li>
+</ul>
+<h3>work/gpu/libs/Accel/src/</h3>
+<ul>
+<li><a href="work-gpu-libs-Accel-src-Accel.xtl.html">Accel.xtl</a></li>
+</ul>
+<h3>work/hex1000/libs/Front/src/</h3>
+<ul>
+<li><a href="work-hex1000-libs-Front-src-Front.xtl.html">Front.xtl</a></li>
+</ul>
+<h3>work/hex1000/libs/Panel/src/</h3>
+<ul>
+<li><a href="work-hex1000-libs-Panel-src-Panel.xtl.html">Panel.xtl</a></li>
+</ul>
+<h3>work/libraries/libs/Eigencube/src/</h3>
+<ul>
+<li><a href="work-libraries-libs-Eigencube-src-Eigencube.xtl.html">Eigencube.xtl</a></li>
+</ul>
+<h3>work/libraries/libs/Strings/src/</h3>
+<ul>
+<li><a href="work-libraries-libs-Strings-src-Strings.xtl.html">Strings.xtl</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li class="item"><a href="#L13"><span class="c-libfunc">ˡs̲pec</span></a></li>
+<li class="item"><a href="#L15"><span class="c-libfunc">ˡa̲rgs</span></a></li>
+<li class="item"><a href="#L18"><span class="c-libfunc">ˡl̲engths</span></a></li>
+<li class="item"><a href="#L20"><span class="c-libfunc">ˡd̲ir</span></a></li>
+<li class="item"><a href="#L22"><span class="c-libfunc">ˡs̲et</span></a></li>
+<li class="item"><a href="#L24"><span class="c-libfunc">ˡu̲nset</span></a></li>
+<li class="item"><a href="#L26"><span class="c-libfunc">ˡi̲nput</span></a></li>
+<li class="item"><a href="#L28"><span class="c-libfunc">ˡi̲nputBytes</span></a></li>
+<li class="item"><a href="#L30"><span class="c-libfunc">ˡt̲imeout</span></a></li>
+<li class="item"><a href="#L32"><span class="c-libfunc">ˡb̲ound</span></a></li>
+<li class="item"><a href="#L34"><span class="c-libfunc">ˡs̲tart</span></a></li>
+<li class="item"><a href="#L36"><span class="c-libfunc">ˡd̲one</span></a></li>
+<li class="item"><a href="#L38"><span class="c-libfunc">ˡa̲ny</span></a></li>
+<li class="item"><a href="#L40"><span class="c-libfunc">ˡw̲ait</span></a></li>
+<li class="item"><a href="#L42"><span class="c-libfunc">ˡs̲top</span></a></li>
+<li class="item"><a href="#L44"><span class="c-libfunc">ˡw̲hy</span></a></li>
+<li class="item"><a href="#L46"><span class="c-libfunc">ˡs̲tatus</span></a></li>
+<li class="item"><a href="#L48"><span class="c-libfunc">ˡo̲ut</span></a></li>
+<li class="item"><a href="#L50"><span class="c-libfunc">ˡe̲rr</span></a></li>
+<li class="item"><a href="#L52"><span class="c-libfunc">ˡo̲utBytes</span></a></li>
+<li class="item"><a href="#L54"><span class="c-libfunc">ˡe̲rrBytes</span></a></li>
+<li class="item"><a href="#L56"><span class="c-libfunc">ˡc̲ut</span></a></li>
+<li class="item"><a href="#L58"><span class="c-libfunc">ˡs̲econds</span></a></li>
+<li class="item"><a href="#L60"><span class="c-libfunc">ˡf̲ree</span></a></li>
+<li class="item"><a href="#L63"><span class="c-libfunc">ˡk̲ept</span></a></li>
+<li class="item"><a href="#L65"><span class="c-libfunc">ˡe̲nv</span></a></li>
+<li class="item"><a href="#L67"><span class="c-libfunc">ˡh̲as</span></a></li>
+<li class="item"><a href="#L69"><span class="c-libfunc">ˡw̲hich</span></a></li>
+<li class="item"><a href="#L71"><span class="c-libfunc">ˡt̲emp</span></a></li>
+<li class="item"><a href="#L73"><span class="c-libfunc">ˡc̲lear</span></a></li>
+<li class="item"><a href="#L76">ˡpackage</a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">source</span><a href="extensions-process-lib-ProcessNative.xtl.html">extensions/process/lib/ProcessNative.xtl</a></h1>
+<div class="source"><span class="line" id="L1"><a class="ln" href="#L1">1</a><span class="c-doc">⍝│</span><span class="c-doc"> ProcessNative.xtl -- the native functions of the process extension,</span></span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a><span class="c-doc">⍝│</span><span class="c-doc"> one line each, as the binding macro writes them (lib/Ffi.xtlm).</span></span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a><span class="c-doc">⍝│</span><span class="c-doc"> Use lib/Process.xtl, the typed face of these; this file is its</span></span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a><span class="c-doc">⍝│</span><span class="c-doc"> plumbing. A spec and a run are Ints the extension gives out.</span></span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a><span class="c-doc">⍝│</span><span class="c-doc"> Import: &quot;pn:&quot; u_se&lt; &quot;ProcessNative&quot;</span></span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a><span class="c-doc">⍝│</span><span class="c-doc"> Run with xetal-x (xetal-x --ext DIR puts this directory on XETAL_PATH).</span></span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a><span class="c-doc">⍝│</span><span class="c-doc"> Every function is bound with ffi:c_oded&lt;: a failure is an X_eTaL</span></span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a><span class="c-doc">⍝│</span><span class="c-doc"> error under the code the native function chose (error[no-program]).</span></span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a></span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a><span class="c-string">&quot;ffi:&quot;</span> <a href="std-System.xtlm.html#s.u_se-3c" class="c-macro">u̲se&lt;</a> <a href="lib-Ffi.xtlm.html" class="c-string">&quot;Ffi&quot;</a></span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a></span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:s_pec program: a spec for a program, a path or a name on PATH.</span></span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a><span class="c-string">&quot;s_pec : text -&gt; int&quot;</span>            <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/spec&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡs̲pec</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← a <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/spec?text&quot;</span>
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/spec&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/spec?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/spec: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/spec?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a><span class="c-doc">⍝│</span><span class="c-doc"> spec pn:a_rgs text: the arguments joined into one text; the spec.</span></span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a><span class="c-string">&quot;a_rgs : int text -&gt; int&quot;</span>        <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/args&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡa̲rgs</span> ← <span class="c-depth0">{</span> a b →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/args?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  pb ← b <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/args?text&quot;</span>
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/args&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/args?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/args: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/args?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a><span class="c-doc">⍝│</span><span class="c-doc"> spec pn:l_engths n: each argument's length in characters, which</span></span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a><span class="c-doc">⍝│</span><span class="c-doc"> cuts the joined text into the arguments; the spec.</span></span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a><span class="c-string">&quot;l_engths : int float -&gt; int&quot;</span>    <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/lengths&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡl̲engths</span> ← <span class="c-depth0">{</span> a b →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/lengths?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  pb ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> b<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/lengths?float=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> b
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/lengths&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/lengths?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/lengths: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/lengths?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a><span class="c-doc">⍝│</span><span class="c-doc"> spec pn:d_ir path: the directory the program runs in; the spec.</span></span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a><span class="c-string">&quot;d_ir : int text -&gt; int&quot;</span>         <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/dir&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡd̲ir</span> ← <span class="c-depth0">{</span> a b →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/dir?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  pb ← b <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/dir?text&quot;</span>
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/dir&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/dir?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/dir: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/dir?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a><span class="c-doc">⍝│</span><span class="c-doc"> spec pn:s_et &quot;NAME=value&quot;: a variable the program sees; the spec.</span></span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a><span class="c-string">&quot;s_et : int text -&gt; int&quot;</span>         <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/set&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡs̲et</span> ← <span class="c-depth0">{</span> a b →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/set?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  pb ← b <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/set?text&quot;</span>
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/set&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/set?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/set: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/set?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a><span class="c-doc">⍝│</span><span class="c-doc"> spec pn:u_nset name: a variable the program does not see; the spec.</span></span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a><span class="c-string">&quot;u_nset : int text -&gt; int&quot;</span>       <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/unset&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡu̲nset</span> ← <span class="c-depth0">{</span> a b →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/unset?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  pb ← b <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/unset?text&quot;</span>
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/unset&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/unset?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/unset: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/unset?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a><span class="c-doc">⍝│</span><span class="c-doc"> spec pn:i_nput text: text for its standard input; the spec.</span></span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a><span class="c-string">&quot;i_nput : int text -&gt; int&quot;</span>       <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/input&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡi̲nput</span> ← <span class="c-depth0">{</span> a b →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/input?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  pb ← b <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/input?text&quot;</span>
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/input&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/input?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/input: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/input?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a><span class="c-doc">⍝│</span><span class="c-doc"> spec pn:i_nputBytes bytes: bytes for its standard input; the spec.</span></span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a><span class="c-string">&quot;i_nputBytes : int bytes -&gt; int&quot;</span> <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/input_bytes&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡi̲nputBytes</span> ← <span class="c-depth0">{</span> a b →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/input_bytes?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  pb ← b <a href="builtins.html#-5b-5dB_PUT" class="c-builtin">⎕B̲PUT</a> <span class="c-string">&quot;ext:process/input_bytes?bytes=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> b
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/input_bytes&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/input_bytes?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/input_bytes: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/input_bytes?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a><span class="c-doc">⍝│</span><span class="c-doc"> spec pn:t_imeout seconds: how long it may run; the spec.</span></span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a><span class="c-string">&quot;t_imeout : int float -&gt; int&quot;</span>    <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/timeout&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡt̲imeout</span> ← <span class="c-depth0">{</span> a b →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/timeout?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  pb ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> b<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/timeout?float=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> b
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/timeout&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/timeout?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/timeout: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/timeout?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a><span class="c-doc">⍝│</span><span class="c-doc"> spec pn:b_ound bytes: how much of each output stream is kept; the spec.</span></span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a><span class="c-string">&quot;b_ound : int float -&gt; int&quot;</span>      <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/bound&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡb̲ound</span> ← <span class="c-depth0">{</span> a b →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/bound?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  pb ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> b<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/bound?float=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> b
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/bound&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/bound?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/bound: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/bound?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:s_tart spec: starts the program (the spec is used up); the run.</span></span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a><span class="c-string">&quot;s_tart : int -&gt; int&quot;</span>            <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/start&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡs̲tart</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/start?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/start&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/start?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/start: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/start?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:d_one run: 1 when it has finished, else 0; never waits.</span></span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a><span class="c-string">&quot;d_one : int -&gt; int&quot;</span>             <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/done&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡd̲one</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/done?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/done&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/done?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/done: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/done?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:a_ny runs: waits until one of them has finished; that run.</span></span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a><span class="c-string">&quot;a_ny : float -&gt; int&quot;</span>            <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/any&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡa̲ny</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loat" class="c-builtin">f̲loat</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/any?float=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/any&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/any?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/any: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/any?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:w_ait run: waits until it has finished; its status.</span></span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a><span class="c-string">&quot;w_ait : int -&gt; int&quot;</span>             <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/wait&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡw̲ait</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/wait?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/wait&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/wait?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/wait: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/wait?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:s_top run: asks it to end (SIGTERM, then SIGKILL); the run.</span></span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a><span class="c-string">&quot;s_top : int -&gt; int&quot;</span>             <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/stop&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡs̲top</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/stop?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/stop&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/stop?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/stop: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/stop?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:w_hy run: how a finished run ended: exit, signal, timeout, stopped.</span></span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a><span class="c-string">&quot;w_hy : int -&gt; text&quot;</span>             <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/why&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡw̲hy</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/why?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/why&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/why?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/why: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/why?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:s_tatus run: its exit status, or its signal's number negated.</span></span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a><span class="c-string">&quot;s_tatus : int -&gt; int&quot;</span>           <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/status&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡs̲tatus</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/status?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/status&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/status?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/status: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/status?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:o_ut run: a finished run's standard output as text.</span></span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a><span class="c-string">&quot;o_ut : int -&gt; text&quot;</span>             <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/out&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡo̲ut</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/out?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/out&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/out?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/out: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/out?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:e_rr run: a finished run's standard error as text.</span></span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a><span class="c-string">&quot;e_rr : int -&gt; text&quot;</span>             <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/err&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡe̲rr</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/err?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/err&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/err?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/err: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/err?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:o_utBytes run: a finished run's standard output as bytes.</span></span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a><span class="c-string">&quot;o_utBytes : int -&gt; bytes&quot;</span>       <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/out_bytes&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡo̲utBytes</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/out_bytes?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  v ← <a href="builtins.html#-5b-5dB_GET" class="c-builtin">⎕B̲GET</a> <span class="c-string">&quot;ext:process/out_bytes?bytes&quot;</span>
+  <span class="c-depth2">(</span><a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/out_bytes?shape&quot;</span><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> v
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/out_bytes?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/out_bytes: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/out_bytes?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:e_rrBytes run: a finished run's standard error as bytes.</span></span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a><span class="c-string">&quot;e_rrBytes : int -&gt; bytes&quot;</span>       <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/err_bytes&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡe̲rrBytes</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/err_bytes?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  v ← <a href="builtins.html#-5b-5dB_GET" class="c-builtin">⎕B̲GET</a> <span class="c-string">&quot;ext:process/err_bytes?bytes&quot;</span>
+  <span class="c-depth2">(</span><a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/err_bytes?shape&quot;</span><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> v
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/err_bytes?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/err_bytes: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/err_bytes?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:c_ut run: bytes of output it wrote beyond the bound.</span></span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a><span class="c-string">&quot;c_ut : int -&gt; int&quot;</span>              <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/cut&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡc̲ut</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/cut?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/cut&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/cut?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/cut: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/cut?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:s_econds run: how long a finished run ran.</span></span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a><span class="c-string">&quot;s_econds : int -&gt; float&quot;</span>        <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/seconds&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡs̲econds</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/seconds?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/seconds&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/seconds?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/seconds: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/seconds?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:f_ree run: forgets a finished run; the run.</span></span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a><span class="c-string">&quot;f_ree : int -&gt; int&quot;</span>             <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/free&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡf̲ree</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← <span class="c-depth2">(</span><a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#r_avel" class="c-builtin">r̲avel</a> <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> a<span class="c-depth2">)</span> <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/free?int=&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#f_ormat" class="c-builtin">f̲ormat</a> <a href="builtins.html#s_hape" class="c-builtin">s̲hape</a> a
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/free&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/free?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/free: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/free?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:k_ept @: how many specs, runs and finished runs are kept, and</span></span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a><span class="c-doc">⍝│</span><span class="c-doc"> how many programs are alive.</span></span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a><span class="c-string">&quot;k_ept : unit -&gt; ints&quot;</span>           <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/kept&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡk̲ept</span> ← <span class="c-depth0">{</span> @ →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  v ← <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/kept&quot;</span>
+  <span class="c-depth2">(</span><a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/kept?shape&quot;</span><span class="c-depth2">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> v
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/kept?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/kept: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/kept?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:e_nv name: an environment variable's value; empty when not set.</span></span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a><span class="c-string">&quot;e_nv : text -&gt; text&quot;</span>            <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/env&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡe̲nv</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← a <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/env?text&quot;</span>
+  <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/env&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/env?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/env: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/env?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:h_as name: 1 when the environment variable is set, else 0.</span></span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a><span class="c-string">&quot;h_as : text -&gt; int&quot;</span>             <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/has&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡh̲as</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← a <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/has?text&quot;</span>
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/has&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/has?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/has: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/has?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:w_hich name: a program's path found on PATH; empty when none.</span></span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a><span class="c-string">&quot;w_hich : text -&gt; text&quot;</span>          <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/which&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡw̲hich</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← a <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/which?text&quot;</span>
+  <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/which&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/which?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/which: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/which?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:t_emp prefix: makes a new temporary directory; its path.</span></span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a><span class="c-string">&quot;t_emp : text -&gt; text&quot;</span>           <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/temp&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡt̲emp</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← a <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/temp?text&quot;</span>
+  <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/temp&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/temp?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/temp: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/temp?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a><span class="c-doc">⍝│</span><span class="c-doc"> pn:c_lear path: removes a temporary directory pn:t_emp made; 1.</span></span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a><span class="c-string">&quot;c_lear : text -&gt; int&quot;</span>           <a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a> <span class="c-string">&quot;process/clear&quot;</span></span>
+<details class="expansion"><summary><code><a href="lib-Ffi.xtlm.html#m.c_oded-3c" class="c-macro">ᶠᶠⁱc̲oded&lt;</a></code> expands to</summary><pre class="code"><span class="c-libfunc">ˡc̲lear</span> ← <span class="c-depth0">{</span> a →
+  <span class="c-quote">'</span><span class="c-depth1">{</span> @ →
+  pa ← a <a href="builtins.html#-5b-5dN_PUT" class="c-builtin">⎕N̲PUT</a> <span class="c-string">&quot;ext:process/clear?text&quot;</span>
+  <a href="builtins.html#f_loor" class="c-builtin">f̲loor</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#n_umbers" class="c-builtin">n̲umbers</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/clear&quot;</span>
+  <span class="c-depth1">}</span> <a href="builtins.html#-5b-5dT_RAP" class="c-builtin">⎕T̲RAP</a> <span class="c-quote">'</span><span class="c-depth1">{</span> e →
+    c ← <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/clear?error&quot;</span>
+    <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span> ? <a href="builtins.html#-5b-5dH_ALT" class="c-builtin">⎕H̲ALT</a> e
+    c <a href="builtins.html#-5b-5dS_IGNAL" class="c-builtin">⎕S̲IGNAL</a> <span class="c-string">&quot;process/clear: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dN_GET" class="c-builtin">⎕N̲GET</a> <span class="c-string">&quot;ext:process/clear?message&quot;</span>
+  <span class="c-depth1">}</span>
+<span class="c-depth0">}</span></pre></details>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a></span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a><span class="c-doc">⍝│</span><span class="c-doc"> The native package behind these functions.</span></span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a>ˡpackage ← <span class="c-string">&quot;process&quot;</span></span>
+</div>
+</main>
+</body>
+</html>

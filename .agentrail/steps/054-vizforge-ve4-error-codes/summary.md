@@ -1,0 +1,1 @@
+VE4 done: an extension chooses its error code. OwnedError::coded, AbiErrorV1.chosen_len (was reserved, zero from older extensions), CallError::Coded and chosen_code() in the loader, the bridge's error text CODE: MESSAGE with ?error and ?message, ffi:c_oded< in lib/Ffi.xtlm raising error[CODE]; hello's refuse shows it. Existing extensions unchanged.

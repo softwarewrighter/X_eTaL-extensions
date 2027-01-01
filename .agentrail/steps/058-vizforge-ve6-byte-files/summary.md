@@ -1,0 +1,1 @@
+VE6 done: ExtStore forwards get_bytes and put_bytes to the store it wraps for paths that are not ext:, so []B_GET and []B_PUT of files work under the bridge; test first (crates/xetal-ext-bridge/tests/files.rs), golden hello-byte-file.
