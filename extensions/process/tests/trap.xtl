@@ -1,0 +1,16 @@
+# Each failure has a code a program traps it by.
+"pr:" u_se< "Process"
+'{ @ -> pr:o_utput pr:c_ommand ("no-such-program-xyzzy", 0 t_ake e_nclose "") } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> pr:o_utput "/no/such/dir" pr:i_n pr:c_ommand ("true", 0 t_ake e_nclose "") } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> pr:o_utput 4 pr:b_ound pr:c_ommand ("printf", e_nclose "0123456789") } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> pr:o_utput 0 pr:t_imeout pr:c_ommand ("true", 0 t_ake e_nclose "") } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> f_ormat pr:c_ommand ("", 0 t_ake e_nclose "") } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> f_ormat pr:s_top 999999 } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> f_ormat pr:c_lear "/no/such/pr-temp-dir" } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> pr:t_emp "../x" } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> pr:e_nv "PR_NOT_SET_XYZZY" } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> f_ormat pr:e_nv? "A=B" } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> pr:o_utput pr:c_ommand ("sh", "-c" "echo why >&2; exit 2") } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+'{ @ -> f_ormat pr:a_ny 0 t_ake 1 } []T_RAP '{ e -> []R_ECOVER []E_CODE e }
+# no run is left; the spec whose timeout was refused was never started
+pr:k_ept @

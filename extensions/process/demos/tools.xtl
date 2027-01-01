@@ -1,0 +1,41 @@
+## Running other programs: the process extension
+## A program is an executable and a list of arguments, never a shell's
+## command line. Back come how it ended, its status, what it wrote to
+## standard output and standard error, and how long it took.
+"pr:" u_se< "Process"
+
+"where is sh?"
+0 < t_ally pr:f_ind "sh"
+
+"arguments are handed over as they are"
+(why, status, out, err, secs) := pr:r_un pr:c_ommand ("printf", "[%s]" "a b" "$HOME")
+out
+
+"standard input, a pipeline's worth of text"
+(w2, s2, sorted, e2, t2) := pr:r_un "pear\napple\nfig\n" pr:i_nput pr:c_ommand ("sort", 0 t_ake e_nclose "")
+sorted
+
+"a failure is a result: the status and standard error"
+(w3, s3, o3, e3, t3) := pr:r_un pr:c_ommand ("sh", "-c" "echo no luck >&2; exit 3")
+w3
+s3
+e3
+
+"three at once, collected as each finishes"
+jobs := '{ n -> pr:s_tart pr:c_ommand ("sh", (e_nclose "-c") c_at e_nclose "sleep 0." c_at (f_ormat 3 * 4 - n) c_at "; echo job " c_at f_ormat n) } e_ach 1 2 3
+a := pr:a_ny jobs
+(wa, sa, oa, ea, ta) := pr:w_ait a
+oa
+rest := (jobs != a) r_eplicate jobs
+b := pr:a_ny rest
+(wb, sb, ob, eb, tb) := pr:w_ait b
+ob
+(wc, sc, oc, ec, tc) := pr:w_ait f_irst (rest != b) r_eplicate rest
+oc
+
+"a timeout ends a program that runs too long"
+(w4, s4, o4, e4, t4) := pr:r_un 0.2 pr:t_imeout pr:c_ommand ("sleep", e_nclose "30")
+w4
+
+"nothing is left behind"
+pr:k_ept @

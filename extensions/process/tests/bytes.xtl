@@ -1,0 +1,16 @@
+# Bytes go to a program's standard input as they are and come back from
+# its standard output as they are: nothing is decoded on the way.
+"pr:" u_se< "Process"
+b := b_yte 0 1 127 128 200 255 10 13
+(why, status, out, err, secs) := pr:r_unBytes b pr:i_nputBytes pr:c_ommand ("cat", 0 t_ake e_nclose "")
+why
+out
+out m_atch b
+t_ally err
+# as text the same output has its bytes that are not UTF-8 replaced
+(w2, s2, o2, e2, t2) := pr:r_un b pr:i_nputBytes pr:c_ommand ("wc", e_nclose "-c")
+o2
+# standard error as bytes
+(w3, s3, o3, e3, t3) := pr:r_unBytes pr:c_ommand ("sh", "-c" "printf 'a\\377b' >&2")
+i_nt e3
+pr:k_ept @

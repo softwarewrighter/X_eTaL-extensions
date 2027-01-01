@@ -1,0 +1,38 @@
+# A program run with a list of arguments, a directory, environment
+# changes, standard input and a timeout; its status, both streams and
+# the time come back.
+"pr:" u_se< "Process"
+# arguments are handed over as they are: no shell splits or expands them
+(why, status, out, err, secs) := pr:r_un pr:c_ommand ("printf", "[%s]" "a b" "" "$HOME *")
+why
+status
+out
+t_ally err
+(secs >= 0) & secs < 30
+# no arguments, one argument
+(w1, s1, o1, e1, t1) := pr:r_un pr:c_ommand ("true", 0 t_ake e_nclose "")
+w1
+s1
+(w2, s2, o2, e2, t2) := pr:r_un pr:c_ommand ("echo", e_nclose "one")
+o2
+# a directory, the environment, standard input; a status that is not 0
+# and standard error are results, not errors
+sh := "cat; pwd; echo \"$PR_A|${PR_B-unset}\"; echo oops >&2; exit 3"
+spec := "from stdin " pr:i_nput "PR_B" pr:u_nset ("PR_A", "x=y") pr:s_et "/" pr:i_n pr:c_ommand ("sh", (e_nclose "-c") c_at e_nclose sh)
+(w3, s3, o3, e3, t3) := pr:r_un spec
+w3
+s3
+o3
+e3
+# a timeout ends the program and what it started
+(w4, s4, o4, e4, t4) := pr:r_un 0.3 pr:t_imeout pr:c_ommand ("sh", "-c" "sleep 30 & sleep 30")
+w4
+t4 < 10
+# a signal is a status below 0
+(w5, s5, o5, e5, t5) := pr:r_un pr:c_ommand ("sh", "-c" "kill -9 $$")
+w5
+s5
+# the output of a program that succeeded
+pr:o_utput pr:c_ommand ("echo", e_nclose "fine")
+# nothing is left: no spec, no run, no finished run, no live program
+pr:k_ept @

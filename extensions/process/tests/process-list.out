@@ -1,0 +1,31 @@
+process 0.1.0
+  process/spec : Char -> Int    # A spec for a program: a path, or a name found on PATH.
+  process/args : Int -> Char -> Int    # The spec's arguments joined into one text; gives the spec.
+  process/lengths : Int -> Float -> Int    # Each argument's length in characters, cutting the joined text; gives the spec.
+  process/dir : Int -> Char -> Int    # The directory the program runs in; gives the spec.
+  process/set : Int -> Char -> Int    # NAME=value: an environment variable the program sees; gives the spec.
+  process/unset : Int -> Char -> Int    # An environment variable the program does not see; gives the spec.
+  process/input : Int -> Char -> Int    # Text for the program's standard input; gives the spec.
+  process/input_bytes : Int -> Byte -> Int    # Bytes for the program's standard input; gives the spec.
+  process/timeout : Int -> Float -> Int    # Seconds the program may run; gives the spec.
+  process/bound : Int -> Float -> Int    # Bytes of each output stream that are kept; gives the spec.
+  process/start : Int -> Int    # Starts the spec's program (the spec is used up); gives the run.
+  process/done : Int -> Int    # 1 when the run has finished, else 0; never waits.
+  process/any : Int -> Int    # Waits until one of the runs has finished; gives it.
+  process/wait : Int -> Int    # Waits until the run has finished; gives its status.
+  process/stop : Int -> Int    # Asks the run to end (SIGTERM, then SIGKILL); gives the run.
+  process/why : Int -> Char    # How a finished run ended: exit, signal, timeout or stopped.
+  process/status : Int -> Int    # A finished run's exit status, or its signal's number negated.
+  process/out : Int -> Char    # A finished run's standard output as text.
+  process/err : Int -> Char    # A finished run's standard error as text.
+  process/out_bytes : Int -> Byte    # A finished run's standard output as bytes.
+  process/err_bytes : Int -> Byte    # A finished run's standard error as bytes.
+  process/cut : Int -> Int    # Bytes of output a finished run wrote beyond the bound.
+  process/seconds : Int -> Float    # How long a finished run ran.
+  process/free : Int -> Int    # Forgets a finished run; gives it.
+  process/kept : Unit -> Int    # How many specs, runs and finished runs are kept, and programs alive.
+  process/env : Char -> Char    # An environment variable's value; empty when not set.
+  process/has : Char -> Int    # 1 when the environment variable is set, else 0.
+  process/which : Char -> Char    # The path of a program found on PATH; empty when there is none.
+  process/temp : Char -> Char    # Makes a new temporary directory whose name begins with the prefix; its path.
+  process/clear : Char -> Int    # Removes a temporary directory this run made with temp.

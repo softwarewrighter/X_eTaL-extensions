@@ -1,0 +1,76 @@
+## ProcessNative.xtl -- the native functions of the process extension,
+## one line each, as the binding macro writes them (lib/Ffi.xtlm).
+## Use lib/Process.xtl, the typed face of these; this file is its
+## plumbing. A spec and a run are Ints the extension gives out.
+## Import: "pn:" u_se< "ProcessNative"
+## Run with xetal-x (xetal-x --ext DIR puts this directory on XETAL_PATH).
+## Every function is bound with ffi:c_oded<: a failure is an X_eTaL
+## error under the code the native function chose (error[no-program]).
+
+"ffi:" u_se< "Ffi"
+
+## pn:s_pec program: a spec for a program, a path or a name on PATH.
+"s_pec : text -> int"            ffi:c_oded< "process/spec"
+## spec pn:a_rgs text: the arguments joined into one text; the spec.
+"a_rgs : int text -> int"        ffi:c_oded< "process/args"
+## spec pn:l_engths n: each argument's length in characters, which
+## cuts the joined text into the arguments; the spec.
+"l_engths : int float -> int"    ffi:c_oded< "process/lengths"
+## spec pn:d_ir path: the directory the program runs in; the spec.
+"d_ir : int text -> int"         ffi:c_oded< "process/dir"
+## spec pn:s_et "NAME=value": a variable the program sees; the spec.
+"s_et : int text -> int"         ffi:c_oded< "process/set"
+## spec pn:u_nset name: a variable the program does not see; the spec.
+"u_nset : int text -> int"       ffi:c_oded< "process/unset"
+## spec pn:i_nput text: text for its standard input; the spec.
+"i_nput : int text -> int"       ffi:c_oded< "process/input"
+## spec pn:i_nputBytes bytes: bytes for its standard input; the spec.
+"i_nputBytes : int bytes -> int" ffi:c_oded< "process/input_bytes"
+## spec pn:t_imeout seconds: how long it may run; the spec.
+"t_imeout : int float -> int"    ffi:c_oded< "process/timeout"
+## spec pn:b_ound bytes: how much of each output stream is kept; the spec.
+"b_ound : int float -> int"      ffi:c_oded< "process/bound"
+## pn:s_tart spec: starts the program (the spec is used up); the run.
+"s_tart : int -> int"            ffi:c_oded< "process/start"
+## pn:d_one run: 1 when it has finished, else 0; never waits.
+"d_one : int -> int"             ffi:c_oded< "process/done"
+## pn:a_ny runs: waits until one of them has finished; that run.
+"a_ny : float -> int"            ffi:c_oded< "process/any"
+## pn:w_ait run: waits until it has finished; its status.
+"w_ait : int -> int"             ffi:c_oded< "process/wait"
+## pn:s_top run: asks it to end (SIGTERM, then SIGKILL); the run.
+"s_top : int -> int"             ffi:c_oded< "process/stop"
+## pn:w_hy run: how a finished run ended: exit, signal, timeout, stopped.
+"w_hy : int -> text"             ffi:c_oded< "process/why"
+## pn:s_tatus run: its exit status, or its signal's number negated.
+"s_tatus : int -> int"           ffi:c_oded< "process/status"
+## pn:o_ut run: a finished run's standard output as text.
+"o_ut : int -> text"             ffi:c_oded< "process/out"
+## pn:e_rr run: a finished run's standard error as text.
+"e_rr : int -> text"             ffi:c_oded< "process/err"
+## pn:o_utBytes run: a finished run's standard output as bytes.
+"o_utBytes : int -> bytes"       ffi:c_oded< "process/out_bytes"
+## pn:e_rrBytes run: a finished run's standard error as bytes.
+"e_rrBytes : int -> bytes"       ffi:c_oded< "process/err_bytes"
+## pn:c_ut run: bytes of output it wrote beyond the bound.
+"c_ut : int -> int"              ffi:c_oded< "process/cut"
+## pn:s_econds run: how long a finished run ran.
+"s_econds : int -> float"        ffi:c_oded< "process/seconds"
+## pn:f_ree run: forgets a finished run; the run.
+"f_ree : int -> int"             ffi:c_oded< "process/free"
+## pn:k_ept @: how many specs, runs and finished runs are kept, and
+## how many programs are alive.
+"k_ept : unit -> ints"           ffi:c_oded< "process/kept"
+## pn:e_nv name: an environment variable's value; empty when not set.
+"e_nv : text -> text"            ffi:c_oded< "process/env"
+## pn:h_as name: 1 when the environment variable is set, else 0.
+"h_as : text -> int"             ffi:c_oded< "process/has"
+## pn:w_hich name: a program's path found on PATH; empty when none.
+"w_hich : text -> text"          ffi:c_oded< "process/which"
+## pn:t_emp prefix: makes a new temporary directory; its path.
+"t_emp : text -> text"           ffi:c_oded< "process/temp"
+## pn:c_lear path: removes a temporary directory pn:t_emp made; 1.
+"c_lear : text -> int"           ffi:c_oded< "process/clear"
+
+## The native package behind these functions.
+l:package := "process"

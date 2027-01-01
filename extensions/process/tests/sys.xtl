@@ -1,0 +1,14 @@
+# The environment, a program's path, temporary directories.
+"pr:" u_se< "Process"
+pr:e_nv? "PATH"
+pr:e_nv? "PR_NOT_SET_XYZZY"
+"fallback" pr:e_nvOr "PR_NOT_SET_XYZZY"
+0 < t_ally pr:e_nv "PATH"
+0 < t_ally pr:f_ind "sh"
+t_ally pr:f_ind "no-such-program-xyzzy"
+dir := pr:t_emp "pr-golden"
+(why, status, out, err, secs) := pr:r_un dir pr:i_n pr:c_ommand ("sh", "-c" "echo x > f; ls")
+out
+pr:c_lear dir
+(w2, s2, o2, e2, t2) := pr:r_un pr:c_ommand ("test", (e_nclose "-e") c_at e_nclose dir)
+s2

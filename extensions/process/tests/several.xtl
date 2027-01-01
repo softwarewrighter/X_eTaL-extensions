@@ -1,0 +1,16 @@
+# Several programs at once: start gives a run at once, any waits for
+# the first to finish, stop ends one.
+"pr:" u_se< "Process"
+slow := pr:s_tart pr:c_ommand ("sleep", e_nclose "30")
+fast := pr:s_tart pr:c_ommand ("echo", e_nclose "fast")
+pr:d_one? slow
+first := pr:a_ny slow c_at fast
+first = fast
+(why, status, out, err, secs) := pr:w_ait fast
+out
+pr:l_ive @
+s := pr:s_top slow
+(w2, s2, o2, e2, t2) := pr:w_ait slow
+w2
+t2 < 10
+pr:k_ept @

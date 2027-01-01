@@ -1,0 +1,169 @@
+## Process.xtl -- the facade of the process extension: run other
+## programs, read the environment, make temporary directories.
+## Import: "pr:" u_se< "Process"
+## Run with xetal-x (xetal-x --ext DIR puts this directory on XETAL_PATH).
+##
+## A program to run is a spec, made by pr:c_ommand and filled from
+## right to left by the setters, each of which gives the spec back:
+##   pr:r_un 2.5 pr:t_imeout "/tmp" pr:i_n pr:c_ommand ("ls", "-l" "-a")
+## The arguments are a list of texts, each handed to the program as it
+## is: there is no shell, so nothing is split, expanded or quoted.
+## A run gives (why, status, out, err, seconds): why is "exit",
+## "signal", "timeout" or "stopped"; status is the exit status, or the
+## signal's number negated; out and err are what it wrote, as text
+## (pr:r_un, pr:w_ait) or as Bytes (pr:r_unBytes, pr:w_aitBytes).
+## A program that cannot be started is an error (error[no-program],
+## error[no-directory]); one that ran and failed is a result.
+## Several programs run at once: pr:s_tart gives a run at once,
+## pr:a_ny waits for the first of several, pr:s_top ends one.
+## Unix only (macOS and Linux).
+
+"pn:" u_se< "ProcessNative"
+
+## pr:c_ommand (program, args): a spec for a program (a path, or a name
+## found on PATH) and its arguments, a list of texts. No arguments is
+## an empty list: 0 t_ake e_nclose "". One argument: e_nclose "-v".
+l:c_ommand := { (program, args) ->
+  s := pn:s_pec program
+  j := s pn:a_rgs e_nlist args
+  s pn:l_engths f_loat '[t_ally d_isclose] e_ach args
+}
+
+## dir pr:i_n spec: the program runs in this directory.
+l:i_n := { dir s -> s pn:d_ir dir }
+
+## (name, value) pr:s_et spec: the program sees this environment
+## variable with this value; the rest it inherits.
+l:s_et := { (name, value) s -> s pn:s_et name c_at "=" c_at value }
+
+## name pr:u_nset spec: the program does not see this variable.
+l:u_nset := { name s -> s pn:u_nset name }
+
+## text pr:i_nput spec: the program reads this text from its standard
+## input. Without an input it is empty.
+l:i_nput := { text s -> s pn:i_nput text }
+
+## bytes pr:i_nputBytes spec: the program reads these Bytes, as they
+## are, from its standard input (an encoded picture, a video frame).
+l:i_nputBytes := { bytes s -> s pn:i_nputBytes bytes }
+
+## seconds pr:t_imeout spec: the program, and what it started, is ended
+## when it has run this long; the run's why is then "timeout".
+l:t_imeout := { seconds s -> s pn:t_imeout f_loat seconds }
+
+## bytes pr:b_ound spec: how much of each output stream is kept (16 MiB
+## unless set). The program may write more: the rest is read and
+## dropped, and waiting for the run fails with error[cut] rather than
+## give a part.
+l:b_ound := { bytes s -> s pn:b_ound f_loat bytes }
+
+## pr:s_tart spec: starts the program and gives the run at once;
+## several may run together. Its timeout holds whether or not it is
+## waited for. The spec is used up.
+l:s_tart := { s -> pn:s_tart s }
+
+## pr:d_one? run: 1 when the run has finished, else 0; never waits.
+l:d_one? := { r -> pn:d_one r }
+
+## pr:a_ny runs: waits until one of the runs has finished and gives it.
+l:a_ny := { rs -> pn:a_ny f_loat r_avel rs }
+
+## pr:s_top run: asks the run to end, with what it started (SIGTERM,
+## then SIGKILL half a second later); gives the run, to be waited for.
+l:s_top := { r -> pn:s_top r }
+
+## private: a run that wrote more than its bound keeps is forgotten and
+## is error[cut]
+h:l_ost := { (r, lost) ->
+  f := pn:f_ree r
+  "cut" []S_IGNAL "the run wrote " c_at (f_ormat lost) c_at " bytes more than its bound keeps (pr:b_ound)"
+}
+
+## private: waits for a run; error[cut] when it wrote more than its
+## bound. Gives (why, status, seconds).
+h:e_nd := { r ->
+  status := pn:w_ait r
+  lost := pn:c_ut r
+  lost > 0 ? h:l_ost (r, lost)
+  (pn:w_hy r, status, pn:s_econds r)
+}
+
+## pr:w_ait run: waits until the run has finished and gives
+## (why, status, out, err, seconds), out and err as text (bytes that
+## are not UTF-8 replaced). The run is then forgotten.
+l:w_ait := { r ->
+  (why, status, secs) := h:e_nd r
+  out := pn:o_ut r
+  err := pn:e_rr r
+  _ := pn:f_ree r
+  (why, status, out, err, secs)
+}
+
+## pr:w_aitBytes run: as pr:w_ait, with out and err as Byte vectors,
+## exactly what the program wrote.
+l:w_aitBytes := { r ->
+  (why, status, secs) := h:e_nd r
+  out := pn:o_utBytes r
+  err := pn:e_rrBytes r
+  _ := pn:f_ree r
+  (why, status, out, err, secs)
+}
+
+## pr:r_un spec: starts the program and waits for it:
+## (why, status, out, err, seconds).
+l:r_un := { s -> l:w_ait pn:s_tart s }
+
+## pr:r_unBytes spec: as pr:r_un, with out and err as Byte vectors.
+l:r_unBytes := { s -> l:w_aitBytes pn:s_tart s }
+
+## pr:o_utput spec: runs the program and gives what it wrote to
+## standard output; a run that did not exit with status 0 is
+## error[failed], with how it ended and what it wrote to standard error.
+l:o_utput := { s ->
+  (why, status, out, err, secs) := l:r_un s
+  n_ot (why m_atch "exit") & status = 0 ? "failed" []S_IGNAL "the program ended by " c_at why c_at " with status " c_at (f_ormat status) c_at ": " c_at err
+  out
+}
+
+## pr:e_nv? name: 1 when the environment variable is set (even to
+## nothing), else 0.
+l:e_nv? := { name -> pn:h_as name }
+
+## pr:e_nv name: the value of an environment variable; error[no-env]
+## when it is not set.
+l:e_nv := { name ->
+  n_ot pn:h_as name ? "no-env" []S_IGNAL "the environment variable " c_at name c_at " is not set"
+  pn:e_nv name
+}
+
+## default pr:e_nvOr name: the variable's value, or the default when it
+## is not set.
+l:e_nvOr := { default name ->
+  n_ot pn:h_as name ? default
+  pn:e_nv name
+}
+
+## pr:f_ind name: the path of the program a name finds on PATH (a path
+## with a / is itself); the empty text when there is none.
+l:f_ind := { name -> pn:w_hich name }
+
+## pr:t_emp prefix: makes a new directory under the system's temporary
+## directory, its name beginning with the prefix, readable by its owner
+## only; gives its path.
+l:t_emp := { prefix -> pn:t_emp prefix }
+
+## pr:c_lear path: removes a directory pr:t_emp made in this run, with
+## everything in it; any other path is error[not-temp]. Gives 1.
+l:c_lear := { path -> pn:c_lear path }
+
+## pr:k_ept @: how many specs, runs and finished runs the extension
+## keeps, and how many programs are alive: 0 0 0 0 when every spec was
+## started and every run waited for.
+l:k_ept := { @ -> pn:k_ept @ }
+
+## pr:l_ive @: how many started programs have not ended and been
+## collected.
+l:l_ive := { @ -> 4 s_elect pn:k_ept @ }
+
+## The native package behind these functions.
+l:package := "process"

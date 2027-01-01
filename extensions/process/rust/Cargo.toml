@@ -1,0 +1,27 @@
+[package]
+name = "xetal-ext-process"
+version = "0.1.0"
+description = "run other programs: arguments as a list, standard input, a timeout, both outputs as text or bytes; the environment and temporary directories"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[lib]
+name = "xetal_ext_process"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+xetal-ext-sdk = { path = "../../../crates/xetal-ext-sdk" }
+nix = { version = "0.30", features = ["signal"] }
+
+[features]
+# Link statically beside other extensions (a browser page): no unmangled
+# entry point. Never enabled inside the root workspace.
+static = []
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+xetal-ext-loader = { path = "../../../crates/xetal-ext-loader" }

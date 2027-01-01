@@ -1,0 +1,9 @@
+error[no-program]: process/start: cannot run `no-such-program-xyzzy`: no such program
+  --> ./lib/ProcessNative.xtl:34:1
+   |
+34 | "s_tart : int -> int"            ffi:c_oded< "process/start"
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: tests/no-program.xtl:3:1
+   |
+ 3 | pr:r_un pr:c_ommand ("no-such-program-xyzzy", 0 t_ake e_nclose "")
+   | ------------------------------------------------------------------ called from the program here

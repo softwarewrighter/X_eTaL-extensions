@@ -14,7 +14,8 @@ RELEASE_1 = ["hello", "clock", "sqlite"]
 MEDIA = ["canvas", "scene", "audio"]
 # the extensions built after release 1, by the group they came in
 LATER = {"web": "web (saga 9)", "image": "photo lab (saga 10)", "linalg": "photo lab (saga 10)",
-         "http": "fetch (saga 11)", "digest": "fetch (saga 11)"}
+         "http": "fetch (saga 11)", "digest": "fetch (saga 11)",
+         "process": "VizForge's asks (saga 21)"}
 LIVE = "https://softwarewrighter.github.io/X_eTaL-extensions"
 
 # The extensions column of the ecosystem dashboard: hand-kept, one line
