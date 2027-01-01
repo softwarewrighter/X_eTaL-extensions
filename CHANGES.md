@@ -29,7 +29,8 @@ version.
 
 ## 2026-12-31
 
-- 19:08 `chore` Saga 21 (VizForge's asks) closed: steps 54 (VE4), 55 (VE2), 56 (VE1), 57 (VE3) and 58 (VE6) against their commits (agentrail close); docs/plan.md has the commits as pushed. `pages/` rebuilt (`just pages`, at X_eTaL b5587e3): the catalog gains process (no recording yet), the documentation site the new and changed facades; the literate pages are as they were (no Emacs in the lane's container).
+- 19:13 `fix` CHANGES.md: the entry below was timed 19:08 by the lane's clock, before the 19:12 entry it sits above; it is 19:12 now, and the check passes again.
+- 19:12 `chore` Saga 21 (VizForge's asks) closed: steps 54 (VE4), 55 (VE2), 56 (VE1), 57 (VE3) and 58 (VE6) against their commits (agentrail close); docs/plan.md has the commits as pushed. `pages/` rebuilt (`just pages`, at X_eTaL b5587e3): the catalog gains process (no recording yet), the documentation site the new and changed facades; the literate pages are as they were (no Emacs in the lane's container).
 - 19:12 `test` HEX1000_REVIEWED gains the pair d284a8cb b5587e34 (the user's yes): both keys goldens (blender-keys-build-quick, blender-keys-leds-quick) pass unchanged under the new evaluator, with Blender, on large12 -- after the user installed iverilog there, which the keys-leds simulation needs and the machine lacked. With it the full gate's one failure (that golden) is cleared; everything else passed. The d136067 pair from step 052 was never reviewed and is now moot, XETAL_COMMIT having moved past it
 - 18:57 `chore` The repin's rebase over the VizForge push renamed it 275e65c2 -> 3a0bc4ad: step 053's recorded commit remapped (agentrail remap); evolving-game may move to X_eTaL b5587e34 and EXTENSIONS_COMMIT 3a0bc4ad
 - 18:48 `chore` Step 053-xetal-repin-b5587e34 closed against 275e65c2, renamed by the rebase above (agentrail close)
