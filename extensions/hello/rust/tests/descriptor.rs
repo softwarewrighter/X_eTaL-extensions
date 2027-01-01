@@ -90,8 +90,21 @@ fn values() {
     assert_eq!(
         call("kinds", &[Value::Array(chars)]),
         Ok(Value::Array(
-            Array::vector(ArrayData::Int(vec![0, 0, 0, 3])).unwrap()
+            Array::vector(ArrayData::Int(vec![0, 0, 0, 3, 0])).unwrap()
         ))
+    );
+    // bytes arrive as bytes and go back as they came
+    let bytes =
+        Value::Array(Array::new(vec![2, 2], ArrayData::Byte(vec![0, 1, 254, 255])).unwrap());
+    assert_eq!(
+        call("kinds", std::slice::from_ref(&bytes)),
+        Ok(Value::Array(
+            Array::vector(ArrayData::Int(vec![0, 0, 0, 0, 4])).unwrap()
+        ))
+    );
+    assert_eq!(
+        call("echo", std::slice::from_ref(&bytes)),
+        Ok(bytes.clone())
     );
 }
 

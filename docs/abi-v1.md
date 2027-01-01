@@ -58,6 +58,19 @@ An array is dense, contiguous and row-major: `rank` axes (0 to 9; rank
 | 2 | Int | 8 (`i64`, native order) |
 | 4 | Float | 8 (`f64`, native order) |
 | 5 | Char | 4 (a Unicode scalar value as `u32`, native order) |
+| 6 | Byte | 1 (0 to 255; X_eTaL's Byte) |
+
+Byte (dtype 6) was added to V1 after its first release, with no new
+version: nothing that existed changed. A host or an extension built
+before it refuses a Byte array as an unknown element type, which is
+the refusal V1 always gave for a dtype it does not know; neither reads
+it wrongly. Bytes are an element type, so they keep a shape (a file's
+bytes are a vector, a picture's samples `h` by `w` by 4); value tag 5
+stays reserved. In Rust: `ArrayData::Byte(Vec<u8>)`, `Array::bytes`,
+and the SDK's `bytes(&value)` (the bytes with their shape; Ints from 0
+to 255 are taken too) and `byte_vector(bytes)`. `number` and
+`float_vector` read bytes as numbers, so a function that takes numbers
+takes a Byte array as before.
 
 Bounds: at most 64 Mi elements per value (text at most 256 MiB);
 descriptor text at most 16 KiB; at most 1,024 functions.
@@ -126,9 +139,9 @@ with no text in between:
 
 | Function | What it does |
 | -------- | ------------ |
-| `to_abi(caller, &value)` | the evaluator's value as an ABI value: Int, Float and Bool scalars as they are, a Char vector as text, any other array dense (all Int, all Float, all Bool or all Char), row-major, its shape kept; a range or a window (what `d_rop` and `t_ake` give) as the array it stands for; a Byte (X_eTaL's T12), scalar or array, as the Int it holds, as V1 has no byte type |
+| `to_abi(caller, &value)` | the evaluator's value as an ABI value: Int, Float and Bool scalars as they are, a Char vector as text, any other array dense (all Int, all Float, all Bool or all Char), row-major, its shape kept; a range or a window (what `d_rop` and `t_ake` give) as the array it stands for; a Byte array (X_eTaL's T12) as a Byte array, its shape kept, one byte an item (a Byte scalar as a Byte array of rank 0) |
 | `boxed(caller, &value)` | a vector of boxes as one ABI value a box: several arrays a program gives in one value (`(e_nclose a) c_at e_nclose b`), each its own shape |
-| `from_abi(caller, &value)` | the other way: text is a Char vector, an array of rank 0 its one item |
+| `from_abi(caller, &value)` | the other way: text is a Char vector, a Byte array X_eTaL's Bytes, an array of rank 0 its one item |
 | `mesh(caller, &positions, &triangles, base)` | an N by 3 Float array and a T by 3 Int array as one `Mesh` (corners as `f64`, triangles as `u32` from 0); `Base::One` when the triangles count corners from 1, as X_eTaL does. `mesh_of` takes the evaluator's values |
 | `f32s(caller, &numbers, policy)` | Floats as `f32`, only when asked: `Narrow::Rounded` (nearest; refused when not finite, beyond `f32`, or not zero and rounding to zero) or `Narrow::Exact` (only numbers an `f32` holds). `Mesh::positions_f32` is the same for a mesh |
 | `Published` | values a running program left for its host: `hook()` goes to the evaluator's output hook, `last()` is the last top-level value, `named(caller, "frame!")` a variable where the last top-level function was made |

@@ -71,6 +71,7 @@ pub fn frame(v: &Value) -> Result<Frame, OwnedError> {
         ArrayData::Bool(b) => b.iter().map(|&b| if b { 255 } else { 0 }).collect(),
         ArrayData::Int(i) => i.iter().map(|&x| byte_i(x)).collect(),
         ArrayData::Float(f) => f.iter().map(|&x| byte_f(x)).collect(),
+        ArrayData::Byte(b) => b.iter().map(|&x| u32::from(x)).collect(),
         ArrayData::Char(_) => return Err(OwnedError::invalid_argument("show numbers, not text")),
     };
     let pixels = if color {

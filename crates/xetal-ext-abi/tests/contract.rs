@@ -199,6 +199,10 @@ fn values_round_trip() {
         Value::Array(Array::vector(ArrayData::Bool(vec![true, false])).unwrap()),
         Value::Array(Array::vector(ArrayData::Char("ab\u{2395}".chars().collect())).unwrap()),
         Value::Array(Array::vector(ArrayData::Float(vec![])).unwrap()),
+        Value::Array(Array::bytes(vec![0, 1, 127, 128, 255]).unwrap()),
+        Value::Array(Array::bytes(Vec::new()).unwrap()),
+        Value::Array(Array::new(vec![2, 1, 3], ArrayData::Byte(vec![9, 8, 7, 6, 5, 4])).unwrap()),
+        Value::Array(Array::new(vec![], ArrayData::Byte(vec![200])).unwrap()),
         Value::Array(Array::new(vec![], ArrayData::Int(vec![7])).unwrap()),
         Value::Array(Array::new(vec![2, 0, 3], ArrayData::Int(vec![])).unwrap()),
     ];
@@ -315,6 +319,48 @@ fn bad_values_are_rejected() {
     assert_eq!(
         copy(&raw(6, ValuePayload { array: &view })),
         Err(ValueError::RankTooHigh(10))
+    );
+}
+
+#[test]
+fn byte_arrays_are_checked() {
+    // one byte an element: the data's length is the shape's product
+    let bytes = [1_u8, 2, 3];
+    let shape = [2_usize, 2];
+    let view = AbiArrayView {
+        dtype: 6,
+        rank: 2,
+        shape: shape.as_ptr(),
+        data: AbiSlice::from_bytes(&bytes),
+    };
+    assert_eq!(
+        unsafe { copy_foreign_value(&raw(6, ValuePayload { array: &view })) },
+        Err(ValueError::LengthMismatch {
+            expected: 4,
+            got: 3
+        })
+    );
+    // a length with no data
+    let shape = [3_usize];
+    let view = AbiArrayView {
+        dtype: 6,
+        rank: 1,
+        shape: shape.as_ptr(),
+        data: AbiSlice::from_raw_parts(std::ptr::null(), 3),
+    };
+    assert_eq!(
+        unsafe { copy_foreign_value(&raw(6, ValuePayload { array: &view })) },
+        Err(ValueError::NullData)
+    );
+    // the value tag 5 (demo-extensions' bytes) stays reserved: bytes
+    // are an array's element type, so they keep a shape
+    assert_eq!(
+        unsafe { copy_foreign_value(&raw(5, ValuePayload { integer: 0 })) },
+        Err(ValueError::UnknownTag(5))
+    );
+    assert_eq!(
+        Array::bytes(vec![1, 2]).unwrap().data(),
+        &ArrayData::Byte(vec![1, 2])
     );
 }
 

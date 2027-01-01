@@ -122,11 +122,16 @@ fn windows_cross_as_their_items() {
 }
 
 #[test]
-fn bytes_cross_as_ints() {
-    // ABI V1 has no byte type: a Byte, scalar or array, is the Int it
-    // holds, an empty Byte array an empty Int one; coming back it stays
-    // an Int (from_abi never makes a Byte).
-    assert_eq!(to_abi("t", &Value::Byte(200)).unwrap(), Abi::Int(200));
+fn bytes_cross_as_bytes() {
+    // a Byte array is a Byte array both ways, its shape kept, one byte
+    // an item; a Byte scalar a Byte array of rank 0, and back a Byte
+    let scalar = to_abi("t", &Value::Byte(200)).unwrap();
+    assert_eq!(
+        scalar,
+        Abi::Array(Array::new(vec![], ArrayData::Byte(vec![200])).unwrap())
+    );
+    let back: Value<'_> = from_abi("t", &scalar).unwrap();
+    assert!(matches!(back, Value::Byte(200)));
     let bytes = |items: Vec<u8>| {
         Value::Array(std::rc::Rc::new(
             xetal_array::Array::new(
@@ -137,13 +142,24 @@ fn bytes_cross_as_ints() {
             .with_kind(xetal_array::Kind::Byte),
         ))
     };
+    let crossed = to_abi("t", &bytes(vec![0, 1, 254, 255])).unwrap();
     assert_eq!(
-        to_abi("t", &bytes(vec![0, 1, 254, 255])).unwrap(),
-        ints(&[2, 2], &[0, 1, 254, 255])
+        crossed,
+        Abi::Array(Array::new(vec![2, 2], ArrayData::Byte(vec![0, 1, 254, 255])).unwrap())
     );
-    assert_eq!(to_abi("t", &bytes(Vec::new())).unwrap(), ints(&[2, 0], &[]));
-    let back: Value<'_> = from_abi("t", &Abi::Int(200)).unwrap();
-    assert!(matches!(back, Value::Int(200)));
+    let back: Value<'_> = from_abi("t", &crossed).unwrap();
+    let Value::Array(a) = &back else {
+        panic!("not an array")
+    };
+    assert_eq!(a.shape(), &[2, 2]);
+    assert_eq!(a.kind(), xetal_array::Kind::Byte);
+    assert!(matches!(a.data()[3], Value::Byte(255)));
+    assert_eq!(to_abi("t", &back).unwrap(), crossed);
+    // an empty Byte array stays one
+    assert_eq!(
+        to_abi("t", &bytes(Vec::new())).unwrap(),
+        Abi::Array(Array::new(vec![2, 0], ArrayData::Byte(vec![])).unwrap())
+    );
     let mixed = Value::Array(std::rc::Rc::new(xetal_array::Array::vector(vec![
         Value::Byte(1),
         Value::Int(2),

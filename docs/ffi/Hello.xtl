@@ -39,3 +39,8 @@ l:r_efuse := { @ ->
     c []S_IGNAL "hello/refuse: " c_at []N_GET "ext:hello/refuse?message"
   }
 }
+l:b_ytes := { a ->
+  pa := a []B_PUT "ext:hello/echo?bytes=" c_at f_ormat s_hape a
+  v := []B_GET "ext:hello/echo?bytes"
+  (f_loor n_umbers []N_GET "ext:hello/echo?shape") r_eshape v
+}

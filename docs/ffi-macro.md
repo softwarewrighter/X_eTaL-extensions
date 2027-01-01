@@ -48,6 +48,7 @@ costs two more statements.
 | `int` | `(f_ormat r_avel f_loor a) []N_PUT "ext:E/F?int=" c_at f_ormat s_hape a` | `f_loor f_irst n_umbers []N_GET "ext:E/F"` | `Int` |
 | `chars` | `(r_avel a) []N_PUT "ext:E/F?chars=" c_at f_ormat s_hape a` | `v := []N_GET "ext:E/F"` then `(f_loor n_umbers []N_GET "ext:E/F?shape") r_eshape v` | `Char`, any rank |
 | `ints` | -- | as `floats`, with `f_loor` | `Int`, any rank |
+| `bytes` | `a []B_PUT "ext:E/F?bytes=" c_at f_ormat s_hape a` (the bytes as they are) | `v := []B_GET "ext:E/F?bytes"` then `(f_loor n_umbers []N_GET "ext:E/F?shape") r_eshape v` | `Byte`, any rank |
 
 One argument kind before `->` makes a monadic export (`{ a -> ... }`),
 two a dyadic one (`{ a b -> ... }`, left then right), `unit` none.
@@ -94,7 +95,7 @@ above with `c_at`. Its private helpers (`v_alue`, `q_uery`, `p_ut`,
 
 Tested by reg-rs in the hello extension, against the goldens:
 
-- `hello-ffi-macro`: `xetal-x expand tests/ffi-hello.xtl` (hello's eight
+- `hello-ffi-macro`: `xetal-x expand tests/ffi-hello.xtl` (hello's nine
   exports as signature lines) gives exactly the definitions of
   `docs/ffi/Hello.xtl`, once hygiene's fresh names are read as the
   names they stand for (X_eTaL v0.1.0 renames what a macro binds,

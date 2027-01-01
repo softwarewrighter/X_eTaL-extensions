@@ -27,6 +27,8 @@ pub enum Request<'p> {
         kind: Kind,
         shape: Vec<usize>,
     },
+    /// `EXT/FN?bytes` (get: call, the reply's bytes as they are).
+    CallBytes { ext: &'p str, function: &'p str },
     /// `EXT/FN?shape` (get: the last reply's shape).
     Shape { ext: &'p str, function: &'p str },
     /// `EXT/FN?kind` (get: the last reply's kind).
@@ -45,6 +47,8 @@ pub enum Kind {
     Int,
     Float,
     Bool,
+    /// Bytes as they are, put with `[]B_PUT` and got with `[]B_GET`.
+    Bytes,
 }
 
 impl Kind {
@@ -55,6 +59,7 @@ impl Kind {
             "int" => Self::Int,
             "float" => Self::Float,
             "bool" => Self::Bool,
+            "bytes" => Self::Bytes,
             _ => return None,
         })
     }
@@ -66,6 +71,7 @@ impl Kind {
             Self::Int => "int",
             Self::Float => "float",
             Self::Bool => "bool",
+            Self::Bytes => "bytes",
         }
     }
 }
@@ -88,6 +94,7 @@ pub fn parse(path: &str) -> Result<Request<'_>, String> {
         None => (query, None),
     };
     match (word, shape) {
+        ("bytes", None) => Ok(Request::CallBytes { ext, function }),
         ("shape", None) => Ok(Request::Shape { ext, function }),
         ("kind", None) => Ok(Request::KindOf { ext, function }),
         ("error", None) => Ok(Request::ErrorCode { ext, function }),
@@ -95,7 +102,7 @@ pub fn parse(path: &str) -> Result<Request<'_>, String> {
         (w, shape) => {
             let kind = Kind::parse(w).ok_or_else(|| {
                 format!(
-                    "unknown ?{w}: expected text, chars, int, float, bool, shape, kind, error or message"
+                    "unknown ?{w}: expected text, chars, int, float, bool, bytes, shape, kind, error or message"
                 )
             })?;
             let shape = match shape {
@@ -118,14 +125,39 @@ pub fn parse(path: &str) -> Result<Request<'_>, String> {
     }
 }
 
+/// The argument a put of bytes carries (`[]B_PUT` on `?bytes`): a
+/// Byte array of `shape`, or a vector of them all when there is none.
+pub fn bytes_argument(shape: Option<Vec<usize>>, body: &[u8]) -> Result<Value, String> {
+    let shape = shape.unwrap_or_else(|| vec![body.len()]);
+    Array::new(shape, ArrayData::Byte(body.to_vec()))
+        .map(Value::Array)
+        .map_err(|e| e.to_string())
+}
+
+/// A reply as bytes (`[]B_GET` on `?bytes`): a Byte array's bytes in
+/// row order, or a text's UTF-8.
+pub fn reply_bytes(value: &Value) -> Result<Vec<u8>, String> {
+    match value {
+        Value::Text(t) => Ok(t.clone().into_bytes()),
+        Value::Array(a) => match a.data() {
+            ArrayData::Byte(b) => Ok(b.clone()),
+            _ => Err(format!("the reply is {}, not bytes", kind(value).name())),
+        },
+        _ => Err(format!("the reply is {}, not bytes", kind(value).name())),
+    }
+}
+
 /// The argument a put carries: its body read as `kind`, shaped.
 pub fn argument(kind: Kind, shape: Vec<usize>, body: &str) -> Result<Value, String> {
     if kind == Kind::Text {
         return Ok(Value::Text(body.to_owned()));
     }
+    if kind == Kind::Bytes {
+        return Err("bytes are put with []B_PUT, as they are, not as text".into());
+    }
     let words = || body.split_whitespace();
     let data = match kind {
-        Kind::Text => unreachable!(),
+        Kind::Text | Kind::Bytes => unreachable!(),
         Kind::Chars => ArrayData::Char(body.chars().filter(|c| *c != '\n').collect()),
         Kind::Int => ArrayData::Int(
             words()
@@ -164,8 +196,9 @@ pub fn argument(kind: Kind, shape: Vec<usize>, body: &str) -> Result<Value, Stri
         .map_err(|e| e.to_string())
 }
 
-/// A reply as the text a facade reads back: text as it is; numbers
-/// and Bools ravelled, separated by spaces (`n_umbers` reads them).
+/// A reply as the text a facade reads back: text as it is; numbers,
+/// Bools and bytes (0 to 255) ravelled, separated by spaces
+/// (`n_umbers` reads them).
 pub fn reply(value: &Value) -> String {
     fn join<T>(v: &[T], f: impl Fn(&T) -> String) -> String {
         v.iter().map(f).collect::<Vec<_>>().join(" ")
@@ -180,6 +213,7 @@ pub fn reply(value: &Value) -> String {
             ArrayData::Int(v) => join(v, ToString::to_string),
             ArrayData::Float(v) => join(v, |x| float(*x)),
             ArrayData::Char(v) => v.iter().collect(),
+            ArrayData::Byte(v) => join(v, ToString::to_string),
         },
     }
 }
@@ -217,6 +251,7 @@ pub fn kind(value: &Value) -> Kind {
             ArrayData::Int(_) => Kind::Int,
             ArrayData::Float(_) => Kind::Float,
             ArrayData::Char(_) => Kind::Chars,
+            ArrayData::Byte(_) => Kind::Bytes,
         },
     }
 }
@@ -337,6 +372,56 @@ mod tests {
             argument(Kind::Int, vec![2, 2], "1 2 3"),
             Err("shape says 4 elements, data has 3".into())
         );
+    }
+
+    #[test]
+    fn bytes() {
+        assert_eq!(
+            parse("hello/echo?bytes=2 2"),
+            Ok(Request::Argument {
+                ext: "hello",
+                function: "echo",
+                kind: Kind::Bytes,
+                shape: vec![2, 2]
+            })
+        );
+        assert_eq!(
+            parse("hello/echo?bytes"),
+            Ok(Request::CallBytes {
+                ext: "hello",
+                function: "echo"
+            })
+        );
+        let m = bytes_argument(Some(vec![2, 2]), &[0, 1, 254, 255]).unwrap();
+        assert_eq!(
+            m,
+            Value::Array(Array::new(vec![2, 2], ArrayData::Byte(vec![0, 1, 254, 255])).unwrap())
+        );
+        assert_eq!(reply_bytes(&m), Ok(vec![0, 1, 254, 255]));
+        assert_eq!(reply(&m), "0 1 254 255");
+        assert_eq!(shape(&m), "2 2");
+        assert_eq!(kind(&m), Kind::Bytes);
+        // no shape: a vector of them all, an empty one too
+        assert_eq!(
+            bytes_argument(None, &[7, 8, 9]),
+            Ok(Value::Array(Array::bytes(vec![7, 8, 9]).unwrap()))
+        );
+        assert_eq!(shape(&bytes_argument(None, &[]).unwrap()), "0");
+        assert_eq!(
+            bytes_argument(Some(vec![2, 2]), &[1, 2, 3]),
+            Err("shape says 4 elements, data has 3".into())
+        );
+        // text is its UTF-8; numbers are not bytes
+        assert_eq!(
+            reply_bytes(&Value::Text("\u{e9}".into())),
+            Ok(vec![0xc3, 0xa9])
+        );
+        assert_eq!(
+            reply_bytes(&Value::Int(3)),
+            Err("the reply is int, not bytes".into())
+        );
+        // bytes are never put as text
+        assert!(argument(Kind::Bytes, vec![2], "1 2").is_err());
     }
 
     #[test]

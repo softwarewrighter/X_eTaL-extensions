@@ -21,6 +21,8 @@ pub enum ArrayData {
     Int(Vec<i64>),
     Float(Vec<f64>),
     Char(Vec<char>),
+    /// Bytes, 0 to 255 each (X_eTaL's Byte).
+    Byte(Vec<u8>),
 }
 
 impl ArrayData {
@@ -31,6 +33,7 @@ impl ArrayData {
             Self::Int(v) => v.len(),
             Self::Float(v) => v.len(),
             Self::Char(v) => v.len(),
+            Self::Byte(v) => v.len(),
         }
     }
 
@@ -66,6 +69,15 @@ impl Array {
             });
         }
         Ok(Self { shape, data })
+    }
+
+    /// A Byte vector: a file's bytes, an encoded picture.
+    ///
+    /// # Errors
+    ///
+    /// When there are more bytes than the V1 bound.
+    pub fn bytes(bytes: Vec<u8>) -> Result<Self, ValueError> {
+        Self::vector(ArrayData::Byte(bytes))
     }
 
     /// A vector (rank 1) of the data.

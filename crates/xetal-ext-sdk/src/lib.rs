@@ -27,7 +27,7 @@
 pub mod __private;
 mod args;
 
-pub use args::{expect_count, float_vector, number, text};
+pub use args::{byte_vector, bytes, expect_count, float_vector, number, text};
 pub use xetal_ext_abi as abi;
 pub use xetal_ext_abi::{Array, ArrayData, ErrorCode, OwnedError, Value};
 

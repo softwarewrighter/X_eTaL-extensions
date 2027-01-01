@@ -6,8 +6,9 @@
 ##
 ## expands to the facade function l:s_hout, which speaks the ext: channel
 ## (docs/bridge.md). Kinds: unit (no argument), text, chars, int, float
-## (an argument of any rank; as a result, a scalar), and as results also
-## floats and ints (any rank, reshaped by the reply's shape).
+## (an argument of any rank; as a result, a scalar), as results also
+## floats and ints (any rank, reshaped by the reply's shape), and bytes
+## (a Byte array of any rank, both ways, crossing as it is).
 
 ## private: the words of a text, and the i-th of them
 h:w_ords := { s -> (n_ot s = f_irst " ") p_artition s }
@@ -19,20 +20,25 @@ h:v_alue := { k a ->
   k m_atch "text" ? a
   k m_atch "chars" ? "(r_avel " c_at a c_at ")"
   k m_atch "int" ? "(f_ormat r_avel f_loor " c_at a c_at ")"
+  k m_atch "bytes" ? a
   "(f_ormat r_avel f_loat " c_at a c_at ")"
 }
 h:q_uery := { k a ->
   k m_atch "text" ? "?text\""
   k m_atch "chars" ? "?chars=\" c_at f_ormat s_hape " c_at a
   k m_atch "int" ? "?int=\" c_at f_ormat s_hape " c_at a
+  k m_atch "bytes" ? "?bytes=\" c_at f_ormat s_hape " c_at a
   "?float=\" c_at f_ormat s_hape " c_at a
 }
+
+## private: what puts an argument of kind k: bytes go as they are
+h:w_riter := { k -> k m_atch "bytes" ? " []B_PUT \"ext:"; " []N_PUT \"ext:" }
 
 ## private: the line putting argument a (kind k) for the native function t
 h:p_ut := { ka t ->
   k := 1 h:w_ord h:w_ords ka
   a := 2 h:w_ord h:w_ords ka
-  "  p" c_at a c_at " := " c_at (k h:v_alue a) c_at " []N_PUT \"ext:" c_at t c_at (k h:q_uery a) c_at "\n"
+  "  p" c_at a c_at " := " c_at (k h:v_alue a) c_at (h:w_riter k) c_at t c_at (k h:q_uery a) c_at "\n"
 }
 
 ## private: the lines getting the reply of t as kind k
@@ -44,6 +50,7 @@ h:g_et := { k t ->
   k m_atch "int" ? "  f_loor f_irst n_umbers " c_at call c_at "\n"
   k m_atch "floats" ? "  v := n_umbers " c_at call c_at "\n  " c_at shape
   k m_atch "ints" ? "  v := f_loor n_umbers " c_at call c_at "\n  " c_at shape
+  k m_atch "bytes" ? "  v := []B_GET \"ext:" c_at t c_at "?bytes\"\n  " c_at shape
   "  v := " c_at call c_at "\n  " c_at shape
 }
 

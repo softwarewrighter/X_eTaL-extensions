@@ -43,10 +43,10 @@ fn sum(args: &[Value]) -> Result<Value, OwnedError> {
 }
 
 /// The number of elements of each kind, as an Int vector:
-/// Bool, Int, Float, Char counts (a scalar counts once).
+/// Bool, Int, Float, Char, Byte counts (a scalar counts once).
 #[allow(clippy::unnecessary_wraps)]
 fn kinds(args: &[Value]) -> Result<Value, OwnedError> {
-    let mut n = [0_i64; 4];
+    let mut n = [0_i64; 5];
     match &args[0] {
         Value::Bool(_) => n[0] = 1,
         Value::Int(_) => n[1] = 1,
@@ -59,6 +59,7 @@ fn kinds(args: &[Value]) -> Result<Value, OwnedError> {
                 ArrayData::Int(_) => n[1] = len,
                 ArrayData::Float(_) => n[2] = len,
                 ArrayData::Char(_) => n[3] = len,
+                ArrayData::Byte(_) => n[4] = len,
             }
         }
     }
@@ -92,7 +93,7 @@ xetal_ext_sdk::xetal_extension! {
         echo: 1, "a -> a", "The argument, unchanged.";
         shout: 1, "Char -> Char", "The text in upper case.";
         sum: 1, "Num a => a -> Float", "The sum of every element.";
-        kinds: 1, "a -> Int", "How many Bool, Int, Float and Char elements.";
+        kinds: 1, "a -> Int", "How many Bool, Int, Float, Char and Byte elements.";
         fail: 0, "Unit -> Int", "Always fails.";
         refuse: 0, "Unit -> Int", "Always fails, under the error code refused.";
         panic: 0, "Unit -> Int", "Always panics (contained).";

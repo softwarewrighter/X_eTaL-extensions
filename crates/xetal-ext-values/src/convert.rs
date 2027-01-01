@@ -15,8 +15,8 @@ use crate::Error;
 /// Float, Bool or Char), row-major, its shape kept; a lazy range is the
 /// Int vector it stands for, and a window on a vector (what `d_rop` and
 /// `t_ake` give) the vector of its items. A Char scalar is a Char array of rank 0.
-/// A Byte (0 to 255), scalar or array, crosses as an Int: ABI V1 has no
-/// byte type, and the widening is exact.
+/// A Byte array (0 to 255 each) crosses as a Byte array, one byte an
+/// item, its shape kept; a Byte scalar is a Byte array of rank 0.
 /// An empty array of numbers is a Float array: the evaluator does not
 /// say which number an empty array holds.
 ///
@@ -31,7 +31,7 @@ pub fn to_abi(caller: &str, value: &Value<'_>) -> Result<Abi, Error> {
         Value::Int(n) => Ok(Abi::Int(*n)),
         Value::Float(x) => Ok(Abi::Float(*x)),
         Value::Bool(b) => Ok(Abi::Bool(*b)),
-        Value::Byte(b) => Ok(Abi::Int(i64::from(*b))),
+        Value::Byte(b) => array(caller, Vec::new(), ArrayData::Byte(vec![*b])),
         Value::Char(c) => array(caller, Vec::new(), ArrayData::Char(vec![*c])),
         Value::Array(a) => stored(caller, a),
         // A window on a stored vector (`d_rop`, `t_ake`): its items, as
@@ -85,8 +85,8 @@ pub fn boxed(caller: &str, value: &Value<'_>) -> Result<Vec<Abi>, Error> {
         .collect()
 }
 
-/// An ABI value as the evaluator's value: text is a Char vector, an
-/// array of rank 0 its one item (the evaluator's scalars are never
+/// An ABI value as the evaluator's value: text is a Char vector, a
+/// Byte array the evaluator's Bytes, an array of rank 0 its one item (the evaluator's scalars are never
 /// arrays).
 ///
 /// # Errors
@@ -109,6 +109,7 @@ pub fn from_abi<'a>(caller: &str, value: &Abi) -> Result<Value<'a>, Error> {
                 ArrayData::Float(v) => (v.iter().map(|x| Value::Float(*x)).collect(), Kind::Number),
                 ArrayData::Bool(v) => (v.iter().map(|b| Value::Bool(*b)).collect(), Kind::Number),
                 ArrayData::Char(v) => (v.iter().map(|c| Value::Char(*c)).collect(), Kind::Char),
+                ArrayData::Byte(v) => (v.iter().map(|b| Value::Byte(*b)).collect(), Kind::Byte),
             };
             if a.rank() == 0 {
                 return items
@@ -153,7 +154,7 @@ fn dense(caller: &str, items: &[Value<'_>], kind: Kind) -> Result<ArrayData, Err
         None => match kind {
             Kind::Char => Ok(ArrayData::Char(Vec::new())),
             Kind::Number => Ok(ArrayData::Float(Vec::new())),
-            Kind::Byte => Ok(ArrayData::Int(Vec::new())),
+            Kind::Byte => Ok(ArrayData::Byte(Vec::new())),
             Kind::Box => Err(Error::new(
                 caller,
                 "an array of boxes does not cross the extension boundary",
@@ -172,11 +173,11 @@ fn dense(caller: &str, items: &[Value<'_>], kind: Kind) -> Result<ArrayData, Err
             .iter()
             .enumerate()
             .map(|(i, v)| match v {
-                Value::Byte(b) => Ok(i64::from(*b)),
+                Value::Byte(b) => Ok(*b),
                 _ => Err(mixed(i, "Byte")),
             })
             .collect::<Result<_, _>>()
-            .map(ArrayData::Int),
+            .map(ArrayData::Byte),
         Some(Value::Float(_)) => items
             .iter()
             .enumerate()

@@ -12,7 +12,7 @@ use std::sync::Mutex;
 use xetal_ext_loader::{CallError, Registry, Value};
 use xetal_store::{Part, Store};
 
-use crate::protocol::Request;
+use crate::protocol::{Kind, Request};
 
 pub mod protocol;
 
@@ -81,22 +81,35 @@ impl<S: Store> ExtStore<S> {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
+    /// Calls `ext/function` with the arguments put since its last
+    /// call, keeps the reply for `?shape` and `?kind`, and gives what
+    /// `read` makes of it.
+    fn call<T>(
+        &self,
+        ext: &str,
+        function: &str,
+        read: impl Fn(&Value) -> Result<T, String>,
+    ) -> Result<T, String> {
+        let key = self.target(ext, function)?;
+        let args = {
+            let mut state = self.state();
+            state.failed.remove(&key);
+            state.pending.remove(&key).unwrap_or_default()
+        };
+        let value = self
+            .registry
+            .call(ext, function, &args)
+            .map_err(|e| self.failure(&key, &e))?;
+        let read = read(&value);
+        self.state().last.insert(key, value);
+        read
+    }
+
     fn ext_get(&self, path: &str) -> Result<String, String> {
         match protocol::parse(path)? {
-            Request::Call { ext, function } => {
-                let key = self.target(ext, function)?;
-                let args = {
-                    let mut state = self.state();
-                    state.failed.remove(&key);
-                    state.pending.remove(&key).unwrap_or_default()
-                };
-                let value = self
-                    .registry
-                    .call(ext, function, &args)
-                    .map_err(|e| self.failure(&key, &e))?;
-                let text = protocol::reply(&value);
-                self.state().last.insert(key, value);
-                Ok(text)
+            Request::Call { ext, function } => self.call(ext, function, |v| Ok(protocol::reply(v))),
+            Request::CallBytes { .. } => {
+                Err("?bytes is got with []B_GET, as bytes, not as text".into())
             }
             Request::Shape { ext, function } => {
                 let key = self.target(ext, function)?;
@@ -145,6 +158,41 @@ impl<S: Store> ExtStore<S> {
         self.state().failed.get(key).map(part).unwrap_or_default()
     }
 
+    /// An argument of `ext/function`, kept until its call.
+    fn keep(&self, ext: &str, function: &str, value: Value) -> Result<(), String> {
+        let key = self.target(ext, function)?;
+        let mut state = self.state();
+        state.failed.remove(&key);
+        state.pending.entry(key).or_default().push(value);
+        Ok(())
+    }
+
+    /// The bytes a get gives: a `?bytes` call's reply as it is, any
+    /// other path's text as its UTF-8.
+    fn ext_get_bytes(&self, path: &str) -> Result<Vec<u8>, String> {
+        match protocol::parse(path)? {
+            Request::CallBytes { ext, function } => self.call(ext, function, protocol::reply_bytes),
+            _ => self.ext_get(path).map(xetal_binary::from_text),
+        }
+    }
+
+    /// A put of bytes: on `?bytes` an argument of bytes as they are,
+    /// on any other path the text they are.
+    fn ext_put_bytes(&self, path: &str, bytes: &[u8]) -> Result<(), String> {
+        match protocol::parse(path)? {
+            Request::CallBytes { ext, function } => {
+                self.keep(ext, function, protocol::bytes_argument(None, bytes)?)
+            }
+            Request::Argument {
+                ext,
+                function,
+                kind: Kind::Bytes,
+                shape,
+            } => self.keep(ext, function, protocol::bytes_argument(Some(shape), bytes)?),
+            _ => self.ext_put(path, &xetal_binary::to_text(bytes)),
+        }
+    }
+
     fn ext_put(&self, path: &str, text: &str) -> Result<(), String> {
         let (ext, function, value) = match protocol::parse(path)? {
             Request::Call { ext, function } => (ext, function, Value::Text(text.to_owned())),
@@ -154,6 +202,9 @@ impl<S: Store> ExtStore<S> {
                 kind,
                 shape,
             } => (ext, function, protocol::argument(kind, shape, text)?),
+            Request::CallBytes { .. } => {
+                return Err("bytes are put with []B_PUT and a shape: ?bytes=SHAPE".into());
+            }
             Request::Shape { .. }
             | Request::KindOf { .. }
             | Request::ErrorCode { .. }
@@ -161,11 +212,7 @@ impl<S: Store> ExtStore<S> {
                 return Err("?shape, ?kind, ?error and ?message are got, not put".into());
             }
         };
-        let key = self.target(ext, function)?;
-        let mut state = self.state();
-        state.failed.remove(&key);
-        state.pending.entry(key).or_default().push(value);
-        Ok(())
+        self.keep(ext, function, value)
     }
 }
 
@@ -188,24 +235,29 @@ impl<S: Store> Store for ExtStore<S> {
     }
 
     /// Bytes: a file's from the wrapped store, as they are; a facade's
-    /// text; an `ext:` reply's text (a store that keeps text).
+    /// text; from `ext:`, a `?bytes` call's reply as it is.
     fn get_bytes(&self, path: &str, part: Option<(u64, u64)>) -> Result<Part, String> {
-        if path.starts_with(PREFIX) {
-            return Ok(Part::cut(xetal_binary::from_text(self.get(path)?), part));
-        }
-        match self.facades.get(path) {
-            Some(source) => Ok(Part::cut(source.clone().into_bytes(), part)),
-            None => self.inner.get_bytes(path, part),
+        match path.strip_prefix(PREFIX) {
+            Some(rest) => self
+                .ext_get_bytes(rest)
+                .map(|bytes| Part::cut(bytes, part))
+                .map_err(|e| format!("{path}: {e}")),
+            None => match self.facades.get(path) {
+                Some(source) => Ok(Part::cut(source.clone().into_bytes(), part)),
+                None => self.inner.get_bytes(path, part),
+            },
         }
     }
 
-    /// Bytes to a file go to the wrapped store as they are; to an
-    /// `ext:` path they are the text of an argument.
+    /// Bytes to a file go to the wrapped store as they are; to `ext:`
+    /// with `?bytes` they are an argument of bytes.
     fn put_bytes(&self, path: &str, bytes: &[u8]) -> Result<(), String> {
-        if path.starts_with(PREFIX) {
-            return self.put(path, &xetal_binary::to_text(bytes));
+        match path.strip_prefix(PREFIX) {
+            Some(rest) => self
+                .ext_put_bytes(rest, bytes)
+                .map_err(|e| format!("{path}: {e}")),
+            None => self.inner.put_bytes(path, bytes),
         }
-        self.inner.put_bytes(path, bytes)
     }
 
     fn line(&self) -> Result<String, String> {

@@ -67,6 +67,26 @@ fn hello_tour_runs_as_on_the_command_line() {
         run.err
     );
 
+    // bytes cross as they are, both ways, with their shape
+    let bytes = "b := 2 3 r_eshape b_yte 0 1 127 128 200 255\nn := b []B_PUT \"ext:hello/echo?bytes=\" c_at f_ormat s_hape b\nv := []B_GET \"ext:hello/echo?bytes\"\n[]N_GET \"ext:hello/echo?kind\"\nb m_atch (f_loor n_umbers []N_GET \"ext:hello/echo?shape\") r_eshape v\n";
+    let run = xetal_play::run(bytes, 1);
+    assert_eq!(run.err, "");
+    assert_eq!(run.out, "bytes\n1\n");
+    let run = xetal_play::run(
+        "\"hx:\" u_se< \"Hello\"\nb := 2 2 r_eshape b_yte 9 8 7 255\nb m_atch hx:b_ytes b\n",
+        1,
+    );
+    assert_eq!(run.err, "");
+    assert_eq!(run.out, "1\n");
+    // a reply that is not bytes is refused by name
+    let run = xetal_play::run("[]B_GET \"ext:hello/answer?bytes\"\n", 1);
+    assert!(
+        run.err
+            .contains("ext:hello/answer?bytes: the reply is int, not bytes"),
+        "{}",
+        run.err
+    );
+
     // other files still reach the wrapped store
     let run = xetal_play::run("n := \"x\" []N_PUT \"note.txt\"\n[]N_GET \"note.txt\"\n", 1);
     assert_eq!(run.out, "x\n");

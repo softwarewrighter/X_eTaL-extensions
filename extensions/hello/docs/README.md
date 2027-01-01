@@ -17,7 +17,7 @@ each function exercises one thing a real extension needs.
 | `echo` | 1 | `a -> a` | any value -- scalar, text, array of any rank -- round-trips unchanged |
 | `shout` | 1 | `Char -> Char` | text in and out (Unicode upper case) |
 | `sum` | 1 | `Num a => a -> Float` | a whole array crossing in one call |
-| `kinds` | 1 | `a -> Int` | how the element kinds arrive (Bool, Int, Float, Char counts) |
+| `kinds` | 1 | `a -> Int` | how the element kinds arrive (Bool, Int, Float, Char, Byte counts) |
 | `fail` | 0 | `Unit -> Int` | a typed error with a message |
 | `refuse` | 0 | `Unit -> Int` | an error under a code the function chose, `refused` |
 | `panic` | 0 | `Unit -> Int` | a Rust panic contained in the extension, reported as an error; the extension keeps working |
@@ -69,6 +69,7 @@ Run programs with `xetal-x --ext extensions/hello run PROG.xtl` (or
 | `hx:f_ail @` | `Unit -> Int` | `fail`: an X_eTaL error |
 | `hx:r_efuse @` | `Unit -> Int` | `refuse`: an X_eTaL error of the code it chose, `error[refused]` |
 | `hx:p_anic @` | `Unit -> Int` | `panic`: contained, an X_eTaL error |
+| `hx:b_ytes b` | `Byte -> Byte` | `echo`, given Bytes: the same bytes and shape come back, with no text in between |
 
 `kinds` has no facade export (its job is showing how element kinds
 arrive); `tests/bridge.xtl` calls every native function through the

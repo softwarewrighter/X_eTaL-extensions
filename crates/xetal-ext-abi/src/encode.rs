@@ -115,6 +115,7 @@ fn array_bytes(data: &ArrayData) -> (DType, Box<[u8]>) {
             DType::Char,
             v.iter().flat_map(|&c| u32::from(c).to_ne_bytes()).collect(),
         ),
+        ArrayData::Byte(v) => (DType::Byte, v.as_slice().into()),
     }
 }
 

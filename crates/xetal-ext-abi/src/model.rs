@@ -100,6 +100,10 @@ pub enum DType {
     Float = 4,
     /// a Unicode scalar value as u32, native byte order
     Char = 5,
+    /// one byte, 0 to 255 (X_eTaL's Byte): added to V1 after its first
+    /// release; a host or an extension built before it refuses an
+    /// array of it as an unknown element type
+    Byte = 6,
 }
 
 impl DType {
@@ -110,6 +114,7 @@ impl DType {
             2 => Some(Self::Int),
             4 => Some(Self::Float),
             5 => Some(Self::Char),
+            6 => Some(Self::Byte),
             _ => None,
         }
     }
@@ -117,7 +122,7 @@ impl DType {
     #[must_use]
     pub const fn width(self) -> usize {
         match self {
-            Self::Bool => 1,
+            Self::Bool | Self::Byte => 1,
             Self::Int | Self::Float => 8,
             Self::Char => 4,
         }

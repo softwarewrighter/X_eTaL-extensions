@@ -1,0 +1,23 @@
+# Bytes cross the bridge as they are, with their shape, both ways:
+# through the facade, and by hand with []B_PUT and []B_GET on ?bytes.
+"hx:" u_se< "Hello"
+b := 2 3 r_eshape b_yte 0 1 127 128 200 255
+e := hx:b_ytes b
+e
+s_hape e
+b m_atch e
+# by hand: the argument put as bytes, the reply got as bytes
+n := b []B_PUT "ext:hello/echo?bytes=" c_at f_ormat s_hape b
+n
+v := []B_GET "ext:hello/echo?bytes"
+i_nt v
+[]N_GET "ext:hello/echo?kind"
+[]N_GET "ext:hello/echo?shape"
+# no shape: a vector of every byte put, an empty one too
+m := (b_yte 7 8 9) []B_PUT "ext:hello/kinds?bytes"
+[]N_GET "ext:hello/kinds"
+z := (0 t_ake b_yte 1) []B_PUT "ext:hello/echo?bytes"
+t_ally []B_GET "ext:hello/echo?bytes"
+# a reply of bytes read as text is its numbers
+k := (b_yte 250 251) []B_PUT "ext:hello/echo?bytes"
+[]N_GET "ext:hello/echo"

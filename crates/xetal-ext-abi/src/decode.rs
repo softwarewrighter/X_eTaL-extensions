@@ -102,6 +102,7 @@ unsafe fn copy_array(view: &AbiArrayView) -> Result<Array, ValueError> {
                 })
                 .collect::<Result<_, _>>()?,
         ),
+        DType::Byte => ArrayData::Byte(bytes.to_vec()),
     };
     Array::new(shape, data)
 }

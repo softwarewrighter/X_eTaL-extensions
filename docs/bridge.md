@@ -40,9 +40,11 @@ Every path is `ext:EXTENSION/FUNCTION`, optionally with a query.
 | `t []N_PUT p` | `ext:E/F?text` (or no query) | the next argument: the text `t` |
 | `t []N_PUT p` | `ext:E/F?chars=SHAPE` | the next argument: a Char array of that shape, `t` its ravel |
 | `t []N_PUT p` | `ext:E/F?int=SHAPE`, `?float=SHAPE`, `?bool=SHAPE` | the next argument: numbers (or 1/0), `t` their ravel separated by spaces (`f_ormat r_avel x`) |
+| `b []B_PUT p` | `ext:E/F?bytes=SHAPE` | the next argument: a Byte array of that shape, `b` its bytes as they are (no text in between); `?bytes` alone is a vector of them all |
 | `[]N_GET p` | `ext:E/F` | call `F` with the arguments put since its last call; the reply as text |
+| `[]B_GET p` | `ext:E/F?bytes` | call `F` the same way; the reply's bytes as they are: a Byte array's in row order (reshape with `?shape`), a text's UTF-8; any other reply is refused |
 | `[]N_GET p` | `ext:E/F?shape` | the last reply's shape (empty for a scalar; a text's length) |
-| `[]N_GET p` | `ext:E/F?kind` | the last reply's kind: `text`, `chars`, `int`, `float` or `bool` |
+| `[]N_GET p` | `ext:E/F?kind` | the last reply's kind: `text`, `chars`, `int`, `float`, `bool` or `bytes` |
 | `[]N_GET p` | `ext:E/F?error` | the error code `F` chose when its last call failed; empty when it chose none or did not fail |
 | `[]N_GET p` | `ext:E/F?message` | that failure's message, without the code |
 
@@ -50,8 +52,8 @@ SHAPE is the axes separated by spaces (`f_ormat s_hape x`); empty or
 absent means a scalar. Arguments are passed left then right; a
 function of arity 0 is called with no puts.
 
-A reply is text as it is, or numbers (Bools as 1 and 0) ravelled and
-separated by spaces. Floats are written in the shortest form that reads
+A reply is text as it is, or numbers (Bools as 1 and 0, bytes as 0 to
+255) ravelled and separated by spaces. Floats are written in the shortest form that reads
 back as the same number (`1.0`, `0.30000000000000004`, `1e-20`), which
 `n_umbers` reads; Ints read back with `f_loor n_umbers`. A facade
 reshapes with the `?shape` reply:
@@ -60,6 +62,16 @@ reshapes with the `?shape` reply:
 q := (f_ormat r_avel m) []N_PUT "ext:hello/echo?float=" c_at f_ormat s_hape m
 e := n_umbers []N_GET "ext:hello/echo"
 (f_loor n_umbers []N_GET "ext:hello/echo?shape") r_eshape e
+```
+
+Bytes need no text: a megabyte of them is a megabyte put and a
+megabyte got, where numbers as text are several times that and a
+formatting pass each way:
+
+```
+n := b []B_PUT "ext:hello/echo?bytes=" c_at f_ormat s_hape b
+v := []B_GET "ext:hello/echo?bytes"
+(f_loor n_umbers []N_GET "ext:hello/echo?shape") r_eshape v
 ```
 
 ## Errors

@@ -181,5 +181,6 @@ fn kind(data: &ArrayData) -> &'static str {
         ArrayData::Float(_) => "Floats",
         ArrayData::Bool(_) => "Bools",
         ArrayData::Char(_) => "Chars",
+        ArrayData::Byte(_) => "Bytes",
     }
 }
